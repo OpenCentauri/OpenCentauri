@@ -47,6 +47,15 @@
 
 === "Centauri Carbon 2 / Centauri 2"
 
+    !!! danger "**<ins>IMPORTANT: Centauri 2 eMMC incompatibility</ins>**"
+        Please note that some Centauri 2 (not Centauri Carbon 2) printers shipped with an eMMC that is not
+        compatible with earlier versions of COSMOS. This has been addressed in COSMOS 26.11.0 (Nov 2026),
+        but earlier versions of COSMOS may cause affected printers to not boot, requiring manual intervention.
+
+        If you have an affected model, or you aren't sure if yours has the incompatible eMMC, ensure you use the
+        latest COSMOS version available. Versions older than 26.11.0 will likely cause problems.
+        [This page documents which units are affected.](./troubleshooting/c2-emmc.md)
+
     1. Download the OTA upgrade file for your model from the [latest COSMOS release](https://github.com/OpenCentauri/cosmos/releases/latest):
         - **Centauri Carbon 2 / Centauri Carbon 2 Combo:** the `cc2_eeb001_*.zip.sig` file.
         - **Centauri 2 / Centauri 2 Combo:** the `c2_eeb001_*.zip.sig` file.
