@@ -23,6 +23,6 @@ Files sliced before the macro change carry the old parameter names and will erro
 
 That is how adaptive purging works — the purge is placed near the print and moves with it. It can collide with the model when supports sit in front of it, because the placement does not account for supports. To opt out, set `adaptive_purge = False` in `cosmos.conf` and add your own purge line in the slicer.
 
-## The screen shows a grey block instead of the print preview
+## The screen shows a gray block instead of the print preview { #the-screen-shows-a-grey-block-instead-of-the-print-preview }
 
 The G-code thumbnail is at a resolution the screen cannot render. Set the thumbnail to `256x256` PNG in the slicer, or leave it at the stock `144x144`.

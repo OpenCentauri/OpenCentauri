@@ -10,7 +10,7 @@ Community-designed printable modifications for the Centauri Carbon series, organ
 
     ![Cable arm riser and vertical strain relief installed](./assets/cablearm.jpg){ width="400" }
 
-    Solutions for the failure-prone USB cable routing on the CC1. Encouraged for all CC1 users though not compatible with CANVAS or new V2 toolhead cable with 135 degree angle.
+    Solutions for the failure-prone USB cable routing on the CC1. Recommended for all CC1 users, but not compatible with CANVAS or the new V2 toolhead cable with a 135-degree angle.
 
     ??? info "Details"
 
@@ -50,7 +50,7 @@ Community-designed printable modifications for the Centauri Carbon series, organ
 
     ![Constellation extruder](./assets/constellation.jpg){ width="250" }
 
-    A full extruder housing replacement by that reuses the stock extruder internals and mounts Bambu X1/P1-compatible hotends. Currently CC1 only.
+    A full extruder housing replacement that reuses the stock extruder internals and mounts Bambu X1/P1-compatible hotends. Currently compatible with CC1 only.
 
     [:octicons-arrow-right-24: Download on Printables](https://www.printables.com/model/1382168-constellation-extruder-for-elegoo-centauri-carbon)
 
@@ -167,7 +167,7 @@ Community-designed printable modifications for the Centauri Carbon series, organ
         | 2 | M3×14 BHCS |
         | 1 | M3×10 FHCS (or the back screw from the stock cowling) |
         | 4 | M3×6 FHCS (countersunk screws from the stock cowling) |
-        | 1 | 5015 4-pin widemouth fan (Bambu Lab X1 style) |
+        | 1 | 5015 4-pin wide-mouth fan (Bambu Lab X1 style) |
         | 1 | Small magnet (any size) |
 
         #### Print Settings
@@ -180,7 +180,7 @@ Community-designed printable modifications for the Centauri Carbon series, organ
         | Supports | None |
         | Orientation | Print as oriented |
         | Material | ASA/ABS or better |
-        | Slicer | Orca Slicer or derivative (required for modifiers) |
+        | Slicer | OrcaSlicer or derivative (required for modifiers) |
 
         #### Using the Front Cowling Modifiers
 
@@ -283,7 +283,7 @@ Community-designed printable modifications for the Centauri Carbon series, organ
         Pull the belts straight toward the rear of the printer.
         ![Pulling belts toward the rear](./assets/tiinst4.png){ width="500" }
 
-        Remove the carriage and belts from the XY blocks. Do not feed the belt further than the XY blocks to ease reinstallation.
+        Remove the carriage and belts from the XY blocks. Do not feed the belt beyond the XY blocks; this makes reinstallation easier.
 
         **6. Remove side panels**
 

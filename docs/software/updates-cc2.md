@@ -2,13 +2,13 @@
 
 ## Updating locally (via USB)
 
-1. Download a firmware from the [Firmware update archive](#firmware-update-archive) section.
+1. Download a firmware package from the [Firmware update archive](#firmware-update-archive) section.
 2. Plug in a USB thumb drive and place the downloaded file in the root directory of the USB drive.
-    - You do not need to decrypt/unpack this update. Place the `.zip.sig` file on the USB.
+    - You do not need to decrypt/unpack this update. Place the `.zip.sig` file on the USB drive.
 3. Plug the USB thumb drive into your printer.
 4. Navigate to Settings, `Check for Updates`, `Offline Update`, and select the downloaded update.
 
-![localupdate](../assets/localupdate2.jpg){ width="400" }
+![Local firmware update screen](../assets/localupdate2.jpg){ width="400" }
 /// caption
 Credit to foggingweeb on the OpenCentauri Discord.
 ///
@@ -17,10 +17,10 @@ Credit to foggingweeb on the OpenCentauri Discord.
 
 *Note: This is for firmware research only*
 
-The Centauri Carbon 2 and Centauri 2 deliver updates in a `.zip.sig` format. The `.sig` layer appears to be an encryption and metadata wrapper. Inside the zip, two files can be found:
+The Centauri Carbon 2 and Centauri 2 deliver updates in a `.zip.sig` format. The `.sig` layer appears to be an encryption and metadata wrapper. The ZIP archive contains two files:
 
 - `*.swu.sig`: The update package.
-- `*.json.sig`: Metadata information (such as version details) about other files in the zip.
+- `*.json.sig`: Metadata information (such as version details) about other files in the ZIP archive.
 
 ??? "Online Firmware unpacker"
     <iframe src="/extras/cc2_update_decrypt.html" width="100%" height="500"></iframe>
@@ -49,7 +49,7 @@ The Centauri Carbon 2 employs an A/B partition scheme managed by `swupdate`. Upd
     1. Optimized error prompts displayed when the device enters certain abnormal states.
     1. Optimized the feed and retract status changes of the extruder during print pause.
     1. Resolved several known bugs to improve overall device operating stability.
-    1. Optimized partial UI interfaces.
+    1. Improved parts of the UI.
 
     ### v02.00.02.00 (Released 28/05/2026)
     [Download](https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2-02.00.02.00-a3a76f4eb7036027e0927d7f9184a092-release-abroad.zip.sig){  referrerpolicy="no-referrer" .md-button .md-button--primary }
@@ -65,10 +65,9 @@ The Centauri Carbon 2 employs an A/B partition scheme managed by `swupdate`. Upd
     Changelog:
 
     1. Implemented several UI adjustments.
-    1. Added weak network reminder for Wi-Fi connections.
+    1. Added a weak-signal reminder for Wi-Fi connections.
     1. Fixed occasional Error 803 triggered by heating commands.
-    1. Fixed the occasional mismatch between timelapse video filenames and print file
-    1. filenames during export.
+    1. Fixed the occasional mismatch between time-lapse video filenames and print filenames during export.
     1. Fixed the issue where resume printing failed after power loss when using an external spool under certain conditions.
 
     ### v01.03.02.51 (Released 09/05/2026)
@@ -78,7 +77,7 @@ The Centauri Carbon 2 employs an A/B partition scheme managed by `swupdate`. Upd
 
     1. Added the ability to exclude and reset regions containing foreign objects.
     1. Enhanced handling of LAN file upload errors.
-    1. Fixed display issues in UI.
+    1. Fixed display issues in the UI.
     1. Fixed an issue where a 1252 error would cause pop-up dialogs to get stuck, even when the system was idle.
     1. Fixed a bug where print history showed a total print time of 0 after resuming printing following a power outage.
 
@@ -87,7 +86,7 @@ The Centauri Carbon 2 employs an A/B partition scheme managed by `swupdate`. Upd
 
     Changelog:
 
-    1. Improved stability during device network connection and account binding process.
+    1. Improved stability during device network connection and account binding.
     1. Updated built-in filament parameters.
     1. Optimized print recovery quality after pause/resume.
     1. Enhanced error dialog logic for better user experience.
@@ -106,7 +105,7 @@ The Centauri Carbon 2 employs an A/B partition scheme managed by `swupdate`. Upd
     4. Optimized filament breakage handling during multi-color printing
     5. Enhanced CANVAS plug/unplug handling during printing
     6. Fixed abnormal settings and reset issues in filament selection
-    7. Fixed occasional WiFi disconnection
+    7. Fixed occasional Wi-Fi disconnections
 
     ### v01.01.16.64 (Released 11/12/2025)
     [Download](https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2-01.01.16.64-0e8e05b1a71e193e1cf428db7280c664-release-abroad.zip.sig){  referrerpolicy="no-referrer" .md-button .md-button--primary }
@@ -120,7 +119,7 @@ The Centauri Carbon 2 employs an A/B partition scheme managed by `swupdate`. Upd
     5. Added screen off after 25 minutes option
     6. Fixed the issue with abnormal cavity temperature alarm
     7. Fixed the problem of incomplete material display
-    8. Improved the stability of connection with slicing soft
+    8. Improved connection stability with slicing software
 
     ### v01.01.16.40 (Released 17/11/2025)
     [Download](https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2-01.01.16.40-3b88c664cbd7e5a29bcd44868321971d-release-abroad.zip.sig){  referrerpolicy="no-referrer" .md-button .md-button--primary }
@@ -133,7 +132,7 @@ The Centauri Carbon 2 employs an A/B partition scheme managed by `swupdate`. Upd
     4. Fixed the abnormal display issue during Wi-Fi search
     5. Adjusted the RFID recognition status to avoid detection during self-check
     6. Fixed the file display abnormality issue
-    7. Added multi-language display support
+    7. Added multilingual display support
 
     ### v01.01.16.21 (Released 31/10/2025)
     [Download](https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2-01.01.16.21-a20c212081d7287869bf094cb1522106-release-abroad.zip.sig){  referrerpolicy="no-referrer" .md-button .md-button--primary }

@@ -1,11 +1,11 @@
 # CC1 Bed
 
 !!! Danger
-    The Bed runs on mains AC current at 110/220 V. **These voltages may be lethal.** Exercise extreme caution around the bed and SSR board.
+    The bed runs on mains AC power at 110/220 V. **These voltages may be lethal.** Exercise extreme caution around the bed and SSR board.
 
 ## Bed Heating SSR Board
 
-The CC1 uses a solid state relay (SSR) board to control the mains bed heating.
+The CC1 uses a solid-state relay (SSR) board to control the mains-powered bed heater.
 
 Front|Back
 ---|---
@@ -36,9 +36,9 @@ Front|Back
 Credit to rabirx on the OpenCentauri Discord.
 ///
 
-The bed is its own Klipper MCU with an accelerometer and some pressure sensors.
+The bed has its own Klipper MCU and pressure sensors.
 
-The bed leveling board connects with serial (not over USB) to the mainboard — see the **Bed MCU (RS-232)** tab on the [mainboard pinout](./mainboard.md) for connector details.
+The bed leveling board connects to the mainboard over a serial connection (not USB) — see the **Bed MCU (RS-232)** tab on the [mainboard pinout](./mainboard.md) for connector details.
 
 ## MCU
 
