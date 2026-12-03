@@ -2169,7 +2169,7 @@
   <a href="#the-print-comes-out-in-the-wrong-colours" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        The print comes out in the wrong colours
+        The print comes out in the wrong colors
       </span>
     </span>
   </a>
@@ -2794,7 +2794,7 @@
   <a href="#the-print-comes-out-in-the-wrong-colours" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        The print comes out in the wrong colours
+        The print comes out in the wrong colors
       </span>
     </span>
   </a>
@@ -2837,10 +2837,10 @@
 <div class="highlight"><pre><span></span><code>CANVAS_1 Hub not clear when trying to load.
 Please check that hub does not contain broken filament and is clear
 </code></pre></div>
-<p>Migrating to COSMOS does not carry CANVAS state across, so filament that is physically loaded is invisible to AFC. Heat the extruder from the web interface, run the unload filament macro until the toolhead is definitely clear, then set your lanes up in the web interface. Alternatively force the lane's state with <code>SET_LANE_LOADED LANE=CANVAS_1</code>, substituting the lane you actually have loaded.</p>
-<p><code>BT_TOOL_UNLOAD</code> and <code>BT_MOVE</code> will not help here, because as far as AFC is concerned no lane is loaded.</p>
-<h2 id="the-print-comes-out-in-the-wrong-colours">The print comes out in the wrong colours</h2>
-<p>Tool-to-colour mapping cannot be remapped in OrcaSlicer — <code>T0</code> is always <code>T0</code>. Either upload from Orca and then <strong>start</strong> the print from the web interface, where the mapping menu lives, or use Orca's sync filaments button. Syncing only works once the spools are added in AFC, otherwise there is nothing to map to.</p>
+<p>Migrating to COSMOS does not carry CANVAS state across, so filament that is physically loaded is invisible to AFC. Heat the extruder from the web interface, run the unload filament macro until the toolhead is definitely clear, then set your lanes up in the web interface. Alternatively, force the lane's state with <code>SET_LANE_LOADED LANE=CANVAS_1</code>, substituting the lane you actually have loaded.</p>
+<p><code>BT_TOOL_UNLOAD</code> and <code>BT_MOVE</code> will not help here, because as far as AFC is concerned, no lane is loaded.</p>
+<h2 id="the-print-comes-out-in-the-wrong-colours">The print comes out in the wrong colors</h2>
+<p>Tool-to-color mapping cannot be remapped in OrcaSlicer — <code>T0</code> is always <code>T0</code>. Either upload from Orca and then <strong>start</strong> the print from the web interface, where the mapping menu lives, or use Orca's sync filaments button. Syncing only works once the spools are added in AFC; otherwise, there is nothing to map to.</p>
 <h2 id="front-cover-has-fallen-off-on-a-printer-without-a-canvas">"Front cover has fallen off" on a printer without a CANVAS</h2>
 <p>The cover sensor is part of the CANVAS configuration, so enabling AFC for another unit such as a Box Turtle brings it along. Disable it in <code>printer.cfg</code>:</p>
 <div class="highlight"><pre><span></span><code>[!gcode_button toolhead_front_cover_detection]

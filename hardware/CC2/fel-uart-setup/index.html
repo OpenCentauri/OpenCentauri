@@ -2957,13 +2957,13 @@
 
 
 <h1 id="cc2-fel-uart-bench-setup">CC2 FEL &amp; UART Bench Setup</h1>
-<p>This guide describes how to set up a Centauri Carbon 2 mainboard on a bench for FEL access/eMMC recovery and UART access to u-Boot and Linux.</p>
+<p>This guide describes how to set up a Centauri Carbon 2 mainboard on a bench for FEL access for eMMC recovery and UART console access to U-Boot and Linux.</p>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
 <p>This setup is useful for:</p>
 <ul>
 <li>Accessing FEL mode for eMMC recovery</li>
-<li>Serial console access to u-Boot and Linux</li>
+<li>Serial console access to U-Boot and Linux</li>
 <li>Advanced debugging and development work</li>
 </ul>
 </div>
@@ -2971,7 +2971,7 @@
 <p class="admonition-title">Differences from the CC1</p>
 <p>The CC2 uses the same Allwinner R528/T113 SoC as the CC1, so the wiring and FEL/UART workflow are nearly identical. Two hardware differences matter:</p>
 <ul>
-<li><strong>No usable USB-C port.</strong> The CC1's USB-C FEL options (modified cable / power blocker) don't exist here — the CC2's external "USB-C-shaped" connector is a <strong>2-pin 24V power terminal, not USB</strong>. On the CC2 you reach the FEL USB lines through the <strong>FEL header (J6)</strong> instead.</li>
+<li><strong>No usable USB-C port.</strong> The CC1's USB-C FEL options (modified cable / power blocker) don't exist here — the CC2's external "USB-C-shaped" connector is a <strong>2-pin 24V power terminal, not USB</strong>. On the CC2, you reach the FEL USB lines through the <strong>FEL header (J6)</strong> instead.</li>
 <li><strong>No R53 resistor to short.</strong> You enter FEL with the onboard <strong>buttons</strong> (SW1/SW2), not by shorting a resistor.</li>
 </ul>
 </div>
@@ -2984,7 +2984,7 @@
 <li>Dupont jumper cables for the UART wiring are often included with the dongle</li>
 </ul>
 </li>
-<li><strong>FEL USB Connection</strong> — a <strong>USB-A male to dupont female cable</strong> wired to the board's <strong>FEL header (J6)</strong>. Unlike the CC1 there is no USB-C port to use, so this header is the only FEL entry point. (Sold pre-assembled as "USB to dupont" / "USB to 4-pin" — e.g., <a href="https://www.amazon.com/dp/B09ZFKFPHS">Amazon Link</a> — or solder one from a sacrificial USB-A cable.)</li>
+<li><strong>FEL USB Connection</strong> — a <strong>USB-A male to DuPont female cable</strong> wired to the board's <strong>FEL header (J6)</strong>. Unlike the CC1, there is no USB-C port to use, so this header is the only FEL entry point. (Sold pre-assembled as "USB to dupont" / "USB to 4-pin" — e.g., <a href="https://www.amazon.com/dp/B09ZFKFPHS">Amazon Link</a> — or solder one from a sacrificial USB-A cable.)</li>
 </ul>
 <h2 id="critical-warnings">Critical Warnings</h2>
 <div class="admonition danger">
@@ -2994,9 +2994,9 @@
 <div class="admonition warning">
 <p class="admonition-title">Safety Precautions</p>
 <ul>
-<li><strong>Ground Continuity:</strong> Ensure continuity of Ground between all peripherals</li>
+<li><strong>Ground Continuity:</strong> Ensure ground continuity between all peripherals</li>
 <li><strong>Loose Wires:</strong> If a 24V power/ground wire comes loose, it can cause power to flow across the UART, which <strong>will destroy one or more board chips</strong></li>
-<li><strong>Power Sequencing:</strong> <strong>Do not</strong> plug or unplug components (even the USB) while anything is powered up. Insert the USB and USB-UART connections while the board is <strong>powered down</strong></li>
+<li><strong>Power Sequencing:</strong> <strong>Do not</strong> plug or unplug components (including USB connections) while anything is powered up. Connect the USB and USB-UART cables while the board is <strong>powered down</strong></li>
 </ul>
 </div>
 <h2 id="step-by-step-hookup">Step-by-Step Hookup</h2>
@@ -3022,7 +3022,7 @@
 <p>UART0 is the <strong>lower</strong> 4-pin row of the 2×4 UART0/DSP header (the upper row is the DSP console). See the <strong>UART0/DSP</strong> tab on the <a href="../mainboard/">mainboard pinout</a> page for the exact pin locations.</p>
 <p><a class="glightbox" data-type="image" href="../assets/UART_headers.jpg"><img alt="CC2 UART headers" src="../assets/UART_headers.jpg" width="500" /></a></p>
 <h3 id="3-fel-usb-connection">3. FEL / USB Connection</h3>
-<p>The CC2 has no USB-C port for FEL — connect through the <strong>FEL header (J6)</strong> using a <strong>USB-A male to dupont female cable</strong>.</p>
+<p>The CC2 has no USB-C port for FEL — connect through the <strong>FEL header (J6)</strong> using a <strong>USB-A male to DuPont female cable</strong>.</p>
 <p>Wire the FEL header to the USB-A plug as follows:</p>
 <table>
 <thead>
@@ -3070,10 +3070,10 @@
 <ol>
 <li>With the USB and UART connected and the board powered, <strong>press and hold SW2</strong> (the FEL/boot button, next to J6).</li>
 <li>While holding SW2, <strong>press and release SW1</strong> (reset, next to the UART0 header).</li>
-<li>Keep SW2 held ~2 seconds, then release.</li>
+<li>Keep holding SW2 for ~2 seconds, then release it.</li>
 </ol>
-<p>Your PC should enumerate the FEL device (USB ID <code>1F3A</code> <code>EFE8</code>). On Windows you'll need to install the WinUSB driver.</p>
-<p>For installing the WinUSB driver and the <code>sunxi-fel</code> tool, see <a href="https://github.com/OpenCentauri/cc-fw-tools/blob/main/docs/EMMC_BACKUP_RESTORE_CC2.md#2-install-tools">§2 — Install tools</a> in the CC2 eMMC backup/restore guide.</p>
+<p>Your PC should enumerate the FEL device (USB ID <code>1F3A</code> <code>EFE8</code>). On Windows, you'll need to install the WinUSB driver.</p>
+<p>For instructions on installing the WinUSB driver and the <code>sunxi-fel</code> tool, see <a href="https://github.com/OpenCentauri/cc-fw-tools/blob/main/docs/EMMC_BACKUP_RESTORE_CC2.md#2-install-tools">§2 — Install tools</a> in the CC2 eMMC backup/restore guide.</p>
 <h2 id="related-documentation">Related Documentation</h2>
 <ul>
 <li><a href="../mainboard/">CC2 Mainboard Pinout</a> — 24V input, UART0/DSP, and FEL header pin details</li>

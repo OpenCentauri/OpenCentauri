@@ -2729,11 +2729,11 @@
 
 
 <h1 id="troubleshooting">Troubleshooting</h1>
-<p>Fixes for common problems on COSMOS. Most of what follows is run from the console in the web interface, or by editing a config file there.</p>
+<p>Fixes for common problems on COSMOS. Most of these fixes involve running commands in the web interface console or editing configuration files there.</p>
 <div class="admonition note">
 <p class="admonition-title">Where the config files are</p>
-<p><code>cosmos.conf</code> and <code>printer.cfg</code> sit next to each other in the config editor of the web interface. <code>cosmos.conf</code> holds COSMOS settings, <code>printer.cfg</code> holds your Klipper configuration.</p>
-<p>You should only edit printer.cfg and add sections as needed following the <a href="https://docs.kalico.gg/Config_Reference.html">Kalico reference</a>. edits to the read only config will be overwritten on update!</p>
+<p><code>cosmos.conf</code> and <code>printer.cfg</code> sit next to each other in the config editor of the web interface. <code>cosmos.conf</code> holds COSMOS settings; <code>printer.cfg</code> holds your Klipper configuration.</p>
+<p>For Klipper configuration changes, edit only <code>printer.cfg</code> and add sections as needed following the <a href="https://docs.kalico.gg/Config_Reference.html">Kalico reference</a>. Updates overwrite changes to the read-only configuration!</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Check your version first</p>
@@ -2745,7 +2745,7 @@
 <li><a href="printing/">Printing and slicer issues</a> — emergency stops at print start, old files failing, purge placement, screen previews</li>
 <li><a href="stability/">Stability and memory</a> — <code>Timer too close</code>, MCU shutdowns, calibration freezing partway through</li>
 <li><a href="z-offset/">Z offset</a> — saving an offset with nozzle Z homing enabled</li>
-<li><a href="canvas/">CANVAS and AFC</a> — hub not clear, wrong colours, cover detection on non-CANVAS printers</li>
+<li><a href="canvas/">CANVAS and AFC</a> — hub not clear, wrong colors, cover detection on non-CANVAS printers</li>
 <li><a href="recovery/">Configuration and recovery</a> — replacing a toolhead or bed board</li>
 <li><a href="questions/">Common questions</a> — adaptive meshing, update channels, plugins, screen sleep, PID tuning</li>
 </ul>

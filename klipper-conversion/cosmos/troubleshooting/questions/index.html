@@ -2724,8 +2724,8 @@
 <h1 id="common-questions">Common questions</h1>
 <details class="question">
 <summary><strong>How do I enable adaptive meshing?</strong></summary>
-<p>Adaptive meshing is not enabled by default. If you always print with the same material and you don't swap build plates often then any benefit it provides may be negligible and it will slow down printing times.</p>
-<p>If you want to enable it go to <code>cosmos.conf</code>, in the config editor next to <code>printer.cfg</code>:</p>
+<p>Adaptive meshing is not enabled by default. If you always print with the same material and you don't swap build plates often, then any benefit it provides may be negligible and it will increase print times.</p>
+<p>To enable it, open <code>cosmos.conf</code> next to <code>printer.cfg</code> in the configuration editor:</p>
 <div class="highlight"><pre><span></span><code>[klipper]
 # Probe only the print area for each print instead of loading the default bed mesh. Requires nozzle_z_homing to be enabled.
 adaptive_mesh = True
@@ -2733,18 +2733,18 @@ adaptive_mesh = True
 <p>It requires <code>nozzle_z_homing</code> to be enabled as well, so set both:</p>
 <div class="highlight"><pre><span></span><code>nozzle_z_homing = True
 </code></pre></div>
-<p>Reboot the whole machine afterwards. With adaptive meshing off, COSMOS loads the saved <code>default</code> mesh instead of probing the area each print uses.</p>
+<p>Reboot the whole machine afterward. With adaptive meshing off, COSMOS loads the saved <code>default</code> mesh instead of probing the area each print uses.</p>
 </details>
 <details class="question">
 <summary><strong>I changed something in <code>cosmos.conf</code> and nothing happened</strong></summary>
-<p>Some changes in cosmos.conf only take effect on a full boot. Power cycle the printer or run <code>REBOOT_MACHINE</code>, then check again.</p>
+<p>Some changes in <code>cosmos.conf</code> only take effect on a full boot. Power cycle the printer or run <code>REBOOT_MACHINE</code>, then check again.</p>
 </details>
 <details class="question">
 <summary><strong>Klipper won't start after enabling CANVAS</strong></summary>
-<p>If CANVAS hardware is detected while its configuration is not loaded klippy will not start. Confirm <code>elegoo_canvas = True</code> under <code>[extras]</code> in <code>cosmos.conf</code>, and that you are on a build that includes CANVAS support. See the <a href="../../ams/#elegoo-canvas">AMS support</a> page.</p>
+<p>If CANVAS hardware is detected while its configuration is not loaded, klippy will not start. Confirm <code>elegoo_canvas = True</code> under <code>[extras]</code> in <code>cosmos.conf</code>, and that you are on a build that includes CANVAS support. See the <a href="../../ams/#elegoo-canvas">AMS support</a> page.</p>
 </details>
 <details class="question">
-<summary><strong>Why doesn't ___ update people are talking about show up?</strong></summary>
+<summary><strong>Why doesn't the update people are talking about show up?</strong></summary>
 <p>Check the <code>[update]</code> section of <code>cosmos.conf</code>. <code>release</code> selects the channel; <code>stable</code> follows tagged releases, <code>nightly</code> follows the latest build. Some features reach nightly well before they appear in a stable release. <code>check_for_updates</code> controls whether COSMOS looks for updates on startup at all.</p>
 </details>
 <details class="question">
@@ -2753,7 +2753,7 @@ adaptive_mesh = True
 </details>
 <details class="question">
 <summary><strong>Can I install a Klipper plugin to fix this?</strong></summary>
-<p>Probably not. The stock mainboard is extremely resource limited and there is very little headroom for anything outside standard Klipper/Kalico. Adding plugins is a common cause of problems rather than a fix for them.</p>
+<p>Probably not. The stock mainboard is extremely limited in resources and there is very little headroom for anything outside standard Klipper/Kalico. Adding plugins is a common cause of problems rather than a fix for them.</p>
 </details>
 <details class="question">
 <summary><strong>How do I stop the screen turning off after 10 minutes?</strong></summary>
@@ -2765,11 +2765,11 @@ display_sleep_sec: -1
 </details>
 <details class="question">
 <summary><strong>PID calibration keeps getting interrupted</strong></summary>
-<p><code>calibration did not finish in time</code> during extruder PID tuning was caused by the extruder <code>smooth_time</code> being set too high. Current builds sets <code>smooth_time: 1.5</code>, so update first. If you are still affected, override it in <code>printer.cfg</code>:</p>
+<p><code>calibration did not finish in time</code> during extruder PID tuning was caused by the extruder <code>smooth_time</code> being set too high. Current builds set <code>smooth_time: 1.5</code>, so update first. If you are still affected, override it in <code>printer.cfg</code>:</p>
 <div class="highlight"><pre><span></span><code>[extruder]
 smooth_time: 1.5
 </code></pre></div>
-<p>While we have found 1.5 is a good consensus option for stock and available aftermarket alternative hotends every printer is different. If you are having issues getting issues with 1.5 second smoothing time you may want to increase or decrease it slightly. Report results to the <a href="https://discord.gg/t6Cft3wNJ3">OpenCentauri Discord</a>.</p>
+<p>We have found that a smoothing time of 1.5 seconds works well for stock and available aftermarket hotends, but every printer is different. If you are having issues with this value, try increasing or decreasing it slightly. Report results to the <a href="https://discord.gg/t6Cft3wNJ3">OpenCentauri Discord</a>.</p>
 </details>
 <details class="question">
 <summary><strong>Something else is broken</strong></summary>

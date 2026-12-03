@@ -2859,10 +2859,10 @@
 <h1 id="cc2-bed">CC2 Bed</h1>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
-<p>The Bed runs on mains AC current at 110/220 V. <strong>These voltages may be lethal.</strong> Exercise extreme caution around the bed and SSR board.</p>
+<p>The bed runs on mains AC power at 110/220 V. <strong>These voltages may be lethal.</strong> Exercise extreme caution around the bed and SSR board.</p>
 </div>
 <h2 id="bed-heating-ssr-board">Bed Heating SSR Board</h2>
-<p><a href="../../CC1/bed/#bed-heating-ssr-board">Like the CC1</a> the CC2 uses a solid state relay (SSR) board to control the mains bed heating.</p>
+<p><a href="../../CC1/bed/#bed-heating-ssr-board">Like the CC1</a>, the CC2 uses a solid-state relay (SSR) board to control the mains-powered bed heater.</p>
 <table>
 <thead>
 <tr>
@@ -2898,7 +2898,7 @@
 </tr>
 </tbody>
 </table>
-<p>The bed is its own Klipper MCU and some pressure sensors <a href="../../CC1/bed/#bed-leveling-board">similar on the CC1</a>. However on the CC2 board does not use four discrete HX711 amplifiers for strain gauge polling as on the CC1 but instead has a single amplifier IC.</p>
+<p>The bed has its own Klipper MCU and pressure sensors, <a href="../../CC1/bed/#bed-leveling-board">similar to the CC1</a>. However, the CC2 board uses a single amplifier IC for strain gauge polling instead of the four discrete HX711 amplifiers used on the CC1.</p>
 <h2 id="bed-mcu">Bed MCU</h2>
 <table>
 <thead>

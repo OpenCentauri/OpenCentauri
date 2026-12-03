@@ -3045,30 +3045,30 @@
 <h1 id="updates">Updates</h1>
 <h2 id="updating-locally-via-usb">Updating locally (via USB)</h2>
 <ol>
-<li>Download a firmware from one of the package URLs in the <a href="#firmware-update-archive">Firmware update archive</a> section.</li>
-<li>Rename the just downloaded file to <code>update.bin</code>.</li>
-<li>Plug in a USB thumb drive and put <code>update.bin</code> on the root of the USB.</li>
-<li>Plug the USB into the Centauri Carbon and power it on.</li>
+<li>Download a firmware package from one of the package URLs in the <a href="#firmware-update-archive">Firmware update archive</a> section.</li>
+<li>Rename the downloaded file to <code>update.bin</code>.</li>
+<li>Plug in a USB thumb drive and place <code>update.bin</code> in the root of the USB drive.</li>
+<li>Plug the USB drive into the Centauri Carbon and power it on.</li>
 <li>Accept the update prompt.</li>
 </ol>
 <figure>
-<p><a class="glightbox" data-type="image" href="../../assets/localupdate.jpg"><img alt="localupdate" src="../../assets/localupdate.jpg" width="400" /></a></p>
+<p><a class="glightbox" data-type="image" href="../../assets/localupdate.jpg"><img alt="Local firmware update prompt" src="../../assets/localupdate.jpg" width="400" /></a></p>
 <figcaption>
 <p>Credit to Sims on the OpenCentauri Discord.</p>
 </figcaption>
 </figure>
 <p>Note: Instead of using <code>update.bin</code>, you can also use <code>update/update.swu</code>.</p>
 <h2 id="decrypting-unpacking-updates">Decrypting &amp; Unpacking updates</h2>
-<p><em>Need a hint on where to find the decryption key and iv? Look inside the python file...</em></p>
+<p><em>Need a hint on where to find the decryption key and IV? Look inside the Python file...</em></p>
 <ol>
-<li>Download a firmware from one of the package URLs in the <a href="#firmware-update-archive">Firmware update archive</a> section.</li>
-<li>Run <a href="../../assets/unpack.py">the unpack.py python script</a> to unpack the update<ul>
+<li>Download a firmware package from one of the package URLs in the <a href="#firmware-update-archive">Firmware update archive</a> section.</li>
+<li>Run <a href="../../assets/unpack.py">the unpack.py Python script</a> to unpack the update.<ul>
 <li>Usage: <code>python unpack.py &lt;filename&gt; &lt;key&gt; &lt;iv&gt;</code></li>
-<li>Note: Needs the openssl commandline installed</li>
-<li>Alternatively, use the online unpacker below</li>
+<li>Note: Requires the OpenSSL command-line tool to be installed.</li>
+<li>Alternatively, use the online unpacker below.</li>
 </ul>
 </li>
-<li>You will get an <code>update.swu</code> file. You can open this file in 7zip. This archive contains all partitions that will be replaced during an update.</li>
+<li>You will get an <code>update.swu</code> file. You can open this file in 7-Zip. This archive contains all partitions that will be replaced during an update.</li>
 </ol>
 <figure>
 <p><a class="glightbox" data-type="image" href="../../assets/swu.png"><img alt="update contents" src="../../assets/swu.png" width="400" /></a></p>
@@ -3080,15 +3080,15 @@
 <summary>Online Firmware unpacker</summary>
 <p><iframe src="/extras/cc1_update_decrypt.html" width="100%" height="500"></iframe></p>
 </details>
-<p>The Centauri Carbon makes use of an <a href=".././partitions/">A/B partition scheme</a>. When an update is applied, the update is applied to the inactive slot. After the update is applied, the machine switches A/B around so the next boot uses the previously inactive slot. The Centauri Carbon makes use of <code>swupdate</code> for updates.</p>
+<p>The Centauri Carbon uses <code>swupdate</code> with an <a href=".././partitions/">A/B partition scheme</a>. Updates are written to the inactive slot. After an update, the machine switches slots so the next boot uses the updated slot.</p>
 <p>Internally, the following commands are used, where %s is the path to the .swu file:</p>
 <ul>
 <li>A-&gt;B: <code>swupdate -i %s -e stable,now_A_next_B -k /etc/swupdate_public.pem -p reboot &amp;</code></li>
 <li>B-&gt;A: <code>swupdate -i %s -e stable,now_B_next_A -k /etc/swupdate_public.pem -p reboot &amp;</code></li>
 </ul>
 <h2 id="firmware-update-archive">Firmware update archive</h2>
-<p>The Centauri Carbon during startup checks <a href="https://mms.chituiot.com/mainboardVersionUpdate/getInfo.do7?machineType=ELEGOO%20Centauri%20Carbon&amp;machineId=0&amp;version=1.4.46&amp;lan=en&amp;firmwareType=1">an endpoint on chituiot.com</a> to check if a new firmware update is available. Note that that endpoint requires a relatively new version of the firmware to be provided in the URL.
-Below are archives of what this endpoint provided at the stated date.</p>
+<p>During startup, the Centauri Carbon checks <a href="https://mms.chituiot.com/mainboardVersionUpdate/getInfo.do7?machineType=ELEGOO%20Centauri%20Carbon&amp;machineId=0&amp;version=1.4.46&amp;lan=en&amp;firmwareType=1">an endpoint on chituiot.com</a> to determine whether a firmware update is available. This endpoint requires a relatively new version of the firmware to be provided in the URL.
+The entries below archive the responses from this endpoint on the stated dates.</p>
 <h3 id="v1449-released-29072026">v1.4.49 (Released 29/07/2026)</h3>
 <p><a class="md-button md-button--primary" href="https://download.chitubox.com/chitusystems/chitusystems/public/printer/firmware/release/1/ca8e1d9a20974a5896f8f744e780a8a7/1/1.4.49/2026-07-29/a51b5052093940708c28c2bb7431aed6.bin" referrerpolicy="no-referrer">Download</a></p>
 <p>Changelog:</p>
@@ -3097,7 +3097,7 @@ Below are archives of what this endpoint provided at the stated date.</p>
 <li>Resolved multiple UI interaction experience issues.</li>
 <li>Updated partial material information on the material management page.</li>
 <li>Fixed rare cases where the device would freeze during operation.</li>
-<li>Addressed known Wi‑Fi instability connection issues</li>
+<li>Addressed known Wi‑Fi connection instability issues.</li>
 </ol>
 <details class="info">
 <summary>Raw response:</summary>
@@ -3128,7 +3128,7 @@ Below are archives of what this endpoint provided at the stated date.</p>
 3. Upgraded the UI from the basic version to the standard version.</p>
 <p>Bug Fixes:
 1. Fixed various UI issues.
-2. Fixed an issue where incorrect filament was used for the wipe line when printing multi-color models after loading. filament into slot 1.
+2. Fixed an issue where incorrect filament was used for the wipe line when printing multi-color models after loading filament into slot 1.
 3. Fixed multiple system freeze issues.</p>
 <details class="info">
 <summary>Raw response:</summary>
@@ -3158,7 +3158,7 @@ Below are archives of what this endpoint provided at the stated date.</p>
 <li>Enabled purge G-code during printing and added support for purge parameters via M6211.</li>
 <li>Upgraded the UI from the basic version to the standard version.</li>
 <li>Added support for sending multi-color files from ElegooSlicer on Centauri Carbon.</li>
-<li>Added multi-color channel selection in the Centauri Carbo WebUI.</li>
+<li>Added multi-color channel selection in the Centauri Carbon web interface.</li>
 <li>Updated the RFID tag reading area.</li>
 <li>Updated built-in filament profiles and related restrictions in the filament settings page.</li>
 </ol>
@@ -3267,7 +3267,7 @@ Below are archives of what this endpoint provided at the stated date.</p>
 </ol>
 <p>Known issues:</p>
 <ul>
-<li>Webui cannot be interacted with during a print</li>
+<li>The web interface cannot be used during a print</li>
 </ul>
 <h3 id="v1129-released-18062025">v1.1.29 (Released 18/06/2025)</h3>
 <p><a class="md-button md-button--primary" href="https://download.chitubox.com/chitusystems/chitusystems/public/printer/firmware/release/1/ca8e1d9a20974a5896f8f744e780a8a7/1/1.1.29/2025-06-18/810e5a7e9518452c9172e11a7d04a683.bin" referrerpolicy="no-referrer">Download</a></p>
@@ -3282,7 +3282,7 @@ Below are archives of what this endpoint provided at the stated date.</p>
 </ol>
 <p>Known issues:</p>
 <ul>
-<li>Webui cannot be interacted with during a print</li>
+<li>The web interface cannot be used during a print</li>
 </ul>
 <details class="info">
 <summary>Raw response:</summary>

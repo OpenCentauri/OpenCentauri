@@ -3013,13 +3013,13 @@
 
 
 <h1 id="fel-uart-bench-setup">FEL &amp; UART Bench Setup</h1>
-<p>This guide describes how to set up a Centauri Carbon mainboard on a bench for FEL access/eMMC recovery and UART access to u-Boot and Linux.</p>
+<p>This guide describes how to set up a Centauri Carbon mainboard on a bench for FEL access for eMMC recovery and UART console access to U-Boot and Linux.</p>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
 <p>This setup is useful for:</p>
 <ul>
 <li>Accessing FEL mode for eMMC recovery</li>
-<li>Serial console access to u-Boot and Linux</li>
+<li>Serial console access to U-Boot and Linux</li>
 <li>Advanced debugging and development work</li>
 </ul>
 </div>
@@ -3032,9 +3032,9 @@
 </ul>
 </li>
 <li><strong>FEL USB Connection</strong> – Choose one of the following options:<ul>
-<li><em>Option A:</em> <strong>Modified USB-A to USB-C Cable</strong> (connects to board's USB-C port) – The VCC (Red) wire must be severed inside the cable, leaving DATA+, DATA-, and Ground intact</li>
-<li><em>Option B:</em> <strong>USB Power Blocker</strong> (connects to a USB-A to C cable via board's USB-C port) – A USB-A power blocker dongle combined with a normal USB-A to C cable (e.g., <a href="https://amzn.to/49mVp3F">Amazon Link</a>)</li>
-<li><em>Option C:</em> <strong>Soldered J5 USB Header</strong> (requires soldering) – Solder headers to the unpopulated J5 connector and use a USB-A male to dupont female cable</li>
+<li><em>Option A:</em> <strong>Modified USB-A to USB-C Cable</strong> (connects to the board's USB-C port) – The VCC (Red) wire must be severed inside the cable, leaving DATA+, DATA-, and Ground intact</li>
+<li><em>Option B:</em> <strong>USB Power Blocker</strong> (connects to a USB-A to C cable via the board's USB-C port) – A USB-A power blocker dongle combined with a normal USB-A to C cable (e.g., <a href="https://amzn.to/49mVp3F">Amazon Link</a>)</li>
+<li><em>Option C:</em> <strong>Soldered J5 USB Header</strong> (requires soldering) – Solder headers to the unpopulated J5 connector and use a USB-A male to DuPont female cable</li>
 </ul>
 </li>
 <li><strong>Dupont Jumper Cables</strong> (<a href="https://amzn.to/44RJQAe">Link 1</a>, <a href="https://amzn.to/3NsB5GE">Link 2</a>)</li>
@@ -3047,9 +3047,9 @@
 <div class="admonition warning">
 <p class="admonition-title">Safety Precautions</p>
 <ul>
-<li><strong>Ground Continuity:</strong> Ensure continuity of Ground between all peripherals</li>
+<li><strong>Ground Continuity:</strong> Ensure ground continuity between all peripherals</li>
 <li><strong>Loose Wires:</strong> If a 24V power/ground wire comes loose, it can cause power to flow across the UART, which <strong>will destroy one or more board chips</strong></li>
-<li><strong>Power Sequencing:</strong> <strong>Do not</strong> plug or unplug components (even the USB) while anything is powered up. Insert the USB and USB-UART connections while the board is <strong>powered down</strong></li>
+<li><strong>Power Sequencing:</strong> <strong>Do not</strong> plug or unplug components (including USB connections) while anything is powered up. Connect the USB and USB-UART cables while the board is <strong>powered down</strong></li>
 </ul>
 </div>
 <h2 id="step-by-step-hookup">Step-by-Step Hookup</h2>
@@ -3071,7 +3071,7 @@
 </ul>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p>Do not connect the VCC pin on the Serial UART</p>
+<p>Do not connect the VCC pin on the serial UART.</p>
 </div>
 <p>See the <strong>UART0</strong> tab on the <a href="../mainboard/">mainboard pinout</a> page for the exact pin locations.</p>
 <p><a class="glightbox" data-type="image" href="../assets/CC-Board-UART.jpg"><img alt="CC Board UART" src="../assets/CC-Board-UART.jpg" /></a></p>
@@ -3094,8 +3094,8 @@
 <p><strong>Step 1: Solder the unpopulated USB header J5</strong></p>
 <p><a class="glightbox" data-type="image" href="../../../software/assets/J5circled.jpg"><img alt="J5 Location" src="../../../software/assets/J5circled.jpg" width="400" /></a></p>
 <p><strong>Step 2: Connect to your computer</strong></p>
-<p>Connect the mainboard to your PC using a USB-A male to dupont female cable.
-The pinout of the dupont connectors is as follows:</p>
+<p>Connect the mainboard to your PC using a USB-A male to DuPont female cable.
+The pinout of the DuPont connectors is as follows:</p>
 <table>
 <thead>
 <tr>
@@ -3116,7 +3116,7 @@ The pinout of the dupont connectors is as follows:</p>
 <td>2</td>
 <td>DP</td>
 <td>DP</td>
-<td>DP and DM are switched compared to standard USB pinout</td>
+<td>DP and DM are switched compared to the standard USB pinout</td>
 </tr>
 <tr>
 <td>3</td>
@@ -3134,12 +3134,12 @@ The pinout of the dupont connectors is as follows:</p>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Note that DP and DM are switched compared to standard USB pinout.</p>
+<p>Note that DP and DM are switched compared to the standard USB pinout.</p>
 </div>
 <hr />
 <p>For instructions on entering FEL mode and installing drivers, see the <a href="../../../software/FEL-mode/">FEL mode software guide</a>.</p>
 <h3 id="4-full-setup">4. Full Setup</h3>
-<p>The complete system when connected should look like this:</p>
+<p>The fully connected system should look like this:</p>
 <p><a class="glightbox" data-type="image" href="../assets/USBCFEL-plus-UART.jpg"><img alt="Full System Connected" src="../assets/USBCFEL-plus-UART.jpg" /></a></p>
 <h2 id="related-documentation">Related Documentation</h2>
 <ul>

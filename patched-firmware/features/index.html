@@ -2725,28 +2725,28 @@
 <p>Features as of v0.3.0:</p>
 <ul>
 <li>SSH (user: "root", password: "OpenCentauri")</li>
-<li>Developer features (package manager, prevent booting Klipper, etc)</li>
-<li>Bootlogo can be replaced<ul>
-<li><a href="https://github.com/OpenCentauri/cc-fw-tools/tree/main/oc-patches/replace-bootlogo-patch" target="_blank">See available bootlogos on github</a></li>
+<li>Developer features (package manager, prevent booting Klipper, etc.)</li>
+<li>Boot logo can be replaced<ul>
+<li><a href="https://github.com/OpenCentauri/cc-fw-tools/tree/main/oc-patches/replace-bootlogo-patch" target="_blank">See available boot logos on GitHub</a></li>
 </ul>
 </li>
 <li>Exhaust fan no longer automatically turns on during a print<ul>
-<li>Note: In OrcaSlicer the default profile still turns on this fan using a M106 P3 command when using PLA.</li>
-<li>Note: On Elegoo filaments present in OrcaSlicer, the <code>Exhaust fan</code> section present on the Cooling tab inside of a Filament profile is respected. If it is enabled, then exhaust fan will turn on at the specified speed.</li>
+<li>Note: In OrcaSlicer, the default profile still turns on this fan with an M106 P3 command when printing PLA.</li>
+<li>Note: For Elegoo filament profiles in OrcaSlicer, the <code>Exhaust fan</code> setting on the Cooling tab is respected. If it is enabled, the exhaust fan turns on at the specified speed.</li>
 </ul>
 </li>
 <li>Homing position has been set to the front right instead of the front left, to prevent wear on the USB toolhead cable</li>
-<li>The webui (and other integrations like octoeverywhere and home assistant) now accepts modifications during a print (bug introduced in firmware 1.1.29. This was fixed in firmware 1.1.42 but has been backported to 1.1.40)</li>
-<li>The webui's store button has been removed</li>
-<li>The webui's logo has been replaced with an OpenCentauri logo</li>
-<li>The webui's corner radius (white pixels near the corners) has been fixed</li>
+<li>The web interface and integrations such as OctoEverywhere and Home Assistant now accept modifications during a print. This fixes a bug introduced in firmware 1.1.29; the fix from 1.1.42 has been backported to 1.1.40.</li>
+<li>The web interface's store button has been removed</li>
+<li>The web interface's logo has been replaced with an OpenCentauri logo</li>
+<li>The web interface's corner radius (white pixels near the corners) has been fixed</li>
 <li>Z offset can be adjusted while the printer is idle</li>
 <li>Files can be uploaded while the printer is printing</li>
 <li>Filament usage is reported via the API</li>
 <li>Connectivity checks are blocked (web traffic issue)</li>
 <li>Official OTA updates have been replaced by OpenCentauri OTA updates</li>
 <li>Support for USB Ethernet adapters</li>
-<li>New gcode commands:<ul>
+<li>New G-code commands:<ul>
 <li><code>M8212</code> to turn off the chamber light</li>
 <li><code>M8213</code> to turn on the chamber light</li>
 <li><code>TEMPERATURE_WAIT SENSOR=box MINIMUM=XX</code> to wait until a certain temperature has been reached in the chamber</li>

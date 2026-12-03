@@ -2857,11 +2857,11 @@
 <h1 id="bed-issues">Bed issues</h1>
 <p>The load cells on the Centauri Carbon are not great, and the post-install autocalibration does not always get it right. If you are getting "probe triggered prior to movement" errors, the mesh looks wrong, or probing behaves oddly, reseating the bed assembly is the fix that has most reliably worked, followed by re-taring.</p>
 <h2 id="probing-fails-or-the-nozzle-probes-in-mid-air">Probing fails or the nozzle probes in mid-air</h2>
-<p>Symptoms include <code>Probe triggered prior to movement</code>, runs of <code>Bad probe detected. Retrying (n/6)...</code> with wildly varying Z values, <code>Probe samples exceed samples_tolerance</code>, or a print that starts several millimetres above the plate.</p>
+<p>Symptoms include <code>Probe triggered prior to movement</code>, runs of <code>Bad probe detected. Retrying (n/6)...</code> with wildly varying Z values, <code>Probe samples exceed samples_tolerance</code>, or a print that starts several millimeters above the plate.</p>
 <p>Work through these in order — the mechanical causes are the most common, and no amount of recalibration fixes them.</p>
 <ol>
 <li>
-<p><strong>Reseat the bed assembly.</strong> Remove and refit the heated bed so all springs seat evenly and the screws are tightened evenly. It is an involved job, but it is the fix that has most reliably resolved these errors. To help with leveling the bed run this command (or use the "Tram Bed" option in the Console tab on the display):</p>
+<p><strong>Reseat the bed assembly.</strong> Remove and refit the heated bed so all springs seat evenly and the screws are tightened evenly. It is an involved job, but it is the fix that has most reliably resolved these errors. To help level the bed, run this command (or use the "Tram Bed" option in the Console tab on the display):</p>
 <div class="highlight"><pre><span></span><code>MANUAL_LEVELING
 </code></pre></div>
 </li>
@@ -2874,16 +2874,16 @@
 </code></pre></div>
 </li>
 <li>
-<p><strong>Check <code>counts_per_gram</code>.</strong> It should be near <code>105</code> for CC1 and <code>25</code> for CC2. A value far from that usually means a load cell is dodgy rather than that the calibration is wrong, so recalibrating is unlikely to help.</p>
+<p><strong>Check <code>counts_per_gram</code>.</strong> It should be near <code>105</code> for CC1 and <code>25</code> for CC2. A value far from that usually means a load cell is faulty rather than incorrectly calibrated, so recalibrating is unlikely to help.</p>
 </li>
 <li><strong>Check the channels individually.</strong> Run <code>LOAD_CELL_READ</code> with an empty bed, then again with a 1-2 kg weight in the middle. All four channels should move in the same direction by broadly similar amounts. A channel with the wrong sign, or one that barely moves, points at a misinstalled or failed cell, which calibration cannot correct.</li>
 <li>
-<p><strong>Try a longer probe pullback.</strong> If the tap fails due to <code>TAP_PULLBACK_TOO_SHORT</code> error in <code>klippy.log</code>, override the shipped <code>0.4</code> in <code>printer.cfg</code>:</p>
+<p><strong>Try a longer probe pullback.</strong> If the tap fails due to a <code>TAP_PULLBACK_TOO_SHORT</code> error in <code>klippy.log</code>, override the shipped <code>0.4</code> in <code>printer.cfg</code>:</p>
 <div class="highlight"><pre><span></span><code>[load_cell_probe]
 pullback_distance: 0.6
 </code></pre></div>
 <p>Values of <code>0.5</code> and <code>0.6</code> have both helped. Note this is <code>printer.cfg</code>, so the syntax is <code>key: value</code> with a colon — using <code>=</code> here silently does nothing.
-7. <strong>Try slower probing moves.</strong> If the tap fails due to <code>TAP_CHRONOLOGY</code> or <code>TAP_SHAPE_INVALID</code> error in <code>klippy.log</code>, override the shipped <code>2.0</code> speed in <code>printer.cfg</code>:</p>
+7. <strong>Try slower probing moves.</strong> If the tap fails due to a <code>TAP_CHRONOLOGY</code> or <code>TAP_SHAPE_INVALID</code> error in <code>klippy.log</code>, override the shipped <code>2.0</code> speed in <code>printer.cfg</code>:</p>
 <div class="highlight"><pre><span></span><code>[load_cell_probe]
 speed: 1.0
 </code></pre></div>
@@ -2892,14 +2892,14 @@ speed: 1.0
 <h2 id="load-cell-force-safety-limit">Load cell force safety limit</h2>
 <div class="highlight"><pre><span></span><code>Load Cell Probe Error: current absolute force of 2045.4g exceeds force_safety_limit (+/-2000.0g) before probing!
 </code></pre></div>
-<p>The cells are reading a large standing force before the probe even starts. Reported most often on a hot bed, and it can fail most attempts while a cold first print of the day succeeds.</p>
-<p>Unplug the load cell connectors and plug them back in. If that does not hold, the bed assembly or a cell itself is suspect. Recalibrating does <strong>not</strong> fix this — users have completed a clean calibration and still hit it. Do not raise <code>force_safety_limit</code> to work around it; it exists to stop the toolhead driving into the plate.</p>
+<p>The cells are reading a large standing force before the probe even starts. This is reported most often on a hot bed: most attempts may fail even when the first print of the day succeeds on a cold bed.</p>
+<p>Unplug the load cell connectors and plug them back in. If that does not resolve the problem consistently, the bed assembly or a cell itself is suspect. Recalibrating does <strong>not</strong> fix this — users have completed a clean calibration and still hit it. Do not raise <code>force_safety_limit</code> to work around it; it exists to stop the toolhead driving into the plate.</p>
 <div class="admonition note">
 <p class="admonition-title">This warning is normal</p>
 <p><code>WARNING: Load cell capacity is more than 25Kg! Check wiring and consider using a higher sensor gain.</code> is expected on this printer and can be ignored. Klipper is not built for four parallel load cells, so the reported capacity is meaningless here.</p>
 </div>
 <h2 id="recalibrating-the-load-cells">Recalibrating the load cells</h2>
-<p>Try the steps above first, recalibration is worth doing once re-taring has failed. You need something of a known mass to press on the bed. A full spool of filament is roughly 1200 g and works well. The weight must be between 50 g and 25000 g.</p>
+<p>Try the steps above first. Recalibration is worth trying if re-taring has failed. You need something of a known mass to press on the bed. A full spool of filament is roughly 1200 g and works well. The weight must be between 50 g and 25000 g.</p>
 <ol>
 <li>Clear the bed completely and let the printer sit idle.</li>
 <li>
@@ -2931,7 +2931,7 @@ speed: 1.0
 </code></pre></div>
 </li>
 <li>
-<p><a href="#redoing-the-bed-mesh">Redo the bed mesh</a> afterwards. The old mesh was probed against the old calibration and is no longer valid.</p>
+<p><a href="#redoing-the-bed-mesh">Redo the bed mesh</a> afterward. The old mesh was probed against the old calibration and is no longer valid.</p>
 </li>
 </ol>
 <div class="admonition tip">
@@ -2943,7 +2943,7 @@ speed: 1.0
 <div class="highlight"><pre><span></span><code>BED_MESH_CALIBRATE BED_TEMP=60
 SAVE_CONFIG
 </code></pre></div>
-<p>Use the temperature you actually print at. Leveling at temperature avoids bed warp and gives noticeably better first layers on materials like ABS. There is also a button for this macro with a dropdown to enter print temperature in the webui.</p>
+<p>Use the temperature you actually print at. Leveling at temperature avoids bed warp and gives noticeably better first layers on materials like ABS. There is also a button for this macro with a drop-down menu to enter the print temperature in the web interface.</p>
 
 
 

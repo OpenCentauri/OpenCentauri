@@ -2811,9 +2811,9 @@
 
 
 <h1 id="stability-and-memory">Stability and memory</h1>
-<p>The mainboard has 128 MB of RAM and sits at high utilisation even when idle, so most stability failures are resource exhaustion rather than logic bugs.</p>
+<p>The mainboard has 128 MB of RAM and sits at high utilization even when idle, so most stability failures are resource exhaustion rather than logic bugs.</p>
 <h2 id="timer-too-close-or-an-mcu-shutdown-mid-print"><code>Timer too close</code> or an MCU shutdown mid-print</h2>
-<p>In typical use without additional plugins COSMOS is very stable at this point but memory is still very limited so extra load can percipitate errors. There is no complete fix for this, it is a limitation of the hardware. What reduces it:</p>
+<p>COSMOS is generally very stable in typical use without additional plugins. However, memory is limited, so extra load can trigger errors. There is no complete fix for this hardware limitation, but the following steps can reduce the risk:</p>
 <ul>
 <li>Keep the bed mesh at the default size. Raising it to something like 30x30 reliably causes crashes.</li>
 <li>Do not use adaptive or dynamic pressure advance.</li>
@@ -2821,11 +2821,11 @@
 </ul>
 <p>Running a CANVAS makes this more likely, because AFC adds to the load. </p>
 <h2 id="calibration-freezes-or-the-screen-goes-dark-partway-through">Calibration freezes or the screen goes dark partway through</h2>
-<p>Usually at the resonance and input shaper step, which is the heaviest thing the printer does. Power cycle and run it again — it often succeeds on the second or third attempt. To retry only that step rather than the whole routine, run <code>SHAPER_CALIBRATE</code>.</p>
+<p>This usually happens during the resonance and input shaper step, which is the most resource-intensive task the printer performs. Power cycle and run it again — it often succeeds on the second or third attempt. To retry only that step rather than the whole routine, run <code>SHAPER_CALIBRATE</code>.</p>
 <p>If a failed calibration left the printer in a bad state, COSMOS keeps a copy of your previous <code>printer.cfg</code> in the <code>config-backups</code> folder.</p>
 <div class="admonition note">
 <p class="admonition-title">The screen and camera turning off during calibration is normal</p>
-<p>Both the GUI and camera services are stopped during input shaper calibration and are restarted afterwards.</p>
+<p>Both the GUI and camera services are stopped during input shaper calibration and are restarted afterward.</p>
 </div>
 
 

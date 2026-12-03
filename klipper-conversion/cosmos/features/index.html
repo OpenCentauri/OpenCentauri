@@ -2031,7 +2031,7 @@
   <a href="#wifi-recovery-set-a-wifi-network-via-usb" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Wifi recovery: Set a wifi network via USB
+        Wi-Fi recovery: Set a Wi-Fi network via USB
       </span>
     </span>
   </a>
@@ -3011,7 +3011,7 @@
   <a href="#wifi-recovery-set-a-wifi-network-via-usb" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Wifi recovery: Set a wifi network via USB
+        Wi-Fi recovery: Set a Wi-Fi network via USB
       </span>
     </span>
   </a>
@@ -3055,7 +3055,7 @@
 
 
 <h1 id="cosmos-extra-features">COSMOS Extra Features</h1>
-<p>This page outlines features specific to COSMOS (not to Klipper!), like how configuration works, what macros we added and what recovery options we added.</p>
+<p>This page covers COSMOS-specific features, including configuration, custom macros, and recovery options.</p>
 <h2 id="custom-macros">Custom Macros</h2>
 <h3 id="check_calibration">CHECK_CALIBRATION</h3>
 <p>Checks whether the input shaper, default bed mesh, load cells, and extruder PID have been calibrated. If anything is missing, select <code>Calibrate All</code> in the prompt to run the complete calibration routine.</p>
@@ -3063,7 +3063,7 @@
 <p>Example: <code>CHECK_CALIBRATION</code></p>
 <h3 id="bed_mesh_calibrate">BED_MESH_CALIBRATE</h3>
 <p>Heats the bed to the requested temperature, homes the printer, cleans the nozzle, calibrates the load-cell Z home, and creates a bed mesh. It also calibrates the Z offset when nozzle Z homing is disabled.</p>
-<p>Args:</p>
+<p>Arguments:</p>
 <ul>
 <li><code>BED_TEMP</code>: number. Optional; defaults to the bed's current target or 60 °C.</li>
 </ul>
@@ -3071,19 +3071,19 @@
 <p>Run <code>SAVE_CONFIG</code> after the calibration to save the new mesh.</p>
 <h3 id="load_filament">LOAD_FILAMENT</h3>
 <p>Loads filament into the toolhead. After loading, a prompt asks if you want to extrude more.</p>
-<p>Args:</p>
+<p>Arguments:</p>
 <ul>
 <li>EXTRUDER_TEMP: number. Optional.</li>
 </ul>
 <p>Example: <code>LOAD_FILAMENT EXTRUDER_TEMP=250</code></p>
 <h3 id="unload_filament">UNLOAD_FILAMENT</h3>
-<p>Unloads filament from the toolhead. This utilises the filament cutter and keeps the extruder cold.</p>
+<p>Unloads filament from the toolhead. This uses the filament cutter and keeps the extruder cold.</p>
 <p>Example: <code>UNLOAD_FILAMENT</code></p>
 <h2 id="klipper-configuration">Klipper Configuration</h2>
-<p>COSMOS uses Klipper under the hood, and allows the user to edit its configuration. The configuration can be edited via the webui.</p>
+<p>COSMOS uses Klipper and lets you edit its configuration through the web interface.</p>
 <p>Relevant files are:</p>
 <ul>
-<li><code>printer.cfg</code>: User facing configuration. Add your custom Klipper macros in here. SAVE_CONFIG saves its configuration to this file as well.</li>
+<li><code>printer.cfg</code>: User configuration. Add your custom Klipper macros here. SAVE_CONFIG also saves configuration to this file.</li>
 <li><code>klipper-readonly/*.cfg</code>: System configuration managed by COSMOS. Do not edit these files because firmware updates reset them and discard any changes. To override a section, copy the relevant section into <code>printer.cfg</code> and edit it there.</li>
 </ul>
 <h2 id="cosmos-settings">COSMOS settings</h2>
@@ -3144,18 +3144,18 @@ SAVE_CONFIG
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">USB</label><label for="__tabbed_2_2">UART/FEL</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>COSMOS offers 2 recovery options on USB devices</p>
-<h3 id="wifi-recovery-set-a-wifi-network-via-usb">Wifi recovery: Set a wifi network via USB</h3>
-<p>Create a file called <code>wpa_supplicant.conf</code> on the root of your USB drive. Use the following template:</p>
+<p>COSMOS offers two recovery options through USB drives.</p>
+<h3 id="wifi-recovery-set-a-wifi-network-via-usb">Wi-Fi recovery: Set a Wi-Fi network via USB</h3>
+<p>Create a file called <code>wpa_supplicant.conf</code> in the root of your USB drive. Use the following template:</p>
 <div class="highlight"><pre><span></span><code>ctrl_interface=/var/run/wpa_supplicant
 network={
     ssid="ssid"
     psk="plaintext_password"
 }
 </code></pre></div>
-<p>When the USB is inserted, the <code>wpa_supplicant.conf</code> will be deleted. Reboot your machine for the changes to take effect.</p>
+<p>When the USB drive is inserted, <code>wpa_supplicant.conf</code> will be deleted. Reboot your machine for the changes to take effect.</p>
 <h3 id="firmware-recovery-install-an-swu-via-usb">Firmware recovery: Install an .swu via USB</h3>
-<p>Copy a .swu file as <code>emergency.swu</code> on the root of your USB device. When the USB is inserted, it will move the file to <code>emergency.swu.installed</code> and install it. If klipper is running, it will show a pop up dialog with the installation progress. Reboot after the intstallation has finished.</p>
+<p>Copy a .swu file to the root of your USB drive and name it <code>emergency.swu</code>. When the USB drive is inserted, COSMOS renames the file to <code>emergency.swu.installed</code> and installs it. If Klipper is running, a pop-up dialog shows the installation progress. Reboot after the installation has finished.</p>
 </div>
 <div class="tabbed-block">
 <p>UART/FEL is supported under COSMOS. See <a href="../../../hardware/CC1/fel-uart-setup/">the UART/FEL setup docs page</a> for more information.</p>

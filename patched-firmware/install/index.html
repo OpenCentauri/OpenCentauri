@@ -2812,51 +2812,48 @@
 
 <h1 id="install-patched-firmware">Install Patched Firmware</h1>
 <div class="admonition warning">
-<p class="admonition-title"><strong>Deprecation notice</strong></p>
-<p>Please note as of <strong><ins>November 25th 2026</ins></strong>, the "patched" firmware has been deprecated.
-Future development efforts will be focussed on COSMOS and bug reports for patched will
-not be prioritized. Newly discovered major issues may still receive fixes but we
-recommend migrating to COSMOS if you're having any problems.</p>
+<p class="admonition-title"><strong>Discontinuation notice</strong></p>
+<p>Patched firmware was discontinued on <strong><ins>November 25, 2026</ins></strong>.
+Development now focuses on COSMOS, and further updates to patched firmware are not planned.</p>
 <p>If your printer is working and you aren't interested in updating, it is safe to
-remain on patched firmware, just be aware new features and fixes likely won't be
-backported to patched.</p>
-<p><a href="../../klipper-conversion/cosmos/cosmos/">COSMOS installation instructions</a></p>
+remain on patched firmware. We recommend migrating to COSMOS for continued development and updates.</p>
+<p><a href="../../klipper-conversion/cosmos/install/">COSMOS installation instructions</a></p>
 </div>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Online</label><label for="__tabbed_1_2">Local/Offline</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="admonition warning">
 <p class="admonition-title">Online requirement</p>
-<p>Your Centauri Carbon needs to be connected to the internet in order to download OpenCentauri firmware. Choose the <code>Local/Offline</code> installation method if your Centauri Carbon is not connected to the internet.</p>
+<p>Your Centauri Carbon must be connected to the internet to download OpenCentauri firmware. Choose the <code>Local/Offline</code> installation method if your Centauri Carbon is not connected to the internet.</p>
 </div>
 <ol>
-<li><a href="https://github.com/OpenCentauri/oc-installer/releases/latest/download/oc-installer.zip">Download</a> the latest OpenCentauri installer release</li>
-<li>Insert a fat32-formatted thumbdrive into your pc</li>
-<li>Extract the <code>install_opencentauri</code> folder from <code>oc-installer.zip</code> onto the root of the thumbdrive</li>
-<li>Eject your thumbdrive from your pc and insert it into your Centauri Carbon</li>
-<li>On your Centauri Carbon, navigate to the files tab, then tap the <code>Usb Drive</code> menu, then tap the <code>install_opencentauri</code> folder</li>
-<li>Touch hold the <code>IMPORT_ME_DO_NOT_PRINT</code> file, then tap <code>Import</code></li>
-<li>In the installer, select <code>Install OpenCentauri</code> &gt; <code>Install Patched (Online)</code></li>
-<li>Select <code>Reboot</code> when the installation has finished</li>
+<li><a href="https://github.com/OpenCentauri/oc-installer/releases/latest/download/oc-installer.zip">Download</a> the latest OpenCentauri installer release.</li>
+<li>Insert a FAT32-formatted USB drive into your PC.</li>
+<li>Extract the <code>install_opencentauri</code> folder from <code>oc-installer.zip</code> to the root of the USB drive.</li>
+<li>Eject your USB drive from your PC and insert it into your Centauri Carbon.</li>
+<li>On your Centauri Carbon, navigate to the files tab, tap <code>Usb Drive</code>, then open the <code>install_opencentauri</code> folder.</li>
+<li>Touch and hold the <code>IMPORT_ME_DO_NOT_PRINT</code> file, then tap <code>Import</code>.</li>
+<li>In the installer, select <code>Install OpenCentauri</code> &gt; <code>Install Patched (Online)</code>.</li>
+<li>Select <code>Reboot</code> when the installation has finished.</li>
 </ol>
 </div>
 <div class="tabbed-block">
 <ol>
-<li><a href="https://github.com/OpenCentauri/oc-installer/releases/latest/download/oc-installer.zip">Download</a> the latest OpenCentauri installer release</li>
-<li>Insert a fat32-formatted thumbdrive into your pc</li>
-<li>Extract the <code>install_opencentauri</code> folder from <code>oc-installer.zip</code> onto the root of the thumbdrive</li>
-<li><a href="https://github.com/OpenCentauri/cc-fw-tools/releases/latest/download/update.swu">Download update.swu</a> and place it inside the <code>install_opencentauri</code> folder on your thumbdrive</li>
-<li>Eject your thumbdrive from your pc and insert it into your Centauri Carbon</li>
-<li>On your Centauri Carbon, navigate to the files tab, then tap the <code>Usb Drive</code> menu, then tap the <code>install_opencentauri</code> folder</li>
-<li>Touch hold the <code>IMPORT_ME_DO_NOT_PRINT</code> file, then tap <code>Import</code></li>
-<li>In the installer, select <code>Install OpenCentauri</code> &gt; <code>Install OpenCentauri From USB</code></li>
-<li>Select <code>Reboot</code> when the installation has finished</li>
+<li><a href="https://github.com/OpenCentauri/oc-installer/releases/latest/download/oc-installer.zip">Download</a> the latest OpenCentauri installer release.</li>
+<li>Insert a FAT32-formatted USB drive into your PC.</li>
+<li>Extract the <code>install_opencentauri</code> folder from <code>oc-installer.zip</code> to the root of the USB drive.</li>
+<li><a href="https://github.com/OpenCentauri/cc-fw-tools/releases/latest/download/update.swu">Download update.swu</a> and place it inside the <code>install_opencentauri</code> folder on your USB drive.</li>
+<li>Eject your USB drive from your PC and insert it into your Centauri Carbon.</li>
+<li>On your Centauri Carbon, navigate to the files tab, tap <code>Usb Drive</code>, then open the <code>install_opencentauri</code> folder.</li>
+<li>Touch and hold the <code>IMPORT_ME_DO_NOT_PRINT</code> file, then tap <code>Import</code>.</li>
+<li>In the installer, select <code>Install OpenCentauri</code> &gt; <code>Install OpenCentauri From USB</code>.</li>
+<li>Select <code>Reboot</code> when the installation has finished.</li>
 </ol>
 </div>
 </div>
 </div>
 <p>You should now be greeted by the OpenCentauri splash screen <img alt="🎉" aria-hidden="true" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f389.svg" title=":tada:" /></p>
-<p>This firmware works well with <a href=".././modified_start_end_machine_gcode/">modified machine start and end gcode in OrcaSlicer</a>, which centers the purge line and turns on the chamber light at print start. Installing this is optional but recommended.</p>
+<p>This firmware works well with <a href=".././modified_start_end_machine_gcode/">modified machine start and end G-code in OrcaSlicer</a>, which centers the purge line and turns on the chamber light at print start. Installing this is optional but recommended.</p>
 <h2 id="update">Update</h2>
 <p>You can either accept OTA updates directly on the device or repeat the steps in the <a href="#install-patched-firmware">Installation section</a>.</p>
 <h2 id="uninstall">Uninstall</h2>

@@ -2891,11 +2891,11 @@
 <h1 id="install-cosmos">Install COSMOS</h1>
 <div class="admonition note">
 <p class="admonition-title">Actively developed</p>
-<p>COSMOS is stable enough for everyday printing, but it is still actively developed. Functionality can change between releases, and newer features get less mileage than the rest of the firmware.</p>
+<p>COSMOS is stable enough for everyday printing, but it is still actively developed. Functionality can change between releases, and newer features have been tested less than the rest of the firmware.</p>
 </div>
 <div class="admonition danger">
 <p class="admonition-title"><strong>Stop: Before you add any plugins</strong></p>
-<p>The stock mainboard is extremely resource limited and there is currently very little headroom to run any plugins, packages, or features not in standard klipper/kalico. Do not attempt to install others unless you <em>really</em> know what you are doing!</p>
+<p>The stock mainboard has extremely limited resources and very little headroom for plugins, packages, or features outside standard Klipper/Kalico. Do not attempt to install others unless you <em>really</em> know what you are doing!</p>
 </div>
 <h2 id="installation">Installation</h2>
 <div class="admonition note">
@@ -2915,28 +2915,28 @@
 </div>
 <ol>
 <li><a href="https://github.com/OpenCentauri/oc-installer/releases/latest/download/oc-installer.zip">Download</a> the latest OpenCentauri installer release.</li>
-<li>Insert a FAT32-formatted thumbdrive into your PC.</li>
-<li>Extract the <code>install_opencentauri</code> folder from <code>oc-installer.zip</code> onto the root of the thumbdrive.</li>
-<li>Eject the thumbdrive from your PC and insert it into your Centauri Carbon.</li>
+<li>Insert a FAT32-formatted USB drive into your PC.</li>
+<li>Extract the <code>install_opencentauri</code> folder from <code>oc-installer.zip</code> to the root of the USB drive.</li>
+<li>Eject the USB drive from your PC and insert it into your Centauri Carbon.</li>
 <li>On your Centauri Carbon, navigate to the files tab, tap <code>Usb Drive</code>, then open the <code>install_opencentauri</code> folder.</li>
 <li>Touch and hold the <code>IMPORT_ME_DO_NOT_PRINT</code> file, then tap <code>Import</code>.</li>
 <li>In the installer, select <code>Install OpenCentauri</code> &gt; <code>Install COSMOS (Online)</code>.</li>
 <li>Select <code>Reboot</code> when the installation has finished.</li>
-<li>Remove the thumbdrive after COSMOS has booted.</li>
+<li>Remove the USB drive after COSMOS has booted.</li>
 </ol>
 </div>
 <div class="tabbed-block">
 <ol>
 <li><a href="https://github.com/OpenCentauri/oc-installer/releases/latest/download/oc-installer.zip">Download</a> the latest OpenCentauri installer release.</li>
-<li>Insert a FAT32-formatted thumbdrive into your PC.</li>
-<li>Extract the <code>install_opencentauri</code> folder from <code>oc-installer.zip</code> onto the root of the thumbdrive.</li>
-<li><a href="https://github.com/OpenCentauri/cosmos/releases/latest/download/update.swu">Download the latest COSMOS <code>update.swu</code></a> and place it inside the <code>install_opencentauri</code> folder on your thumbdrive.</li>
-<li>Eject the thumbdrive from your PC and insert it into your Centauri Carbon.</li>
+<li>Insert a FAT32-formatted USB drive into your PC.</li>
+<li>Extract the <code>install_opencentauri</code> folder from <code>oc-installer.zip</code> to the root of the USB drive.</li>
+<li><a href="https://github.com/OpenCentauri/cosmos/releases/latest/download/update.swu">Download the latest COSMOS <code>update.swu</code></a> and place it inside the <code>install_opencentauri</code> folder on your USB drive.</li>
+<li>Eject the USB drive from your PC and insert it into your Centauri Carbon.</li>
 <li>On your Centauri Carbon, navigate to the files tab, tap <code>Usb Drive</code>, then open the <code>install_opencentauri</code> folder.</li>
 <li>Touch and hold the <code>IMPORT_ME_DO_NOT_PRINT</code> file, then tap <code>Import</code>.</li>
 <li>In the installer, select <code>Install OpenCentauri</code> &gt; <code>Install OpenCentauri From USB</code>.</li>
 <li>Select <code>Reboot</code> when the installation has finished.</li>
-<li>Remove the thumbdrive after COSMOS has booted.</li>
+<li>Remove the USB drive after COSMOS has booted.</li>
 </ol>
 </div>
 </div>
@@ -2945,9 +2945,9 @@
 <div class="tabbed-block">
 <div class="admonition danger">
 <p class="admonition-title"><strong><ins>IMPORTANT: Centauri 2 eMMC incompatibility</ins></strong></p>
-<p>Please note that some Centauri 2 (not Centauri Carbon 2) printers shipped with an eMMC that is not
+<p>Some Centauri 2 (not Centauri Carbon 2) printers shipped with an eMMC that is not
 compatible with earlier versions of COSMOS. This has been addressed in COSMOS 26.11.0 (Nov 2026),
-but earlier versions of COSMOS may cause affected printers to not boot, requiring manual intervention.</p>
+but earlier versions of COSMOS may prevent affected printers from booting, requiring manual intervention.</p>
 <p>If you have an affected model, or you aren't sure if yours has the incompatible eMMC, ensure you use the
 latest COSMOS version available. Versions older than 26.11.0 will likely cause problems.
 <a href=".././troubleshooting/c2-emmc/">This page documents which units are affected.</a></p>
@@ -2978,14 +2978,14 @@ latest COSMOS version available. Versions older than 26.11.0 will likely cause p
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Centauri Carbon 1</label><label for="__tabbed_3_2">Centauri Carbon 2 / Centauri 2</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Use the <a href="https://cloud.orcaslicer.com/b/3fad3c38f25f">OpenCentauri COSMOS OrcaSlicer profile for CC1</a>, required from COSMOS 26.07.0 onwards.</p>
+<p>Use the <a href="https://cloud.orcaslicer.com/b/3fad3c38f25f">OpenCentauri COSMOS OrcaSlicer profile for CC1</a>, required for COSMOS 26.07.0 and later.</p>
 </div>
 <div class="tabbed-block">
-<p>Use the <a href="https://cloud.orcaslicer.com/b/331b32d95aab">OpenCentauri COSMOS OrcaSlicer profile for CC2</a>, required from COSMOS 26.10.0 onwards.</p>
+<p>Use the <a href="https://cloud.orcaslicer.com/b/331b32d95aab">OpenCentauri COSMOS OrcaSlicer profile for CC2</a>, required for COSMOS 26.10.0 and later.</p>
 <div class="admonition warning">
 <p class="admonition-title">Exclude Objects off by default</p>
-<p>The default Process profile does not have "Exclude objects" enabled under "Others" settings. This option is required for exclude object,
-adaptive purge and adaptive bed meshing to work properly. Please enable this option manually and save the profile.</p>
+<p>The default Process profile does not have "Exclude objects" enabled in the "Others" settings. This option is required for object exclusion,
+adaptive purging, and adaptive bed meshing to work properly. Enable this option manually and save the profile.</p>
 <p><a class="glightbox" data-type="image" href="../assets/orca_exclude_objects.png"><img alt="Orca Exclude Objects" src="../assets/orca_exclude_objects.png" /></a></p>
 </div>
 </div>
@@ -3017,7 +3017,7 @@ adaptive purge and adaptive bed meshing to work properly. Please enable this opt
 <div class="tabbed-block">
 <ol>
 <li>Log into your printer via SSH.</li>
-<li>Run the command <code>update-cosmos</code></li>
+<li>Run the command <code>update-cosmos</code>.</li>
 <li>Wait for the process to complete.</li>
 </ol>
 </div>
@@ -3028,22 +3028,22 @@ adaptive purge and adaptive bed meshing to work properly. Please enable this opt
 <li><strong>CC2 / C2:</strong> <a href="https://github.com/OpenCentauri/cosmos/releases/latest/download/cosmos-centauri-carbon-2.swu"><code>cosmos-centauri-carbon-2.swu</code></a>.</li>
 </ul>
 </li>
-<li>Rename it to <code>emergency.swu</code></li>
-<li>Insert a fat32-formatted thumbdrive into your pc.</li>
-<li>Put <code>emergency.swu</code> on the root of the thumbdrive.</li>
-<li>Eject your thumbdrive from your pc and insert it into your Centauri Carbon.</li>
-<li>Wait for the update process to complete. This should be indicated by an on-screen UI prompt (only appears if Klipper is loaded)</li>
+<li>Rename it to <code>emergency.swu</code>.</li>
+<li>Insert a FAT32-formatted USB drive into your PC.</li>
+<li>Put <code>emergency.swu</code> in the root of the USB drive.</li>
+<li>Eject your USB drive from your PC and insert it into your Centauri Carbon.</li>
+<li>Wait for the update process to complete. An on-screen prompt indicates progress if Klipper is loaded.</li>
 </ol>
 </div>
 <div class="tabbed-block">
-<p>Download the <code>.swu</code> for your printer model using the links in the USB tab above. You can also flash it via SSH. Just place the .swu somewhere accessible to the machine (like in /user-resource via SCP/SSH), SSH into your machine, then run <code>flash /path/to/.swu</code>.</p>
+<p>Download the <code>.swu</code> for your printer model using the links in the USB tab above. You can also flash it via SSH. Place the .swu somewhere accessible to the printer (such as /user-resource via SCP/SSH), connect to the printer over SSH, then run <code>flash /path/to/.swu</code>.</p>
 </div>
 </div>
 </div>
 <h2 id="uninstall">Uninstall</h2>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Please do not try to flash an official .swu or OpenCentauri patched .swu directly. This will skip downgrading the toolhead/bed and will cause a brick!</p>
+<p>Do not flash an official .swu or OpenCentauri patched .swu directly. This skips the required toolhead and bed firmware downgrades and will brick the printer!</p>
 </div>
 <div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Via Screen (Online)</label><label for="__tabbed_5_2">Via SSH (Online)</label></div>
 <div class="tabbed-content">
@@ -3057,7 +3057,7 @@ adaptive purge and adaptive bed meshing to work properly. Please enable this opt
 <div class="tabbed-block">
 <ol>
 <li>Log into your printer via SSH.</li>
-<li>Run the command <code>switch-to-oc-patched</code></li>
+<li>Run the command <code>switch-to-oc-patched</code>.</li>
 <li>Wait for the process to complete.</li>
 </ol>
 </div>

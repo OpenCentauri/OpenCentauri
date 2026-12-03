@@ -3045,26 +3045,26 @@
 <h1 id="cc2-c2-update-archive">CC2 / C2 update archive</h1>
 <h2 id="updating-locally-via-usb">Updating locally (via USB)</h2>
 <ol>
-<li>Download a firmware from the <a href="#firmware-update-archive">Firmware update archive</a> section.</li>
+<li>Download a firmware package from the <a href="#firmware-update-archive">Firmware update archive</a> section.</li>
 <li>Plug in a USB thumb drive and place the downloaded file in the root directory of the USB drive.<ul>
-<li>You do not need to decrypt/unpack this update. Place the <code>.zip.sig</code> file on the USB.</li>
+<li>You do not need to decrypt/unpack this update. Place the <code>.zip.sig</code> file on the USB drive.</li>
 </ul>
 </li>
 <li>Plug the USB thumb drive into your printer.</li>
 <li>Navigate to Settings, <code>Check for Updates</code>, <code>Offline Update</code>, and select the downloaded update.</li>
 </ol>
 <figure>
-<p><a class="glightbox" data-type="image" href="../../assets/localupdate2.jpg"><img alt="localupdate" src="../../assets/localupdate2.jpg" width="400" /></a></p>
+<p><a class="glightbox" data-type="image" href="../../assets/localupdate2.jpg"><img alt="Local firmware update screen" src="../../assets/localupdate2.jpg" width="400" /></a></p>
 <figcaption>
 <p>Credit to foggingweeb on the OpenCentauri Discord.</p>
 </figcaption>
 </figure>
 <h2 id="decrypting-unpacking-updates">Decrypting &amp; Unpacking updates</h2>
 <p><em>Note: This is for firmware research only</em></p>
-<p>The Centauri Carbon 2 and Centauri 2 deliver updates in a <code>.zip.sig</code> format. The <code>.sig</code> layer appears to be an encryption and metadata wrapper. Inside the zip, two files can be found:</p>
+<p>The Centauri Carbon 2 and Centauri 2 deliver updates in a <code>.zip.sig</code> format. The <code>.sig</code> layer appears to be an encryption and metadata wrapper. The ZIP archive contains two files:</p>
 <ul>
 <li><code>*.swu.sig</code>: The update package.</li>
-<li><code>*.json.sig</code>: Metadata information (such as version details) about other files in the zip.</li>
+<li><code>*.json.sig</code>: Metadata information (such as version details) about other files in the ZIP archive.</li>
 </ul>
 <details>
 <summary>Online Firmware unpacker</summary>
@@ -3094,7 +3094,7 @@
 <li>Optimized error prompts displayed when the device enters certain abnormal states.</li>
 <li>Optimized the feed and retract status changes of the extruder during print pause.</li>
 <li>Resolved several known bugs to improve overall device operating stability.</li>
-<li>Optimized partial UI interfaces.</li>
+<li>Improved parts of the UI.</li>
 </ol>
 <h3 id="v02000200-released-28052026">v02.00.02.00 (Released 28/05/2026)</h3>
 <p><a class="md-button md-button--primary" href="https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2-02.00.02.00-a3a76f4eb7036027e0927d7f9184a092-release-abroad.zip.sig" referrerpolicy="no-referrer">Download</a></p>
@@ -3110,10 +3110,9 @@
 <p>Changelog:</p>
 <ol>
 <li>Implemented several UI adjustments.</li>
-<li>Added weak network reminder for Wi-Fi connections.</li>
+<li>Added a weak-signal reminder for Wi-Fi connections.</li>
 <li>Fixed occasional Error 803 triggered by heating commands.</li>
-<li>Fixed the occasional mismatch between timelapse video filenames and print file</li>
-<li>filenames during export.</li>
+<li>Fixed the occasional mismatch between time-lapse video filenames and print filenames during export.</li>
 <li>Fixed the issue where resume printing failed after power loss when using an external spool under certain conditions.</li>
 </ol>
 <h3 id="v01030251-released-09052026">v01.03.02.51 (Released 09/05/2026)</h3>
@@ -3122,7 +3121,7 @@
 <ol>
 <li>Added the ability to exclude and reset regions containing foreign objects.</li>
 <li>Enhanced handling of LAN file upload errors.</li>
-<li>Fixed display issues in UI.</li>
+<li>Fixed display issues in the UI.</li>
 <li>Fixed an issue where a 1252 error would cause pop-up dialogs to get stuck, even when the system was idle.</li>
 <li>Fixed a bug where print history showed a total print time of 0 after resuming printing following a power outage.</li>
 </ol>
@@ -3130,7 +3129,7 @@
 <p><a class="md-button md-button--primary" href="https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2-01.03.02.36-ee76546c665bb272b43798813f60f8dd-release-abroad.zip.sig" referrerpolicy="no-referrer">Download</a></p>
 <p>Changelog:</p>
 <ol>
-<li>Improved stability during device network connection and account binding process.</li>
+<li>Improved stability during device network connection and account binding.</li>
 <li>Updated built-in filament parameters.</li>
 <li>Optimized print recovery quality after pause/resume.</li>
 <li>Enhanced error dialog logic for better user experience.</li>
@@ -3148,7 +3147,7 @@
 <li>Optimized filament breakage handling during multi-color printing</li>
 <li>Enhanced CANVAS plug/unplug handling during printing</li>
 <li>Fixed abnormal settings and reset issues in filament selection</li>
-<li>Fixed occasional WiFi disconnection</li>
+<li>Fixed occasional Wi-Fi disconnections</li>
 </ol>
 <h3 id="v01011664-released-11122025">v01.01.16.64 (Released 11/12/2025)</h3>
 <p><a class="md-button md-button--primary" href="https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2-01.01.16.64-0e8e05b1a71e193e1cf428db7280c664-release-abroad.zip.sig" referrerpolicy="no-referrer">Download</a></p>
@@ -3161,7 +3160,7 @@
 <li>Added screen off after 25 minutes option</li>
 <li>Fixed the issue with abnormal cavity temperature alarm</li>
 <li>Fixed the problem of incomplete material display</li>
-<li>Improved the stability of connection with slicing soft</li>
+<li>Improved connection stability with slicing software</li>
 </ol>
 <h3 id="v01011640-released-17112025">v01.01.16.40 (Released 17/11/2025)</h3>
 <p><a class="md-button md-button--primary" href="https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2-01.01.16.40-3b88c664cbd7e5a29bcd44868321971d-release-abroad.zip.sig" referrerpolicy="no-referrer">Download</a></p>
@@ -3173,7 +3172,7 @@
 <li>Fixed the abnormal display issue during Wi-Fi search</li>
 <li>Adjusted the RFID recognition status to avoid detection during self-check</li>
 <li>Fixed the file display abnormality issue</li>
-<li>Added multi-language display support</li>
+<li>Added multilingual display support</li>
 </ol>
 <h3 id="v01011621-released-31102025">v01.01.16.21 (Released 31/10/2025)</h3>
 <p><a class="md-button md-button--primary" href="https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2-01.01.16.21-a20c212081d7287869bf094cb1522106-release-abroad.zip.sig" referrerpolicy="no-referrer">Download</a></p>

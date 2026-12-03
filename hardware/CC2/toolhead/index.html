@@ -2919,7 +2919,7 @@
 </tr>
 </tbody>
 </table>
-<p>The toolhead board is connected over a USB-C cable. Unlike the CC1, serial is used instead of USB protocol for communication. The toolhead board receives 24V power.</p>
+<p>The toolhead board is connected over a USB-C cable. Unlike the CC1, the CC2 uses serial communication instead of the USB protocol. The toolhead board receives 24V power.</p>
 <h2 id="supplementary-board">Supplementary board</h2>
 <table>
 <thead>
@@ -2939,7 +2939,7 @@
 </tr>
 </tbody>
 </table>
-<p>The Toolhead board has a 2x4 pin port at the bottom. This connector links to a separate PCB that breaks out the required hotend connectors (temperature sensor, heater, and hotend fan).</p>
+<p>The toolhead board has a 2x4 pin port at the bottom. This connector links to a separate PCB that breaks out the required hotend connectors (temperature sensor, heater, and hotend fan).</p>
 <h2 id="toolhead-board-pins">Toolhead Board Pins</h2>
 <figure>
 <p><a class="glightbox" data-type="image" href=".././assets/cc2_pinmap.svg"><img alt="Mainboard diagram" src=".././assets/cc2_pinmap.svg" width="1000" /></a></p>
@@ -3133,13 +3133,13 @@
 <td>3</td>
 <td>S3</td>
 <td>PA0</td>
-<td>Top row, Model detection- purpose unknown</td>
+<td>Top row, model detection — purpose unknown</td>
 </tr>
 <tr>
 <td>4</td>
 <td>S2</td>
 <td>PB1</td>
-<td>Top row, optical filament detect</td>
+<td>Top row, optical filament detection</td>
 </tr>
 <tr>
 <td>5</td>
@@ -3234,7 +3234,7 @@
 </div>
 </div>
 <h2 id="filament-detector-board">Filament Detector Board</h2>
-<p>The CC2 has an additional filament detector board connected to the bottom port on the opposite side of the supplementary board pins. It uses an optical sensor to detect filament entry into the extruder. A spring on the back of the board retains a lever that blocks the optical sensor when filament enters the extruder. A redesigned front and rear extruder shell accommodate both this detector board and the filament <a href="../../CANVAS/CANVAS_components/#filament-multiplexer">multiplexer</a>.</p>
+<p>The CC2 has an additional filament detector board connected to the bottom port on the opposite side of the supplementary board pins. It uses an optical sensor to detect filament entry into the extruder. A spring on the back of the board retains a lever that blocks the optical sensor when filament enters the extruder. Redesigned front and rear extruder shells accommodate both this detector board and the filament <a href="../../CANVAS/CANVAS_components/#filament-multiplexer">multiplexer</a>.</p>
 <p>This board also includes forward- and rear-facing Hall effect sensors. The forward sensor, located near the middle of the board, detects the toolhead cover using a small magnet in the CC2 toolhead. The rear sensor, located near the top-back side of the board and extending over the multiplexer, is used for tangle detection. A spring-loaded tab in the multiplexer extends under filament tension and triggers this sensor once tension exceeds a threshold.</p>
 <figure>
 <p><a class="glightbox" data-type="image" href=".././assets/cc2_filamentdetector.jpg"><img alt="Filament detector board image" src=".././assets/cc2_filamentdetector.jpg" width="800" /></a></p>
@@ -3249,9 +3249,9 @@
 </figcaption>
 </figure>
 <figure>
-<p><a class="glightbox" data-type="image" href=".././assets/cc2_fd2.jpg"><img alt="Filament detector board annotated with hall effect-based cover detection" src=".././assets/cc2_fd2.jpg" width="600" /></a></p>
+<p><a class="glightbox" data-type="image" href=".././assets/cc2_fd2.jpg"><img alt="Filament detector board annotated with Hall effect-based cover detection" src=".././assets/cc2_fd2.jpg" width="600" /></a></p>
 <figcaption>
-<p>Filament detector board annotated with hall effect-based cover detection. Credit to keefe826 on the OpenCentauri Discord.</p>
+<p>Filament detector board annotated with Hall effect-based cover detection. Credit to keefe826 on the OpenCentauri Discord.</p>
 </figcaption>
 </figure>
 <table>
@@ -3268,7 +3268,7 @@
 </tr>
 <tr>
 <td>Connector side, marked <code>EF-A3-V1.0.077</code>. Credit to toreg0977 on the OpenCentauri Discord.</td>
-<td>Sensor side, showing the tangle detection hall sensor (<code>U1</code>) on the rear tab and the filament detector optical sensor (<code>U3</code>) mid-board. Credit to toreg0977 on the OpenCentauri Discord.</td>
+<td>Sensor side, showing the tangle detection Hall sensor (<code>U1</code>) on the rear tab and the filament detector optical sensor (<code>U3</code>) mid-board. Credit to toreg0977 on the OpenCentauri Discord.</td>
 </tr>
 </tbody>
 </table>
@@ -3283,7 +3283,7 @@
 <figure>
 <p><a class="glightbox" data-type="image" href=".././assets/filamentcutter_magnet.jpg"><img alt="Filament cutter magnet" src=".././assets/filamentcutter_magnet.jpg" width="380" /></a></p>
 <figcaption>
-<p>Filament cutter magnet location highlighted in red</p>
+<p>Filament cutter magnet location highlighted in red.</p>
 </figcaption>
 </figure>
 <h2 id="mcu">MCU</h2>
@@ -3422,7 +3422,7 @@
 </tbody>
 </table>
 <figcaption>
-<p>Credit to reddit user 6Y3ts_32a for thermistor resistance measurements.</p>
+<p>Credit to Reddit user 6Y3ts_32a for thermistor resistance measurements.</p>
 </figcaption>
 </figure>
 <figure>

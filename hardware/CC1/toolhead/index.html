@@ -2875,7 +2875,7 @@
 </tr>
 </tbody>
 </table>
-<p>The toolhead board is connected over a USB-C cable. This USB-C interface carries 24v. Communication is done via a serial-over-usb interface. The MCU provides a virtual com port when booted. The toolhead board runs Klipper MCU firmware, specifically <a href="https://github.com/Klipper3d/klipper/commit/28f60f7ef69847f1514371d1c6788c3c0df98533">v0.9.1-616-g28f60f7e-dirty-20220408_035823-fluiddpi</a></p>
+<p>The toolhead board is connected over a USB-C cable. This USB-C interface carries 24v. Communication uses a serial-over-USB interface. The MCU provides a virtual COM port when booted. The toolhead board runs Klipper MCU firmware, specifically <a href="https://github.com/Klipper3d/klipper/commit/28f60f7ef69847f1514371d1c6788c3c0df98533">v0.9.1-616-g28f60f7e-dirty-20220408_035823-fluiddpi</a>.</p>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
 <p>The board boots from a simple 5v USB connection.</p>
@@ -2891,7 +2891,7 @@
 <p>Credit to rabirx on the OpenCentauri Discord.</p>
 </figcaption>
 </figure>
-<p>The Toolhead board has an 2x4 pin port at the bottom of the board. This connector connects to a separate pcb, that breaks out the necessary connectors for the hotend (Temperature sensor, heater, hotend fan).</p>
+<p>The toolhead board has a 2x4 pin port at the bottom. This port connects to a separate PCB that breaks out the connectors for the hotend temperature sensor, heater, and fan.</p>
 <h2 id="toolhead-board-pins">Toolhead Board Pins</h2>
 <figure>
 <p><a class="glightbox" data-type="image" href=".././assets/cc1_pinmap.svg"><img alt="Mainboard diagram" src=".././assets/cc1_pinmap.svg" width="1000" /></a></p>
@@ -3272,11 +3272,11 @@
 </tr>
 </tbody>
 </table>
-<p>The Part cooling and hotend fans use variable frequency tachometer outputs with a set 50% duty cycle. Fan speed is 60/2*[Tach Hz].</p>
+<p>The part cooling and hotend fans use variable frequency tachometer outputs with a set 50% duty cycle. Fan speed is 60/2*[Tach Hz].</p>
 <figure>
 <p><a class="glightbox" data-type="image" href=".././assets/partcooling_fanspeed.jpg"><img alt="Part cooling fan speed vs duty cycle" src=".././assets/partcooling_fanspeed.jpg" width="400" /></a></p>
 <figcaption>
-<p>Plot of part cooling fan speed as measured by oscilloscope vs input PWM duty cycle.
+<p>Part cooling fan speed measured with an oscilloscope versus input PWM duty cycle.
 Credit to baconmilkshake on the OpenCentauri Discord.</p>
 </figcaption>
 </figure>

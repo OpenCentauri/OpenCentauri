@@ -1852,7 +1852,7 @@
   <a href="#method-2-software-boot-from-u-boot" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Method 2: Software Boot (From u-Boot)
+        Method 2: Software Boot (From U-Boot)
       </span>
     </span>
   </a>
@@ -1902,7 +1902,7 @@
   <a href="#alternative-load-u-boot-in-one-step-sunxi-fel" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Alternative: Load u-Boot in One Step (sunxi-fel)
+        Alternative: Load U-Boot in One Step (sunxi-fel)
       </span>
     </span>
   </a>
@@ -1924,7 +1924,7 @@
   <a href="#step-4-load-and-execute-u-boot" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Step 4: Load and Execute u-Boot
+        Step 4: Load and Execute U-Boot
       </span>
     </span>
   </a>
@@ -3029,7 +3029,7 @@
   <a href="#method-2-software-boot-from-u-boot" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Method 2: Software Boot (From u-Boot)
+        Method 2: Software Boot (From U-Boot)
       </span>
     </span>
   </a>
@@ -3079,7 +3079,7 @@
   <a href="#alternative-load-u-boot-in-one-step-sunxi-fel" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Alternative: Load u-Boot in One Step (sunxi-fel)
+        Alternative: Load U-Boot in One Step (sunxi-fel)
       </span>
     </span>
   </a>
@@ -3101,7 +3101,7 @@
   <a href="#step-4-load-and-execute-u-boot" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Step 4: Load and Execute u-Boot
+        Step 4: Load and Execute U-Boot
       </span>
     </span>
   </a>
@@ -3164,7 +3164,7 @@
 </div>
 <h2 id="prerequisites">Prerequisites</h2>
 <h3 id="install-sunxi-fel-tool">Install sunxi-fel Tool</h3>
-<p>Install the sunxi-fel utility (provides <code>sunxi-fel</code> command):</p>
+<p>Install the sunxi-fel utility (which provides the <code>sunxi-fel</code> command):</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>sunxi-tools
 </code></pre></div>
 <h4 id="windows">Windows</h4>
@@ -3183,31 +3183,31 @@ make
 <p>If you're on Windows, you'll need to install the WinUSB driver:</p>
 <ol>
 <li>Use <a href="https://zadig.akeo.ie/">Zadig</a> to install the WinUSB driver. <ul>
-<li><a class="glightbox" data-type="image" href="../assets/DriverInstall.jpg"><img alt="img" src="../assets/DriverInstall.jpg" width="400" /></a></li>
+<li><a class="glightbox" data-type="image" href="../assets/DriverInstall.jpg"><img alt="Zadig WinUSB driver installation" src="../assets/DriverInstall.jpg" width="400" /></a></li>
 </ul>
 </li>
 <li>Check the USB ID of the device. It has to be <code>1F3A</code> <code>EFE8</code>.</li>
-<li>Rename the unknown device to a name of your choice by enabling "Edit"</li>
-<li>Make sure the correct driver is selected: <code>WinUSB</code></li>
-<li>Click the install button</li>
+<li>Rename the unknown device to a name of your choice by enabling "Edit".</li>
+<li>Make sure the correct driver is selected: <code>WinUSB</code>.</li>
+<li>Click the install button.</li>
 </ol>
 <h2 id="entering-fel-mode">Entering FEL Mode</h2>
 <p>There are two methods to boot into FEL mode:</p>
 <h3 id="method-1-hardware-reset-from-power-on">Method 1: Hardware Reset (From Power-On)</h3>
 <p>Press the reset button while shorting R53 with tweezers. The board should boot into FEL mode and connect to your PC.</p>
 <p><a class="glightbox" data-type="image" href=".././assets/FelMode.jpg"><img alt="FEL_MODE" src=".././assets/FelMode.jpg" width="400" /></a></p>
-<p>When successful, you should see on the UART console:</p>
+<p>If successful, you should see the following on the UART console:</p>
 <div class="highlight"><pre><span></span><code>[25]HELLO! BOOT0 is starting!
 [27]BOOT0 commit : 4d16602
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This UART output will only display if you are booting from u-Boot (using the <code>efex</code> command) and your BOOT0 has UART enabled. OpenCentauri enables UART by default in the latest versions. If booting directly into FEL mode via hardware reset, you may not see this output.</p>
+<p>This UART output will only display if you are booting from U-Boot (using the <code>efex</code> command) and your BOOT0 has UART enabled. OpenCentauri enables UART by default in the latest versions. If booting directly into FEL mode via hardware reset, you may not see this output.</p>
 </div>
 <p>You should also see a red LED on the board blink <strong>once</strong> when it enters FEL mode.</p>
 <p><a class="glightbox" data-type="image" href="../assets/fel-mode-red-led.jpg"><img alt="Red LED that blinks once on FEL entry" src="../assets/fel-mode-red-led.jpg" width="300" /></a></p>
-<h3 id="method-2-software-boot-from-u-boot">Method 2: Software Boot (From u-Boot)</h3>
-<p>If you already have u-Boot running and UART access, you can boot directly to FEL mode by issuing this command in u-Boot:</p>
+<h3 id="method-2-software-boot-from-u-boot">Method 2: Software Boot (From U-Boot)</h3>
+<p>If you already have U-Boot running and UART access, you can boot directly to FEL mode by issuing this command in U-Boot:</p>
 <div class="highlight"><pre><span></span><code>efex
 </code></pre></div>
 <p>This will reboot the system directly into FEL mode without needing to short the resistor.</p>
@@ -3228,7 +3228,7 @@ make
 <p class="admonition-title">Note</p>
 <p>The <code>uart0-helloworld-sdboot.sunxi</code> file can be found in the <a href="https://github.com/OpenCentauri/cc-fw-tools">cc-fw-tools</a> repository at <code>/extra-stuff/emmc/uart0-helloworld-sdboot.sunxi</code>.</p>
 </div>
-<p>You should see on the UART console:</p>
+<p>You should see the following on the UART console:</p>
 <div class="highlight"><pre><span></span><code>Hello from Allwinner R528/T113!
 Returning back to FEL.
 </code></pre></div>
@@ -3238,10 +3238,10 @@ Returning back to FEL.
 </div>
 <div class="admonition info">
 <p class="admonition-title">UART Initialization Required</p>
-<p>This command appears to be required to run at least once to correctly initialize the Serial UART on the R528 chip before proceeding with DDR initialization and loading u-Boot.</p>
+<p>You appear to need to run this command at least once to initialize the serial UART on the R528 chip before initializing DDR and loading U-Boot.</p>
 </div>
-<h3 id="alternative-load-u-boot-in-one-step-sunxi-fel">Alternative: Load u-Boot in One Step (sunxi-fel)</h3>
-<p>Instead of Steps 3 and 4 below (the <code>xfel</code> DDR-init → write → exec sequence), you can load u-Boot
+<h3 id="alternative-load-u-boot-in-one-step-sunxi-fel">Alternative: Load U-Boot in One Step (sunxi-fel)</h3>
+<p>Instead of Steps 3 and 4 below (the <code>xfel</code> DDR-init → write → exec sequence), you can load U-Boot
 with a single <code>sunxi-fel</code> command that handles DRAM init, loading, and execution at once:</p>
 <div class="highlight"><pre><span></span><code>sunxi-fel<span class="w"> </span>uboot<span class="w"> </span>u-boot-sunxi-with-spl-cc1.bin
 </code></pre></div>
@@ -3286,32 +3286,32 @@ build is in the <a href="https://github.com/OpenCentauri/cc-fw-tools">cc-fw-tool
 [33295]rtc standby flag is 0x0, super standby flag is 0x0
 [33301]init dram ok
 </code></pre></div>
-<h3 id="step-4-load-and-execute-u-boot">Step 4: Load and Execute u-Boot</h3>
-<p>Load a u-Boot image to DRAM via FEL:</p>
+<h3 id="step-4-load-and-execute-u-boot">Step 4: Load and Execute U-Boot</h3>
+<p>Load a U-Boot image to DRAM via FEL:</p>
 <div class="highlight"><pre><span></span><code>xfel<span class="w"> </span>write<span class="w"> </span>0x43000000<span class="w"> </span>uboot239.bin
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The <code>uboot239.bin</code> file can be found in the <a href="https://github.com/OpenCentauri/cc-fw-tools">cc-fw-tools</a> repository at <code>/extra-stuff/emmc/uboot239.bin</code>.</p>
 </div>
-<p>Execute the loaded u-Boot:</p>
+<p>Execute the loaded U-Boot:</p>
 <div class="highlight"><pre><span></span><code>xfel<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>0x43000b50
 </code></pre></div>
 <p>Hold down <code>s</code> on the UART console to boot into interactive mode.</p>
 <h2 id="emmc-recovery">eMMC Recovery</h2>
-<p>Once you have u-Boot running, you can recover the eMMC from a USB stick.</p>
+<p>Once you have U-Boot running, you can recover the eMMC from a USB stick.</p>
 <div class="admonition tip">
 <p class="admonition-title">Complete eMMC Recovery Guide</p>
 <p>For detailed instructions on eMMC recovery, backup, and restore procedures, see the <a href="https://github.com/OpenCentauri/cc-fw-tools/blob/main/docs/EMMC_RESTORE.md">EMMC_RESTORE.md</a> documentation in the <a href="https://github.com/OpenCentauri/cc-fw-tools">cc-fw-tools</a> repository.</p>
 <p>This guide covers:</p>
 <ul>
-<li>Loading files from USB stick</li>
+<li>Loading files from a USB drive</li>
 <li>Flashing to eMMC partitions</li>
 <li>Creating custom <code>.scr</code> scripts for automated recovery</li>
 <li>Pre-built scripts for full eMMC backup and restore (found in <code>./extra-stuff/emmc/</code>)</li>
 </ul>
 </div>
-<p>With u-Boot, you can load files from a USB stick and flash them to any eMMC partition by creating and building custom <code>.txt</code> scripts into <code>.scr</code> files.</p>
+<p>With U-Boot, you can load files from a USB stick and flash them to any eMMC partition by creating and building custom <code>.txt</code> scripts into <code>.scr</code> files.</p>
 
 
 

@@ -2952,7 +2952,7 @@
 <h2 id="drivetrain-design-objective">Drivetrain design objective</h2>
 <p>Each channel motor must perform three distinct operations:</p>
 <ol>
-<li><strong>Feed</strong> — push filament forward during load or colour change.</li>
+<li><strong>Feed</strong> — push filament forward during loading or a color change.</li>
 <li><strong>Retract</strong> — pull filament back to clear the shared path for the next channel.</li>
 <li><strong>Idle</strong> — disengage entirely so the toolhead extruder can draw filament freely during printing.</li>
 </ol>
@@ -2962,7 +2962,7 @@
 <p>Both designs use a worm gear reduction, which is non-backdrivable: load on the output cannot back-drive the worm. If the feed gear were permanently coupled to the worm, the toolhead extruder could not pull filament through a parked channel. A disengaging clutch is therefore required.</p>
 </div>
 <h2 id="patent-design-cn120080547a">Patent design (CN120080547A)</h2>
-<p>The patent documents the core mechanical concept: a magnetically-clutched reversing arm that selects between gear positions through motor direction alone.</p>
+<p>The patent documents the core mechanical concept: a magnetically clutched reversing arm that selects between gear positions through motor direction alone.</p>
 <figure>
 <p><a class="glightbox" data-type="image" href="../assets/canvaspatent2.jpg"><img alt="Patent drivetrain diagram" src="../assets/canvaspatent2.jpg" width="800" /></a></p>
 <figcaption>
@@ -3000,7 +3000,7 @@
 </figcaption>
 </figure>
 <h2 id="shipped-design">Shipped design</h2>
-<p>The shipped CANVAS removed the active spool drive entirely. Spool holders are mounted on the printer frame with passive spring re-winders, and retraction distances are short because the multiplexer sits on the toolhead. With the dedicated spool-drive gear eliminated, the arm's second engagement position was repurposed: the arm swings fully back past neutral and re-engages the same feed gear from the opposite side, driving it in reverse for retraction. Neutral is entered by a brief motor reversal at the end of each load or unload cycle, which swings the arm back to the disengaged position.</p>
+<p>The shipped CANVAS removed the active spool drive entirely. Spool holders are mounted on the printer frame with passive spring rewinders, and retraction distances are short because the multiplexer sits on the toolhead. With the dedicated spool-drive gear eliminated, the arm's second engagement position was repurposed: the arm swings fully back past neutral and re-engages the same feed gear from the opposite side, driving it in reverse for retraction. Neutral is entered by a brief motor reversal at the end of each load or unload cycle, which swings the arm back to the disengaged position.</p>
 <p><a class="glightbox" data-type="image" href="../assets/drivetrain.jpg"><img alt="CANVAS shipped drivetrain" src="../assets/drivetrain.jpg" width="800" /></a></p>
 <table>
 <thead>
@@ -3034,9 +3034,9 @@
 </table>
 <h3 id="why-the-arm-carries-two-gears">Why the arm carries two gears</h3>
 <p>The arm carries a driven gear at each end. When the motor turns, the arm is dragged in that direction until the leading gear jams into mesh. Reversing the motor direction swings the arm the other way, bringing the opposite gear into mesh from the other side. A single gear could only be pressed into mesh in one direction; the two gears allow the same feed gear to be driven in both forward and reverse.</p>
-<p>In the patent design the two arm ends drove different outputs (feed gear and spool gear). In the shipped CANVAS both ends reach the same feed gear from opposite angles.</p>
+<p>In the patent design, the two arm ends drove different outputs (feed gear and spool gear). In the shipped CANVAS, both ends reach the same feed gear from opposite angles.</p>
 <h2 id="neutral-retention">Neutral retention</h2>
-<p>Neutral is maintained by commanding the motor to a defined park angle and stopping. The magnetic coupling holds the arm in rotational alignment as a magnetic detent. In neutral both arm gears are fully out of mesh, so filament drawn by the toolhead imposes no load on the arm. The slip behaviour is relevant only during active feed and retract, where it acts as overload protection.</p>
+<p>Neutral is maintained by commanding the motor to a defined park angle and stopping. The magnetic coupling holds the arm in rotational alignment as a magnetic detent. In neutral, both arm gears are fully out of mesh, so filament drawn by the toolhead imposes no load on the arm. The slip behavior is relevant only during active feed and retract, where it acts as overload protection.</p>
 
 
 

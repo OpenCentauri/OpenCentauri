@@ -2790,14 +2790,14 @@
 
 <h1 id="z-offset">Z offset</h1>
 <h2 id="z_offset_apply_endstop-is-not-supported-when-nozzle-z-homing-is-enabled"><code>Z_OFFSET_APPLY_ENDSTOP is not supported when nozzle z homing is enabled</code></h2>
-<p>With <code>nozzle_z_homing</code> enabled the Z offset belongs to the printer rather than the slicer:</p>
+<p>With <code>nozzle_z_homing</code> enabled, the Z offset belongs to the printer rather than the slicer:</p>
 <ol>
 <li>Set the Z offset in your slicer to <code>0</code>.</li>
 <li>Run the calibrate Z offset macro, or a full calibration, and save.</li>
-<li>For a one-off adjustment, babystep during a print and press save in the web interface. The value is written into the <code>SAVE_CONFIG</code> block at the bottom of <code>printer.cfg</code> — leave that block alone otherwise, it is managed by the firmware.</li>
+<li>For a one-off adjustment, babystep during a print and press save in the web interface. The value is written into the <code>SAVE_CONFIG</code> block at the bottom of <code>printer.cfg</code> — otherwise, leave that block alone because it is managed by the firmware.</li>
 </ol>
-<p>Any change to the Z offset invalidates the bed mesh, so <a href="../bed/#redoing-the-bed-mesh">redo the mesh</a> afterwards.</p>
-<p>You can of course babystep z offset from the webui or printer screen and this change will persist between prints untill the machine is powercycled.</p>
+<p>Any change to the Z offset invalidates the bed mesh, so <a href="../bed/#redoing-the-bed-mesh">redo the mesh</a> afterward.</p>
+<p>You can also babystep the Z offset from the web interface or printer screen. This adjustment persists between prints until the printer is power cycled.</p>
 
 
 

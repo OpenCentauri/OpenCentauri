@@ -2730,28 +2730,25 @@
 
 <h1 id="patched-firmware">Patched Firmware</h1>
 <div class="admonition warning">
-<p class="admonition-title"><strong>Deprecation notice</strong></p>
-<p>Please note as of <strong><ins>November 25th 2026</ins></strong>, the "patched" firmware has been deprecated.
-Future development efforts will be focussed on COSMOS and bug reports for patched will
-not be prioritized. Newly discovered major issues may still receive fixes but we
-recommend migrating to COSMOS if you're having any problems.</p>
+<p class="admonition-title"><strong>Discontinuation notice</strong></p>
+<p>Patched firmware was discontinued on <strong><ins>November 25, 2026</ins></strong>.
+Development now focuses on COSMOS, and further updates to patched firmware are not planned.</p>
 <p>If your printer is working and you aren't interested in updating, it is safe to
-remain on patched firmware, just be aware new features and fixes likely won't be
-backported to patched.</p>
-<p><a href="../klipper-conversion/cosmos/cosmos/">COSMOS installation instructions</a></p>
+remain on patched firmware. We recommend migrating to COSMOS for continued development and updates.</p>
+<p><a href="../klipper-conversion/cosmos/install/">COSMOS installation instructions</a></p>
 </div>
 <p>Install a patched version of Elegoo's official CC1 firmware with bug fixes, quality-of-life improvements, and developer features — no extra hardware required.</p>
-<p>Read the <a href="./install/">installation instructions</a></p>
-<p>Read the <a href="./features/">full features list</a></p>
-<p>If you find bugs or want to suggest new features, please use the <a href="https://github.com/OpenCentauri/cc-fw-tools" target="_blank">cc-fw-tools</a> repository. Not everything is possible within the limits of patching existing firmware, especially large features or full overhauls.</p>
-<p>If you'd like to support our work, you can do so on <a href="https://ko-fi.com/opencentauri">Ko-Fi</a> <img alt="❤" aria-hidden="true" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2764.svg" title=":heart:" />! If spending money isn't your thing, we also have a <a href="https://makerworld.com/en/models/1924078-opencentauri-logo#profileId-2064746">Makerworld page</a> where you can throw some boosts towards!</p>
+<p>Read the <a href="./install/">installation instructions</a>.</p>
+<p>Read the <a href="./features/">full features list</a>.</p>
+<p>For bug reports about existing patched firmware releases, use the <a href="https://github.com/OpenCentauri/cc-fw-tools" target="_blank">cc-fw-tools</a> repository. Not everything is possible within the limits of patching existing firmware, especially large features or full overhauls.</p>
+<p>If you'd like to support our work, you can do so on <a href="https://ko-fi.com/opencentauri">Ko-Fi</a> <img alt="❤" aria-hidden="true" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2764.svg" title=":heart:" />! If spending money isn't your thing, we also have a <a href="https://makerworld.com/en/models/1924078-opencentauri-logo#profileId-2064746">MakerWorld page</a> where you can boost our models!</p>
 <div class="admonition warning">
 <p class="admonition-title"><strong>Looking for Full Klipper/COSMOS?</strong></p>
-<p>This is regular OpenCentauri patched from official Elegoo firmware. For the full Klipper/Kalico firmware with COSMOS go <a href="../klipper-conversion/cosmos/cosmos/">here</a></p>
+<p>This is OpenCentauri patched firmware, based on official Elegoo firmware. For full Klipper/Kalico firmware, see <a href="../klipper-conversion/cosmos/cosmos/">COSMOS</a>.</p>
 </div>
 <div class="admonition warning">
-<p class="admonition-title">Winding down</p>
-<p>The patched firmware will stop receiving active updates soon. It remains installable and usable, but new features are going into <a href="../klipper-conversion/cosmos/cosmos/">COSMOS</a> instead, and users who want continued feature development are encouraged to move over. If you need support, feel free to <a href="https://discord.gg/t6Cft3wNJ3">join the Discord</a>.</p>
+<p class="admonition-title">Discontinued</p>
+<p>Patched firmware is discontinued. Existing releases remain installable and usable. For continued development and updates, migrate to <a href="../klipper-conversion/cosmos/install/">COSMOS</a>. If you need support, feel free to <a href="https://discord.gg/t6Cft3wNJ3">join the Discord</a>.</p>
 </div>
 <h2 id="faq">FAQ</h2>
 <details class="question">
@@ -2766,15 +2763,15 @@ backported to patched.</p>
 <li>Configurable boot logo</li>
 <li>Exhaust fan no longer turns on automatically during prints</li>
 <li>Homing position changed to front right to prevent USB toolhead cable damage</li>
-<li>WebUI accepts modifications during a print (backported fix from 1.1.42)</li>
-<li>WebUI store button removed and logo replaced with OpenCentauri branding</li>
+<li>Web interface accepts modifications during a print (backported fix from 1.1.42)</li>
+<li>Web interface store button removed and logo replaced with OpenCentauri branding</li>
 <li>Z offset can be adjusted while the printer is idle</li>
 <li>Files can be uploaded while printing</li>
 <li>Filament usage reported via the API</li>
 <li>Outgoing connectivity checks blocked</li>
 <li>OpenCentauri OTA updates instead of official Elegoo updates</li>
 <li>USB Ethernet adapter support</li>
-<li>New gcode commands: <code>M8212</code>/<code>M8213</code> for chamber light and <code>TEMPERATURE_WAIT SENSOR=box</code></li>
+<li>New G-code commands: <code>M8212</code>/<code>M8213</code> for chamber light and <code>TEMPERATURE_WAIT SENSOR=box</code></li>
 </ul>
 <p>See the <a href="./features/">Features page</a> for the full annotated list.</p>
 </details>
@@ -2788,7 +2785,7 @@ backported to patched.</p>
 </details>
 <details class="question">
 <summary><strong>Does it work with the CANVAS multimaterial upgrade?</strong></summary>
-<p>Yes, from v0.4.0 onwards. That release rebased the OpenCentauri patches onto Elegoo 1.4.46, the official firmware that introduced CANVAS support, so multi-color printing behaves the same as it does on stock. v0.3.0 and earlier were based on 1.1.40 and are only compatible with non-CANVAS CC1s on the older mainboard — if you have CANVAS or a printer with the newer Wi-Fi chip, use patched firmware v0.4.0 or newer (or stock 1.4.42 or newer).</p>
+<p>Yes, in v0.4.0 and later. That release rebased the OpenCentauri patches onto Elegoo 1.4.46, the official firmware that introduced CANVAS support, so multi-color printing behaves the same as it does on stock. Versions v0.3.0 and earlier were based on 1.1.40 and are only compatible with non-CANVAS CC1s on the older mainboard — if you have CANVAS or a printer with the newer Wi-Fi chip, use patched firmware v0.4.0 or newer (or stock 1.4.42 or newer).</p>
 <p>If you would rather drive CANVAS from a full Klipper stack, <a href="../klipper-conversion/cosmos/cosmos/">COSMOS</a> supports it through AFC.</p>
 </details>
 <details class="question">
@@ -2821,7 +2818,7 @@ backported to patched.</p>
 </details>
 <details class="question">
 <summary><strong>How can I support the project?</strong></summary>
-<p>You can make a one-time or monthly donation on <a href="https://ko-fi.com/opencentauri">Ko-Fi</a>, or boost our models on <a href="https://makerworld.com/en/models/1924078-opencentauri-logo#profileId-2064746">Makerworld</a>!</p>
+<p>You can make a one-time or monthly donation on <a href="https://ko-fi.com/opencentauri">Ko-Fi</a>, or boost our models on <a href="https://makerworld.com/en/models/1924078-opencentauri-logo#profileId-2064746">MakerWorld</a>!</p>
 </details>
 
 
