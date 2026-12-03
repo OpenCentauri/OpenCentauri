@@ -1,33 +1,33 @@
 # Optimized Parts
 
-The goal of this project is to provide FDM-friendly replacement part CAD that is as close to stock parts as possible. This will allow CC owners to print replacement parts easily, and also serve as a base for future modifications. Most of these parts are cross-compatible with the CC2. The parts are available in the OpenCentauri CAD [GitHub repository](https://github.com/OpenCentauri/cad) in STEP, STL, and 3MF format with the latter two in proper printing orientation.
+This project provides CAD models for FDM-friendly replacement parts that are as close to stock as possible. These models let CC owners print replacement parts easily and provide a base for future modifications. Most of these parts are cross-compatible with the CC2. The parts are available in the OpenCentauri CAD [GitHub repository](https://github.com/OpenCentauri/cad) in STEP, STL, and 3MF formats. The STL and 3MF files are oriented for printing.
 
 ![FDM-Optimized CC parts](./assets/optimized_parts.jpg){ width="600" }
 
-### Parts-Included
+### Parts Included { #parts-included }
 
 Built-in support has not been added to all models where it is required. Further improvements may still be needed on some of these models. These are not fully tested designs; if you run into problems or want to contribute changes, reach out on the OpenCentauri Discord or open a pull request on the OC CAD GitHub. The following parts are included:
 
-- carriage part
+- Carriage part
 - Extruder parts
 - Front idler mounts
 - Motor mounts
-- bed mounts
+- Bed mounts
 - Z belt tensioner
-- top rod/leadscrew mounts
+- Top rod/leadscrew mounts
 
-Additionally not all models are particularly well suited for direct FDM optimization and better scratch designs from the community are available. In particular this applies to:
+Some models are not well suited to direct FDM optimization, and better community designs built from scratch are available. In particular, this applies to:
 
-- XY Bearing blocks: [clogged_nozzl3's bearing blocks](./printable_mods.md#toothed-idler-blocks) are recommended. Compatible with both toothed and standard smooth idlers.
-- Toolhead cowling/shell: There are numerous toolhead cowling options that are more suitable for FDM printing including the following:
-    - [clogged_nozzl3's ACCTC cowling](https://www.printables.com/model/1575497-another-centauri-carbon-toolhead-cover) heavily modified low mass gamma-variant
-    - [layer.shifted's cowling](https://www.printables.com/model/1511606-centauri-carbon-lightweight-cowling) which offers a close to stock styling
-    - [Robert Samples' gamma cowling](https://www.printables.com/model/1410999-g-gamma-toolhead-cover-for-elegoo-centauri-carbon) which offers a high strength low mass magnetic version
-    - [Synthetic Electron 3D's cowling](https://www.printables.com/model/1399340-se3d-elegoo-centauri-carbon-toolhead-cover) the first printable design with numerous remixes
+- XY bearing blocks: [clogged_nozzl3's bearing blocks](./printable_mods.md#toothed-idler-blocks) are recommended. Compatible with both toothed and standard smooth idlers.
+- Toolhead cowling/shell: There are numerous toolhead cowling options that are more suitable for FDM printing, including the following:
+    - [clogged_nozzl3's ACCTC cowling](https://www.printables.com/model/1575497-another-centauri-carbon-toolhead-cover): a heavily modified, low-mass Gamma variant
+    - [layer.shifted's cowling](https://www.printables.com/model/1511606-centauri-carbon-lightweight-cowling): styling close to stock
+    - [Robert Samples' gamma cowling](https://www.printables.com/model/1410999-g-gamma-toolhead-cover-for-elegoo-centauri-carbon): a strong, low-mass magnetic cover
+    - [Synthetic Electron 3D's cowling](https://www.printables.com/model/1399340-se3d-elegoo-centauri-carbon-toolhead-cover): the first printable design, with numerous remixes
 
 ### Printing and use instructions
 
-ABS/ASA minimum recommended. Counterbore bridging was used to eliminate support requirements where possible but in other places built-in supports (in green) are part of the printable base models as discrete objects, and they are optimized for printing with 0.2 mm layer height. DO NOT ADD EXTRA SUPPORT. Orientation for printing should be fairly obvious, but refer to 3mf or STL files if you are unsure. The Z tensioner is split into two halves which are printed separately and screwed together. You will need m3x5x4mm heatset inserts for this, as well as some m2.5 heatset inserts for the carriage. They must be the following style and not injection molding type inserts.
+ABS or ASA is the minimum recommended material. Counterbore bridging eliminates the need for supports where possible. Elsewhere, built-in supports (shown in green) are included as separate objects in the printable models and are optimized for a 0.2 mm layer height. DO NOT ADD EXTRA SUPPORT. Refer to the 3MF or STL files if you are unsure of the print orientation. The Z tensioner is split into two halves that are printed separately and screwed together. You will need m3x5x4mm heatset inserts for this, as well as some m2.5 heatset inserts for the carriage. Use the style shown below rather than inserts designed for injection molding.
 
-![voron style heatset insert](./assets/heatset.jpg){ width="200" }
+![Voron-style heatset insert](./assets/heatset.jpg){ width="200" }
 

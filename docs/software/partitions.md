@@ -1,12 +1,12 @@
 # Partitions
 
-The Centauri Carbon uses an A/B partition scheme for updates. See [Updates](./updates.md) for how this scheme is used in practice. When an update is performed, it will be written to the inactive partition and will be marked as active, so the next boot will use this previously unused partition. The current A/B slot is stored in the `env` partition.
+The Centauri Carbon uses an A/B partition scheme for updates. See [Updates](./updates.md) for how this scheme is used in practice. Updates are written to the inactive slot, which is then marked as active for the next boot. The current A/B slot is stored in the `env` partition.
 
 The Centauri Carbon contains the following partitions:
 
 Partition|Size|Offset|Description
 ---|---|---|---
-boot-resource@mmcblk0p1|0x627000|0x143F000|Contains boot logos (Strangely also one from anycubic)
+boot-resource@mmcblk0p1|0x627000|0x143F000|Contains boot logos (including, strangely, one from Anycubic)
 env@mmcblk0p2|0x3F000|0x1A66000|Contains bootup parameters and endpoints
 env-redund@mmcblk0p3|0x3F000|0x1AA5000|
 bootA@mmcblk0p4|0x627000|0x1AE4000|
@@ -21,4 +21,4 @@ private@mmcblk0p12|0xFC000|0x22988000|Entirely empty
 UDISK@mmcblk0p13|0x1A5577E00|0x22A84000|
 
 !!! note
-    The `dsp0A` and `dsp0B` partitions contain embedded firmware for the Digital signal processor. See [Embedded Firmware](./embedded-firmware.md) for details on flashing and building custom MCU firmware. These partitions are unused by COSMOS.
+    The `dsp0A` and `dsp0B` partitions contain embedded firmware for the digital signal processor. See [Embedded Firmware](./embedded-firmware.md) for details on flashing and building custom MCU firmware. These partitions are unused by COSMOS.

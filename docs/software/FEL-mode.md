@@ -18,11 +18,19 @@
 
 ### Install sunxi-fel Tool
 
-Install the sunxi-fel utility (provides `sunxi-fel` command):
+Install the sunxi-fel utility (which provides the `sunxi-fel` command):
 
 ```bash
 sudo apt install sunxi-tools
 ```
+
+#### Windows
+
+For Windows, a precompiled `sunxi-fel.exe` from BigTreeTech is available in the
+[cc-fw-tools repo](https://github.com/OpenCentauri/cc-fw-tools/blob/main/extra-stuff/emmc/sunxi-fel.exe).
+Download it, drop it in your working folder, and run `.\sunxi-fel.exe ...` in place of the
+`sunxi-fel ...` commands below. You'll still need the WinUSB driver (see
+[Windows: Install USB Driver](#windows-install-usb-driver)).
 
 ### Install xfel Tool
 
@@ -39,11 +47,11 @@ make
 If you're on Windows, you'll need to install the WinUSB driver:
 
 1. Use [Zadig](https://zadig.akeo.ie/) to install the WinUSB driver. 
-    - ![img](assets/DriverInstall.jpg){ width="400" }
+    - ![Zadig WinUSB driver installation](assets/DriverInstall.jpg){ width="400" }
 1. Check the USB ID of the device. It has to be ``1F3A`` ``EFE8``.
-1. Rename the unknown device to a name of your choice by enabling "Edit"
-1. Make sure the correct driver is selected: ``WinUSB``
-1. Click the install button
+1. Rename the unknown device to a name of your choice by enabling "Edit".
+1. Make sure the correct driver is selected: ``WinUSB``.
+1. Click the install button.
 
 ## Entering FEL Mode
 
@@ -55,7 +63,7 @@ Press the reset button while shorting R53 with tweezers. The board should boot i
 
 ![FEL_MODE](./assets/FelMode.jpg){ width="400" }
 
-When successful, you should see on the UART console:
+If successful, you should see the following on the UART console:
 
 ```
 [25]HELLO! BOOT0 is starting!
@@ -63,11 +71,16 @@ When successful, you should see on the UART console:
 ```
 
 !!! note
-    This UART output will only display if you are booting from u-Boot (using the `efex` command) and your BOOT0 has UART enabled. OpenCentauri enables UART by default in the latest versions. If booting directly into FEL mode via hardware reset, you may not see this output.
+    This UART output will only display if you are booting from U-Boot (using the `efex` command) and your BOOT0 has UART enabled. OpenCentauri enables UART by default in the latest versions. If booting directly into FEL mode via hardware reset, you may not see this output.
 
-### Method 2: Software Boot (From u-Boot)
+You should also see a red LED on the board blink **once** when it enters FEL mode.
 
-If you already have u-Boot running and UART access, you can boot directly to FEL mode by issuing this command in u-Boot:
+![Red LED that blinks once on FEL entry](assets/fel-mode-red-led.jpg){ width="300" }
+
+
+### Method 2: Software Boot (From U-Boot)
+
+If you already have U-Boot running and UART access, you can boot directly to FEL mode by issuing this command in U-Boot:
 
 ```
 efex
@@ -104,7 +117,7 @@ sunxi-fel spl uart0-helloworld-sdboot.sunxi
 !!! note
     The `uart0-helloworld-sdboot.sunxi` file can be found in the [cc-fw-tools](https://github.com/OpenCentauri/cc-fw-tools) repository at `/extra-stuff/emmc/uart0-helloworld-sdboot.sunxi`.
 
-You should see on the UART console:
+You should see the following on the UART console:
 
 ```
 Hello from Allwinner R528/T113!
@@ -115,7 +128,21 @@ Returning back to FEL.
     If you see this message, everything is working! You can run the `xfel version` and `sunxi-fel spl` commands multiple times and they should continue to function.
 
 !!! info "UART Initialization Required"
-    This command appears to be required to run at least once to correctly initialize the Serial UART on the R528 chip before proceeding with DDR initialization and loading u-Boot.
+    You appear to need to run this command at least once to initialize the serial UART on the R528 chip before initializing DDR and loading U-Boot.
+
+### Alternative: Load U-Boot in One Step (sunxi-fel)
+
+Instead of Steps 3 and 4 below (the `xfel` DDR-init → write → exec sequence), you can load U-Boot
+with a single `sunxi-fel` command that handles DRAM init, loading, and execution at once:
+
+```bash
+sunxi-fel uboot u-boot-sunxi-with-spl-cc1.bin
+```
+
+The [`u-boot-sunxi-with-spl-cc1.bin`](https://github.com/OpenCentauri/cc-fw-tools/blob/main/extra-stuff/emmc/u-boot-sunxi-with-spl-cc1.bin)
+build is in the [cc-fw-tools](https://github.com/OpenCentauri/cc-fw-tools) repo. You'll land at the
+`=>` U-Boot prompt on the UART console (no key-press needed), then continue from
+[eMMC Recovery](#emmc-recovery).
 
 ### Step 3: Initialize DDR
 
@@ -161,9 +188,9 @@ The UART console should display:
 [33301]init dram ok
 ```
 
-### Step 4: Load and Execute u-Boot
+### Step 4: Load and Execute U-Boot
 
-Load a u-Boot image to DRAM via FEL:
+Load a U-Boot image to DRAM via FEL:
 
 ```bash
 xfel write 0x43000000 uboot239.bin
@@ -172,7 +199,7 @@ xfel write 0x43000000 uboot239.bin
 !!! note
     The `uboot239.bin` file can be found in the [cc-fw-tools](https://github.com/OpenCentauri/cc-fw-tools) repository at `/extra-stuff/emmc/uboot239.bin`.
 
-Execute the loaded u-Boot:
+Execute the loaded U-Boot:
 
 ```bash
 xfel exec 0x43000b50
@@ -182,16 +209,16 @@ Hold down `s` on the UART console to boot into interactive mode.
 
 ## eMMC Recovery
 
-Once you have u-Boot running, you can recover the eMMC from a USB stick.
+Once you have U-Boot running, you can recover the eMMC from a USB stick.
 
 !!! tip "Complete eMMC Recovery Guide"
     For detailed instructions on eMMC recovery, backup, and restore procedures, see the [EMMC_RESTORE.md](https://github.com/OpenCentauri/cc-fw-tools/blob/main/docs/EMMC_RESTORE.md) documentation in the [cc-fw-tools](https://github.com/OpenCentauri/cc-fw-tools) repository.
     
     This guide covers:
     
-    - Loading files from USB stick
+    - Loading files from a USB drive
     - Flashing to eMMC partitions
     - Creating custom `.scr` scripts for automated recovery
     - Pre-built scripts for full eMMC backup and restore (found in `./extra-stuff/emmc/`)
 
-With u-Boot, you can load files from a USB stick and flash them to any eMMC partition by creating and building custom `.txt` scripts into `.scr` files.
+With U-Boot, you can load files from a USB stick and flash them to any eMMC partition by creating and building custom `.txt` scripts into `.scr` files.

@@ -1,8 +1,8 @@
 # CANVAS Components
 
-CANVAS is a four-channel multimaterial upgrade module for the Centauri Carbon series. It employs a Type B design based on [Happy-Hare nomenclature](https://github.com/moggieuk/Happy-Hare/wiki/Conceptual-MMU), with a filament multiplexer mounted proximal to the toolhead to minimise retraction distance during material changes. The official manual is available [here](https://raw.githubusercontent.com/OpenCentauri/tools/refs/heads/main/pdf/CC1_canvas_manual_EN.pdf).
+CANVAS is a four-channel multimaterial upgrade module for the Centauri Carbon series. It uses a Type B design based on [Happy-Hare nomenclature](https://github.com/moggieuk/Happy-Hare/wiki/Conceptual-MMU), with a filament multiplexer mounted near the toolhead to minimize retraction distance during material changes. The official manual is available [here](https://raw.githubusercontent.com/OpenCentauri/tools/refs/heads/main/pdf/CC1_canvas_manual_EN.pdf).
 
-The CANVAS module mechanical hardware, spool holders, and multiplexer are shared between CC1 and CC2 variants. The CANVAS mainboard differs between the two units and is documented on the printer-specific pages. Other printer-specific integration details are also on those pages:
+The CANVAS module’s mechanical hardware, spool holders, and multiplexer are shared between CC1 and CC2 variants. The CANVAS mainboard differs between the two units and is documented on the printer-specific pages. Other printer-specific integration details are also on those pages:
 
 - [CC1 CANVAS](../CC1/CANVAS.md)
 - [CC2 CANVAS](../CC2/CANVAS.md)
@@ -52,21 +52,21 @@ CANVAS spool holder exploded diagram showing internal construction and one half 
 
 ## Filament Multiplexer
 
-The filament multiplexer mounts directly to the extruder housing, with a 4 mm OD metal tube at the base replacing the reverse-Bowden PTFE tube. This positioning minimises retraction distance during load and unload cycles.
+The filament multiplexer mounts directly to the extruder housing, with a 4 mm OD metal tube at the base replacing the reverse-Bowden PTFE tube. This positioning minimizes retraction distance during load and unload cycles.
 
 ![Filament multiplexer mounted](../CC2/assets/hubmounted.jpg){ width="400" }
 /// caption
 Filament multiplexer mounted to the extruder, with the filament detector PCB tab and tangle detection sensor visible in front.
 ///
 
-Tangle detection is handled by a rear-facing Hall effect sensor at the top of the [Filament Detector PCB](../CC2/toolhead.md#filament-detector-board). Under excessive filament tension a spring-loaded metal tab extends from the multiplexer and activates the sensor, triggering a tangle error.
+Tangle detection is handled by a rear-facing Hall effect sensor at the top of the [Filament Detector PCB](../CC2/toolhead.md#filament-detector-board). Under excessive filament tension, a spring-loaded metal tab extends from the multiplexer and activates the sensor, triggering a tangle error.
 
 ![Tangle detection tab](../CC2/assets/hubmechanism.jpg){ width="600" }
 /// caption
 Multiplexer tangle detection tab in non-triggered (left) and triggered (right) positions. Credit to laser_velociraptor on the Elegoo Discord.
 ///
 
-The pneumatic fitting hub is spring-loaded against the top face of the multiplexer housing. When filament tension exceeds the spring force the hub compresses downward, extending the tab into the sensor. The two housing halves are retained by plastic clip features and can be separated by pressing the clips inward to remove jammed filament scraps.
+The pneumatic fitting hub is spring-loaded against the top face of the multiplexer housing. When filament tension exceeds the spring force, the hub compresses downward, extending the tab into the sensor. The two housing halves are retained by plastic clip features and can be separated by pressing the clips inward to remove jammed filament scraps.
 
 ![Multiplexer internals](../CC2/assets/hubinternals.jpg){ width="600" }
 /// caption

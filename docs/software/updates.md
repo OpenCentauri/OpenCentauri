@@ -2,13 +2,13 @@
 
 ## Updating locally (via USB)
 
-1. Download a firmware from one of the package URLs in the [Firmware update archive](#firmware-update-archive) section.
-2. Rename the just downloaded file to `update.bin`.
-3. Plug in a USB thumb drive and put `update.bin` on the root of the USB.
-4. Plug the USB into the Centauri Carbon and power it on.
+1. Download a firmware package from one of the package URLs in the [Firmware update archive](#firmware-update-archive) section.
+2. Rename the downloaded file to `update.bin`.
+3. Plug in a USB thumb drive and place `update.bin` in the root of the USB drive.
+4. Plug the USB drive into the Centauri Carbon and power it on.
 5. Accept the update prompt.
 
-![localupdate](../assets/localupdate.jpg){ width="400" }
+![Local firmware update prompt](../assets/localupdate.jpg){ width="400" }
 /// caption
 Credit to Sims on the OpenCentauri Discord.
 ///
@@ -16,14 +16,14 @@ Credit to Sims on the OpenCentauri Discord.
 Note: Instead of using `update.bin`, you can also use `update/update.swu`.
 
 ## Decrypting & Unpacking updates
-*Need a hint on where to find the decryption key and iv? Look inside the python file...*
+*Need a hint on where to find the decryption key and IV? Look inside the Python file...*
 
-1. Download a firmware from one of the package URLs in the [Firmware update archive](#firmware-update-archive) section.
-2. Run [the unpack.py python script](../assets/unpack.py) to unpack the update
+1. Download a firmware package from one of the package URLs in the [Firmware update archive](#firmware-update-archive) section.
+2. Run [the unpack.py Python script](../assets/unpack.py) to unpack the update.
     - Usage: `python unpack.py <filename> <key> <iv>`
-    - Note: Needs the openssl commandline installed
-    - Alternatively, use the online unpacker below
-3. You will get an `update.swu` file. You can open this file in 7zip. This archive contains all partitions that will be replaced during an update.
+    - Note: Requires the OpenSSL command-line tool to be installed.
+    - Alternatively, use the online unpacker below.
+3. You will get an `update.swu` file. You can open this file in 7-Zip. This archive contains all partitions that will be replaced during an update.
 
 ![update contents](../assets/swu.png){ width="400" }
 /// caption
@@ -33,7 +33,7 @@ Credit to Sims on the OpenCentauri Discord.
 ??? "Online Firmware unpacker"
     <iframe src="/extras/cc1_update_decrypt.html" width="100%" height="500"></iframe>
 
-The Centauri Carbon makes use of an [A/B partition scheme](./partitions.md). When an update is applied, the update is applied to the inactive slot. After the update is applied, the machine switches A/B around so the next boot uses the previously inactive slot. The Centauri Carbon makes use of `swupdate` for updates.
+The Centauri Carbon uses `swupdate` with an [A/B partition scheme](./partitions.md). Updates are written to the inactive slot. After an update, the machine switches slots so the next boot uses the updated slot.
 
 Internally, the following commands are used, where %s is the path to the .swu file:
 
@@ -42,8 +42,8 @@ Internally, the following commands are used, where %s is the path to the .swu fi
 
 ## Firmware update archive
 
-The Centauri Carbon during startup checks [an endpoint on chituiot.com](https://mms.chituiot.com/mainboardVersionUpdate/getInfo.do7?machineType=ELEGOO%20Centauri%20Carbon&machineId=0&version=1.4.46&lan=en&firmwareType=1) to check if a new firmware update is available. Note that that endpoint requires a relatively new version of the firmware to be provided in the URL.
-Below are archives of what this endpoint provided at the stated date.
+During startup, the Centauri Carbon checks [an endpoint on chituiot.com](https://mms.chituiot.com/mainboardVersionUpdate/getInfo.do7?machineType=ELEGOO%20Centauri%20Carbon&machineId=0&version=1.4.46&lan=en&firmwareType=1) to determine whether a firmware update is available. This endpoint requires a relatively new version of the firmware to be provided in the URL.
+The entries below archive the responses from this endpoint on the stated dates.
 
 ### v1.4.49 (Released 29/07/2026)
 
@@ -55,7 +55,7 @@ Changelog:
 2. Resolved multiple UI interaction experience issues.
 3. Updated partial material information on the material management page.
 4. Fixed rare cases where the device would freeze during operation.
-5. Addressed known Wi‑Fi instability connection issues
+5. Addressed known Wi‑Fi connection instability issues.
 
 ??? info "Raw response:"
     ```json
@@ -90,7 +90,7 @@ Updates:
 
 Bug Fixes:
 1. Fixed various UI issues.
-2. Fixed an issue where incorrect filament was used for the wipe line when printing multi-color models after loading. filament into slot 1.
+2. Fixed an issue where incorrect filament was used for the wipe line when printing multi-color models after loading filament into slot 1.
 3. Fixed multiple system freeze issues.
 
 ??? info "Raw response:"
@@ -123,7 +123,7 @@ Changelog:
 2. Enabled purge G-code during printing and added support for purge parameters via M6211.
 3. Upgraded the UI from the basic version to the standard version.
 4. Added support for sending multi-color files from ElegooSlicer on Centauri Carbon.
-5. Added multi-color channel selection in the Centauri Carbo WebUI.
+5. Added multi-color channel selection in the Centauri Carbon web interface.
 6. Updated the RFID tag reading area.
 7. Updated built-in filament profiles and related restrictions in the filament settings page.
 
@@ -237,7 +237,7 @@ Changelog:
 
 Known issues:
 
-- Webui cannot be interacted with during a print
+- The web interface cannot be used during a print
 
 ### v1.1.29 (Released 18/06/2025)
 
@@ -254,7 +254,7 @@ Changelog:
 
 Known issues:
 
-- Webui cannot be interacted with during a print
+- The web interface cannot be used during a print
 
 ??? info "Raw response:"
     ```json

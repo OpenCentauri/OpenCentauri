@@ -18,10 +18,10 @@ Flash|PUYA P25D40SH or PY25Q128HB
 
 ## Camera Revisions
 At least three revisions of the Centauri Carbon camera PCB exist. The most recent
-version (V2.0.028) is included in units that shipped with 24 LED strip lighting
-and lack the LED on the camera and associated YP3 surface mount transistor. However
-the pin for LED control is still active. Testing shows when the chamber lights are
-turned on the pad for the transistor gate changes from 0 to +3V.
+version (V2.0.028) is included in units that shipped with 24 LED strip lighting.
+This revision lacks the camera LED and associated YP3 surface-mount transistor. However,
+the LED control pin is still active. Testing shows that when the chamber lights are
+turned on, the transistor gate pad changes from 0 to +3V.
 
 ![Known camera revisions](assets/camerarevisions.jpg){ width="800" }
 /// caption
@@ -29,10 +29,10 @@ Credit to Rabir, unvaluablespaces, and baconmilkshake on the OpenCentauri Discor
 ///
 
 
-![Led behavior](assets/ledpads.jpg){ width="350" }
+![LED behavior](assets/ledpads.jpg){ width="350" }
 /// caption
-Camera LED control on a V2.0.028 board lacking an LED and switching transistor
- showing switching transistor pads are still functional.
+Camera LED control on a V2.0.028 board without an LED or switching transistor.
+The switching transistor pads are still functional.
 Credit to baconmilkshake on the OpenCentauri Discord.
 ///
 
@@ -47,7 +47,7 @@ Pin|Value
 
 ![Camera wiring image](assets/camerawiring.jpg){ width="350" }
 /// caption
-Camera shown attached to a USB cable for a PC webcam with standard color coded
+Camera shown attached to a USB cable for a PC webcam with standard color-coded
 USB wires. The second ground connector is for USB cable shielding and is not necessary.
 Credit to baconmilkshake on the OpenCentauri Discord.
 ///

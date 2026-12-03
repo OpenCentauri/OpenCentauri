@@ -5,4 +5,4 @@
 Credit to keefe826 on the OpenCentauri Discord.
 ///
 
-The CC2 touchscreen is 5.0 inches, larger than the 4.3 inch screen on the CC1
+The CC2 has a 5.0-inch touchscreen, larger than the 4.3-inch screen on the CC1.

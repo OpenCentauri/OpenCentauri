@@ -14,17 +14,17 @@ The **Type** row uses [Happy Hare's MMU classification](https://github.com/moggi
 |---|---|---|---|---|
 |**Type**|[Type B](https://github.com/moggieuk/Happy-Hare/wiki/Conceptual-MMU)|[Type B](https://github.com/moggieuk/Happy-Hare/wiki/Conceptual-MMU)|[Type B](https://github.com/moggieuk/Happy-Hare/wiki/Conceptual-MMU)|[Type A](https://github.com/moggieuk/Happy-Hare/wiki/Conceptual-MMU)|
 |**Lanes**|4|4|4|4 (8 with two units)|
-|**Approx. cost**|$55|$270 kit with Discount*|$200-250|$250|
+|**Approx. cost**|$55|$270 kit with discount*|$200-250|$250|
 |**Build**|Preassembled|Kit|Kit|Preassembled|
 |**Spool management**|Unenclosed|Enclosed|Enclosed|Enclosed|
-|**Rewinder**|Spring loaded|Motorized|Spring loaded (filamentalist)|Motorized|
+|**Rewinder**|Spring-loaded|Motorized|Spring-loaded (filamentalist)|Motorized|
 |**Drying Temp**|N/A|N/A|Optional upgrade, 90 °C<sup>†</sup>|55 °C|
 |**Software solution in COSMOS**|AFC|AFC|AFC|CosmoACE|
 |**Status**|Supported|Documentation pending|Soon™|Community add-on|
 
 /// caption
 *At [West3D](https://west3d.com/OPENCENTAURI), 
- use discount code "OPENCENTAURI" on box turtle orders to redeem; also available from [Formbot](https://www.formbot3d.com/?DIST=RUNDHFg%3D) or [Onetwo3d](https://www.onetwo3d.co.uk/product/ldo-boxturtle-v1-0-automated-filament-changer/?wpam_id=13)
+ use code "OPENCENTAURI" for a discount on Box Turtle orders. Kits are also available from [Formbot](https://www.formbot3d.com/?DIST=RUNDHFg%3D) or [Onetwo3d](https://www.onetwo3d.co.uk/product/ldo-boxturtle-v1-0-automated-filament-changer/?wpam_id=13)
  
 *<sup>†</sup>90 °C sounds like a bad idea*
 ///
@@ -52,7 +52,7 @@ CANVAS support is available in the `26.08.0` release and later.
 3. Reboot the entire printer. A Klipper firmware restart alone does not reload `cosmos.conf` — power cycle or run `REBOOT_MACHINE`.
 4. The first boot after enabling CANVAS takes longer than usual while firmware is flashed to the CANVAS board. Do not power off while the screen reports flashing.
 
-COSMOS pulls in the matching Klipper configuration automatically once the setting is enabled. If a CANVAS toolhead is detected while the configuration is *not* loaded klippy will not start.
+COSMOS pulls in the matching Klipper configuration automatically once the setting is enabled. If a CANVAS toolhead is detected while the configuration is *not* loaded, klippy will not start.
 
 ### Configuration
 
@@ -73,7 +73,7 @@ Lanes are defined in `klipper-readonly/canvas.cfg`. Do not edit that file — fi
 
     No one has documented a working Box Turtle setup on COSMOS, and no Box Turtle configuration ships with the firmware. The AFC Klipper extras *are* installed as part of COSMOS, so the software side should be capable.
 
-In principle the work involved is:
+In principle, the work involved is:
 
 1. Build and wire the Box Turtle per [Armored Turtle's manuals](https://armoredturtle.xyz/), connecting the AFC-Lite board to one of the printer's USB ports.
 2. Flash Klipper MCU firmware to the AFC-Lite board and identify its serial device.
@@ -83,7 +83,7 @@ In principle the work involved is:
 
 ## QuattroBox
 
-QuattroBox is another four-lane changer supported by AFC. In AFC's configuration it is defined as a unit type inheriting from Box Turtle, so it shares the same lane-based Type B architecture: one motor per lane feeding into a combiner, with no selector. What sets it apart is lighting, it adds addressable LED control for a logo element and for illuminating individual spools, which AFC exposes through `led_logo_index` and `led_spool_index`. It is additionally somewhat lower cost due to the omission of motorized respoolers and an extrusion based frame.
+QuattroBox is another four-lane changer supported by AFC. In AFC's configuration, it is defined as a unit type inheriting from Box Turtle, so it shares the same lane-based Type B architecture: one motor per lane feeding into a combiner, with no selector. It adds addressable LED lighting for a logo and individual spools, which AFC exposes through `led_logo_index` and `led_spool_index`. It also costs somewhat less because it omits motorized respoolers and an extrusion-based frame.
 
 !!! info "Soon™"
 

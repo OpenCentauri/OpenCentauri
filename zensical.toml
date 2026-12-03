@@ -5,7 +5,8 @@ site_description = "Community documentation for the Elegoo Centauri Carbon 3D pr
 copyright = "Copyright &copy; OpenCentauri contributors"
 repo_url = "https://github.com/suchmememanyskill/OpenCentauri"
 repo_name = "OpenCentauri"
-extra_css = ["extra.css"]
+# Remove christmas.css from this list to turn off the seasonal styling.
+extra_css = ["extra.css", "christmas.css"]
 
 nav = [
   { "Home" = "index.md" },
@@ -26,6 +27,7 @@ nav = [
   { "CC2" = [
     { "Hardware" = "hardware/CC2/index.md" },
     { "Mainboard" = "hardware/CC2/mainboard.md" },
+    { "FEL & UART Setup" = "hardware/CC2/fel-uart-setup.md" },
     { "Toolhead" = "hardware/CC2/toolhead.md" },
     { "Camera" = "hardware/CC2/camera.md" },
     { "Bed" = "hardware/CC2/bed.md" },
@@ -55,6 +57,7 @@ nav = [
   { "Install" = "klipper-conversion/cosmos/install.md" },
   { "Features" = "klipper-conversion/cosmos/features.md" },
   { "AMS Support" = "klipper-conversion/cosmos/ams.md" },
+  { "OctoEverywhere" = "klipper-conversion/cosmos/octoeverywhere.md" },
   { "Troubleshooting" = [
     "klipper-conversion/cosmos/troubleshooting/index.md",
     { "Bed issues" = "klipper-conversion/cosmos/troubleshooting/bed.md" },
@@ -62,6 +65,7 @@ nav = [
     { "Stability and memory" = "klipper-conversion/cosmos/troubleshooting/stability.md" },
     { "Z offset" = "klipper-conversion/cosmos/troubleshooting/z-offset.md" },
     { "CANVAS and AFC" = "klipper-conversion/cosmos/troubleshooting/canvas.md" },
+    { "Centauri 2 eMMC incompatibility" = "klipper-conversion/cosmos/troubleshooting/c2-emmc.md" },
     { "Configuration and recovery" = "klipper-conversion/cosmos/troubleshooting/recovery.md" },
     { "Common questions" = "klipper-conversion/cosmos/troubleshooting/questions.md" },
   ] },

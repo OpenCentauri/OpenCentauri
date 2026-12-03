@@ -1,16 +1,16 @@
 # SDCP WebSocket API Documentation - Centauri Carbon FDM Printer
 
-The Centauri Carbon makes use of the "Smart Device Control Protocol"
+The Centauri Carbon uses the "Smart Device Control Protocol".
 
-[See here for official documentation of the protocol](https://github.com/cbd-tech/SDCP-Smart-Device-Control-Protocol-V3.0.0/blob/main/SDCP(Smart%20Device%20Control%20Protocol)_V3.0.0_EN.md)
+[Read the official protocol documentation](https://github.com/cbd-tech/SDCP-Smart-Device-Control-Protocol-V3.0.0/blob/main/SDCP(Smart%20Device%20Control%20Protocol)_V3.0.0_EN.md)
 
-However, the Centauri has some specific quirks on this specification. See below for a more accurate overview of the API of the Centauri printers.
+The Centauri implementation has some quirks that differ from this specification. The sections below describe the API behavior on Centauri printers.
 
-Written by remmylee on the Elegoo discord.
+Written by remmylee on the Elegoo Discord.
 
 ## Protocol Overview
 
-The Smart Device Control Protocol (SDCP) v3.0.0 is an application layer protocol for interaction between clients and the Centauri Carbon FDM printer motherboard. Communication is conducted using JSON format over WebSocket connections, with MJPEG streams for video.
+The Smart Device Control Protocol (SDCP) v3.0.0 is an application-layer protocol for interaction between clients and the Centauri Carbon FDM printer motherboard. Communication is conducted using JSON format over WebSocket connections, with MJPEG streams for video.
 
 ## Connection Establishment
 
@@ -152,7 +152,7 @@ const currentCoord = status.CurrenCoord || status.CurrentCoord || "0,0,0";
 The motherboard reports status information automatically when:
 
 1. Status information changes
-2. Upon receiving the status refresh command
+2. The motherboard receives the status refresh command
 
 ### Status Message Format
 ```json
@@ -207,9 +207,9 @@ This implementation supports FDM printing with the following field mappings:
 - `TempOfBox` / `TempTargetBox` - Chamber temperature (for enclosed printers)
 
 #### Position Data
-- `CurrenCoord` - Position as comma-separated string "x,y,z" (e.g., "150.5,75.2,10.8")
+- `CurrenCoord` - Position as a comma-separated string "x,y,z" (e.g., "150.5,75.2,10.8")
   - **Note**: Field name is missing the 't' in "Current" - this is a protocol spelling error
-- `ZOffset` - Z-axis offset value as number
+- `ZOffset` - Z-axis offset value as a number
 
 #### Fan Control Object
 ```json
@@ -262,7 +262,7 @@ The `DevicesStatus` object contains FDM hardware component status codes:
   - **Note**: Field name is missing 'v' in "Services" - this is a protocol spelling error
 
 #### Print Dimensions and Capabilities
-- `XYZsize` - Build volume as string "width x depth x height" (e.g., "300x300x400")
+- `XYZsize` - Build volume as a string "width x depth x height" (e.g., "300x300x400")
 - `Capabilities` - Array of supported features: `["FILE_TRANSFER", "PRINT_CONTROL", "VIDEO_STREAM"]`
 - `SupportFileType` - Array of supported file formats: `["GCODE"]`
 
@@ -305,7 +305,7 @@ The `PrintInfo.ErrorNumber` field indicates print-related errors:
 ```
 
 ### Extended Error Status Reasons (ErrorStatusReason)
-This implementation includes detailed error reporting via `ErrorStatusReason` field in task details:
+This implementation includes detailed error reporting via the `ErrorStatusReason` field in task details:
 
 ```
 SDCP_PRINT_CAUSE_OK = 0                     // Normal
@@ -334,7 +334,7 @@ SDCP_PRINT_CAUSE_BED_TEMP_SENSOR_OFFLINE = 34    // Bed thermistor offline
 
 Reported automatically when:
 1. Attribute information changes
-2. Upon receiving the attribute refresh command
+2. The motherboard receives the attribute refresh command
 
 ### Attribute Message Format
 ```json
@@ -382,7 +382,7 @@ Reported automatically when:
 ### Information Commands
 
 #### Request Status Refresh (Cmd: 0)
-Forces motherboard to report current status.
+Forces the motherboard to report current status.
 
 **Request:**
 ```json
@@ -418,7 +418,7 @@ Forces motherboard to report current status.
 ```
 
 #### Request Attributes (Cmd: 1)
-Forces motherboard to report current attributes.
+Forces the motherboard to report current attributes.
 
 **Request/Response:** Same format as status refresh with `"Cmd": 1`
 
@@ -459,7 +459,7 @@ SDCP_PRINT_CTRL_ACK_UNKNOWN_MODEL = 7
 ```
 
 #### Pause Print (Cmd: 129)
-Pauses current print job.
+Pauses the current print job.
 
 **Request:**
 ```json
@@ -478,12 +478,12 @@ Pauses current print job.
 ```
 
 #### Stop Print (Cmd: 130)
-Stops current print job.
+Stops the current print job.
 
 **Request:** Same format as pause with `"Cmd": 130`
 
 #### Continue Print (Cmd: 131)
-Resumes paused print job.
+Resumes a paused print job.
 
 **Request:** Same format as pause with `"Cmd": 131`
 
@@ -493,7 +493,7 @@ Stops automatic material feeding.
 **Request:** Same format as pause with `"Cmd": 132`
 
 #### Skip Preheating (Cmd: 133)
-Skips preheating phase.
+Skips the preheating phase.
 
 **Request:** Same format as pause with `"Cmd": 133`
 
@@ -570,7 +570,7 @@ Update the fan speeds for the different fans on the printer.
 ### File Management Commands
 
 #### Retrieve File List (Cmd: 258)
-Gets list of files in specified directory.
+Gets the list of files in the specified directory.
 
 **Request:**
 ```json
@@ -594,7 +594,7 @@ Gets list of files in specified directory.
 
 - `/usb/` - USB storage space
 - `/local/` - Onboard storage space
-- Default: `/local/` if no path specified
+- Default: `/local/` if no path is specified
 
 **Response:**
 
@@ -676,7 +676,7 @@ Deletes multiple files and folders.
 ### History Commands
 
 #### Retrieve Historical Tasks (Cmd: 320)
-Gets list of historical print tasks.
+Gets the list of historical print tasks.
 
 **Request:**
 ```json
@@ -831,7 +831,7 @@ Controls video streaming functionality. Returns an MJPEG stream URL for direct i
 - `3` - Unknown error
 
 **Video Stream Implementation:**
-The VideoUrl field contains a direct HTTP MJPEG stream URL that can be embedded directly in an HTML `<img>` element:
+The VideoUrl field contains an HTTP MJPEG stream URL that can be embedded in an HTML `<img>` element:
 ```html
 <img src="http://192.168.1.2:3031/video" alt="Live Camera Feed">
 ```
@@ -915,7 +915,7 @@ SDCP_ERROR_CODE_FORMAT_FAILED = 2
 
 ## Notification Messages
 
-General notification messages from motherboard:
+General notification messages from the motherboard:
 
 ```json
 {
@@ -989,7 +989,7 @@ For file uploads, use HTTP POST to:
 **Error Codes:**
 
 - `-1` - Offset error
-- `-2` - Offset not match
+- `-2` - Offset mismatch
 - `-3` - File open failed
 - `-4` - Unknown error
 
@@ -1024,7 +1024,7 @@ def upload_to_cc(printer_ip : str, filename : str, file : bytes):
 
 ## Implementation Notes
 
-1. All timestamps are Unix epoch in seconds
+1. All timestamps are Unix epoch timestamps in seconds
 2. UUIDs should be RFC 4122 compliant
 3. File transfers are performed in 1MB chunks
 4. Video streams use MJPEG over HTTP for direct image embedding
@@ -1038,7 +1038,7 @@ def upload_to_cc(printer_ip : str, filename : str, file : bytes):
 This documentation reflects the actual implementation behavior for the Centauri Carbon FDM printer, which includes:
 
 - **FDM-Specific Temperature Control**: Nozzle, heated bed, and chamber temperature management
-- **String-based Coordinates**: Position data in "x,y,z" string format rather than object
+- **String-based Coordinates**: Position data in "x,y,z" string format rather than an object
 - **FDM-Focused Error Reporting**: Comprehensive error status reasons for filament, temperature, and mechanical issues
 - **Flexible Field Handling**: Status data can appear at multiple nesting levels
 - **Auto-discovery and Connection**: UDP broadcast discovery with automatic WebSocket connection
@@ -1081,8 +1081,8 @@ The implementation emits WebSocket events for video stream status:
 
 Status and attribute data may appear in multiple locations within messages:
 
-- Direct in `last_status` object
-- Nested under `Status` property  
+- Directly in the `last_status` object
+- Nested under the `Status` property  
 - Within `Data` wrapper objects
 - As separate `Attributes` objects
 
