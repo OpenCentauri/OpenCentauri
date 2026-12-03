@@ -95,6 +95,10 @@ Read about [AMS support](./ams.md) for multi-color printing.
 
     You can make a one-time or monthly donation to [support the OpenCentauri project on Ko-fi](https://ko-fi.com/opencentauri).
 
+??? question "**Does COSMOS support Remote Printing or AI Detection?**"
+
+    No, COSMOS itself does not, however through OctoEverywhere it can have both. See more here: [OctoEverywhere](./octoeverywhere.md)
+
 
 
 ![Multicolor demo print made with COSMOS and an Anycubic ACE](./assets/AMS_test.jpg){ width="500" }
