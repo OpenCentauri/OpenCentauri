@@ -1,6 +1,6 @@
 # COSMOS Extra Features
 
-This page outlines features specific to COSMOS (not to Klipper!), like how configuration works, what macros we added and what recovery options we added.
+This page covers COSMOS-specific features, including configuration, custom macros, and recovery options.
 
 ## Custom Macros
 
@@ -16,7 +16,7 @@ Example: `CHECK_CALIBRATION`
 
 Heats the bed to the requested temperature, homes the printer, cleans the nozzle, calibrates the load-cell Z home, and creates a bed mesh. It also calibrates the Z offset when nozzle Z homing is disabled.
 
-Args:
+Arguments:
 
 - `BED_TEMP`: number. Optional; defaults to the bed's current target or 60 °C.
 
@@ -27,24 +27,24 @@ Run `SAVE_CONFIG` after the calibration to save the new mesh.
 ### LOAD_FILAMENT
 Loads filament into the toolhead. After loading, a prompt asks if you want to extrude more.
 
-Args:
+Arguments:
 
 - EXTRUDER_TEMP: number. Optional.
 
 Example: `LOAD_FILAMENT EXTRUDER_TEMP=250`
 
 ### UNLOAD_FILAMENT
-Unloads filament from the toolhead. This utilises the filament cutter and keeps the extruder cold.
+Unloads filament from the toolhead. This uses the filament cutter and keeps the extruder cold.
 
 Example: `UNLOAD_FILAMENT`
 
 ## Klipper Configuration
 
-COSMOS uses Klipper under the hood, and allows the user to edit its configuration. The configuration can be edited via the webui.
+COSMOS uses Klipper and lets you edit its configuration through the web interface.
 
 Relevant files are:
 
-- `printer.cfg`: User facing configuration. Add your custom Klipper macros in here. SAVE_CONFIG saves its configuration to this file as well.
+- `printer.cfg`: User configuration. Add your custom Klipper macros here. SAVE_CONFIG also saves configuration to this file.
 - `klipper-readonly/*.cfg`: System configuration managed by COSMOS. Do not edit these files because firmware updates reset them and discard any changes. To override a section, copy the relevant section into `printer.cfg` and edit it there.
 
 ## COSMOS settings
@@ -123,11 +123,11 @@ Files already present in the internal `gcodes` folder with the same name are ski
 
 === "USB"
 
-    COSMOS offers 2 recovery options on USB devices
+    COSMOS offers two recovery options through USB drives.
 
-    ### Wifi recovery: Set a wifi network via USB
+    ### Wi-Fi recovery: Set a Wi-Fi network via USB { #wifi-recovery-set-a-wifi-network-via-usb }
 
-    Create a file called `wpa_supplicant.conf` on the root of your USB drive. Use the following template:
+    Create a file called `wpa_supplicant.conf` in the root of your USB drive. Use the following template:
 
     ```
     ctrl_interface=/var/run/wpa_supplicant
@@ -137,11 +137,11 @@ Files already present in the internal `gcodes` folder with the same name are ski
     }
     ```
 
-    When the USB is inserted, the `wpa_supplicant.conf` will be deleted. Reboot your machine for the changes to take effect.
+    When the USB drive is inserted, `wpa_supplicant.conf` will be deleted. Reboot your machine for the changes to take effect.
 
     ### Firmware recovery: Install an .swu via USB
 
-    Copy a .swu file as `emergency.swu` on the root of your USB device. When the USB is inserted, it will move the file to `emergency.swu.installed` and install it. If klipper is running, it will show a pop up dialog with the installation progress. Reboot after the intstallation has finished.
+    Copy a .swu file to the root of your USB drive and name it `emergency.swu`. When the USB drive is inserted, COSMOS renames the file to `emergency.swu.installed` and installs it. If Klipper is running, a pop-up dialog shows the installation progress. Reboot after the installation has finished.
 
 === "UART/FEL"
 

@@ -2,7 +2,7 @@
 
 Firmware analysis of the withdrawn CC1 firmware v1.1.42 revealed references to two unreleased multimaterial module variants distinct from the shipped CANVAS. The modules appear to share the "Multi Color Factory" internal designation. Both appear to be 4-spool designs.
 
-![Icon for cancelled box-style AMS module](assets/canvasicon.webp){ width="500" }
+![Icon for canceled box-style AMS module](assets/canvasicon.webp){ width="500" }
 /// caption
 Icon for the unreleased box-style AMS module, found in withdrawn CC1 firmware v1.1.42. Credit to suchmememanyskill on the OpenCentauri Discord.
 ///
@@ -22,11 +22,11 @@ The Standard variant is a [Type B MMU](https://github.com/moggieuk/Happy-Hare/wi
 | Stepper motors | 4× with TMC2209 drivers |
 | Multiplexer IC | HC4067 |
 
-The use of TMC2209 drivers rather than the lower-cost TMC2208 is notable. TMC2209 adds StallGuard and UART configuration; this may simply be standardization of the trinamic driver selection across the Centauri series but the StallGuard capability may be intended for load/unload failures. The drivetrain of the Standard variant may be covered by patent [CN120038936A](https://worldwide.espacenet.com/patent/search?q=pn%3DCN120038936A).
+The use of TMC2209 drivers rather than the lower-cost TMC2208 is notable. TMC2209 adds StallGuard and UART configuration; this may simply be standardization of the Trinamic driver selection across the Centauri series, but the StallGuard capability may be intended for load/unload failures. The drivetrain of the Standard variant may be covered by patent [CN120038936A](https://worldwide.espacenet.com/patent/search?q=pn%3DCN120038936A).
 
 ## Multi Color Factory Lite
 
-The Lite variant is a [Type A MMU](https://github.com/moggieuk/Happy-Hare/wiki/Conceptual-MMU) — a single shared drive mechanism selects between channels using a cam-based rotary selector, rather than independent per-channel motors. This architecture is directly comparable to the Anycubic Ace Pro, which similarly uses two motors (one for the rotary selector, one for the common drive wheel) and Hall effect sensors for selector position detection across four channels. Despite the superficial similarity of the shipped CANVAS system to similarities to other Lite style AMS systems the Multi Color Factory Lite design is distinct from the type B MMU system of the shipped system which is more closely related to that documented in patent [CN120080547A](https://patents.google.com/patent/CN120080547A/en?oq=CN-120080547-A).
+The Lite variant is a [Type A MMU](https://github.com/moggieuk/Happy-Hare/wiki/Conceptual-MMU) — a single shared drive mechanism selects between channels using a cam-based rotary selector, rather than independent per-channel motors. This architecture is directly comparable to the Anycubic Ace Pro, which similarly uses two motors (one for the rotary selector, one for the common drive wheel) and Hall effect sensors for selector position detection across four channels. Despite superficial similarities between the shipped CANVAS and other Lite-style AMS systems, the Multi Color Factory Lite uses a different design. The shipped CANVAS uses a Type B MMU design more closely related to that documented in patent [CN120080547A](https://patents.google.com/patent/CN120080547A/en?oq=CN-120080547-A).
 
 | Component | Details |
 |---|---|

@@ -10,7 +10,7 @@
 
     Run full Klipper on the stock mainboard with no extra hardware required.
 
--   :fontawesome-solid-band-aid:{ .lg .middle } __Patched Firmware__
+-   :fontawesome-solid-band-aid:{ .lg .middle } __Patched Firmware__ <small>(discontinued)</small>
 
     ---
 
@@ -30,7 +30,7 @@
 
     ---
 
-    [:octicons-arrow-right-24: Read up on the Official Firmware](software/index.md)
+    [:octicons-arrow-right-24: Read about the official firmware](software/index.md)
 
     Information about the software stack used on the Centauri Carbon.
 

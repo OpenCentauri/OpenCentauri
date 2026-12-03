@@ -1,4 +1,4 @@
-# Modified machine start/end Gcode
+# Modified machine start/end G-code { #modified-machine-startend-gcode }
 
 ## Features
 
@@ -10,10 +10,10 @@
 ## Installation
 
 1. Open up OrcaSlicer
-2. Edit your printer profile (Edit icon next to `Elegoo Centauri Carbon 0.4 nozzle`)
-3. Turn on the advanced toggle
-4. Go to Machine G-code
-5. Paste in the following sections
+2. Edit your printer profile using the Edit icon next to `Elegoo Centauri Carbon 0.4 nozzle`.
+3. Turn on the advanced toggle.
+4. Go to Machine G-code.
+5. Paste in the following sections.
 6. Save as a new profile
 
 Machine start G-code:
