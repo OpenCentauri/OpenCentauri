@@ -8,7 +8,7 @@ The shipped drivetrain is most clearly understood by first examining the earlier
 
 Each channel motor must perform three distinct operations:
 
-1. **Feed** — push filament forward during load or colour change.
+1. **Feed** — push filament forward during loading or a color change.
 2. **Retract** — pull filament back to clear the shared path for the next channel.
 3. **Idle** — disengage entirely so the toolhead extruder can draw filament freely during printing.
 
@@ -19,7 +19,7 @@ The idle requirement is the central design constraint. CANVAS achieves passive d
 
 ## Patent design (CN120080547A)
 
-The patent documents the core mechanical concept: a magnetically-clutched reversing arm that selects between gear positions through motor direction alone.
+The patent documents the core mechanical concept: a magnetically clutched reversing arm that selects between gear positions through motor direction alone.
 
 ![Patent drivetrain diagram](assets/canvaspatent2.jpg){ width="800" }
 /// caption
@@ -58,7 +58,7 @@ The three gear positions from left to right: loading, printing/neutral, and unlo
 
 ## Shipped design
 
-The shipped CANVAS removed the active spool drive entirely. Spool holders are mounted on the printer frame with passive spring re-winders, and retraction distances are short because the multiplexer sits on the toolhead. With the dedicated spool-drive gear eliminated, the arm's second engagement position was repurposed: the arm swings fully back past neutral and re-engages the same feed gear from the opposite side, driving it in reverse for retraction. Neutral is entered by a brief motor reversal at the end of each load or unload cycle, which swings the arm back to the disengaged position.
+The shipped CANVAS removed the active spool drive entirely. Spool holders are mounted on the printer frame with passive spring rewinders, and retraction distances are short because the multiplexer sits on the toolhead. With the dedicated spool-drive gear eliminated, the arm's second engagement position was repurposed: the arm swings fully back past neutral and re-engages the same feed gear from the opposite side, driving it in reverse for retraction. Neutral is entered by a brief motor reversal at the end of each load or unload cycle, which swings the arm back to the disengaged position.
 
 ![CANVAS shipped drivetrain](assets/drivetrain.jpg){ width="800" }
 
@@ -72,8 +72,8 @@ The shipped CANVAS removed the active spool drive entirely. Spool holders are mo
 
 The arm carries a driven gear at each end. When the motor turns, the arm is dragged in that direction until the leading gear jams into mesh. Reversing the motor direction swings the arm the other way, bringing the opposite gear into mesh from the other side. A single gear could only be pressed into mesh in one direction; the two gears allow the same feed gear to be driven in both forward and reverse.
 
-In the patent design the two arm ends drove different outputs (feed gear and spool gear). In the shipped CANVAS both ends reach the same feed gear from opposite angles.
+In the patent design, the two arm ends drove different outputs (feed gear and spool gear). In the shipped CANVAS, both ends reach the same feed gear from opposite angles.
 
 ## Neutral retention
 
-Neutral is maintained by commanding the motor to a defined park angle and stopping. The magnetic coupling holds the arm in rotational alignment as a magnetic detent. In neutral both arm gears are fully out of mesh, so filament drawn by the toolhead imposes no load on the arm. The slip behaviour is relevant only during active feed and retract, where it acts as overload protection.
+Neutral is maintained by commanding the motor to a defined park angle and stopping. The magnetic coupling holds the arm in rotational alignment as a magnetic detent. In neutral, both arm gears are fully out of mesh, so filament drawn by the toolhead imposes no load on the arm. The slip behavior is relevant only during active feed and retract, where it acts as overload protection.

@@ -1,6 +1,6 @@
 # Toolhead Nozzle LED Installation and Configuration  
 
-This section describes how and where to solder and use the missing nozzle LED on the Centauri Carbon toolhead.  
+This section describes where to solder the missing nozzle LED and how to use it on the Centauri Carbon toolhead.  
 It also includes instructions on replacing the existing resistor to increase the LED brightness.
 
 The Centauri Carbon includes a MOSFET circuit for a nozzle LED, but the LED itself is unpopulated.  
@@ -8,7 +8,7 @@ The installed current-limiting resistor (100 Ω) results in a dim output, drawin
 
 This modification is compatible with all firmware versions and does not require the OpenCentauri firmware.
 
-If you need any support, feel free to [join the Discord](https://discord.gg/t6Cft3wNJ3)  
+If you need support, feel free to [join the Discord](https://discord.gg/t6Cft3wNJ3).  
 
 
 ## Requirements  
@@ -24,7 +24,7 @@ If you need any support, feel free to [join the Discord](https://discord.gg/t6Cf
   Helpful when soldering the 5730 LED, as it has three pads.  
   The center pad is used for heat transfer to the PCB, but it’s not required for this mod since the LED runs well below its maximum temperature, even in warm chambers.
 - **Resistor:** [27 Ω SMD resistor (0603 size)](https://aliexpress.com/item/1005005677654015.html)  
-  Replaces the stock **100 Ω** resistor to make the LED brighter, increases the current from 20mA to 75mA. The forward voltage increases from 2.72V to 2.92V.  
+  Replaces the stock **100 Ω** resistor to make the LED brighter, increasing the current from 20mA to 75mA. The forward voltage increases from 2.72V to 2.92V.  
   These values will differ slightly from LED to LED. 
 
 
@@ -33,7 +33,7 @@ If you need any support, feel free to [join the Discord](https://discord.gg/t6Cf
 - The toolhead PCB includes a nozzle LED circuit controlled by MCU pin PC9.  
 - The **LED + side** connects to the **+5 V rail** (always powered).  
 - The **LED – side** is switched through a MOSFET, controlled by the firmware.  
-- The **current-limiting resistor (R18)** is already present on the PCB but its value limits brightness heavily.
+- The **current-limiting resistor (R18)** is already present on the PCB, but its value greatly limits brightness.
 
 
 ## Installation  
@@ -75,7 +75,7 @@ If your LED lights up correctly when running `LED_ON.gcode` and turns off with `
 ## G-code Usage
 
 !!! note
-    The gcode commands below require the nozzle LED to be configured in your Klipper configuration. This is supported on [COSMOS](../klipper-conversion/cosmos/cosmos.md) but requires slightly different gcode
+    The G-code commands below require the nozzle LED to be configured in your Klipper configuration. This is supported on [COSMOS](../klipper-conversion/cosmos/cosmos.md), but uses different G-code from stock or patched firmware.
 
 Add the following lines to your slicer’s machine start and end G-code to automatically control the nozzle LED:
 
@@ -83,7 +83,7 @@ Add the following lines to your slicer’s machine start and end G-code to autom
 COSMOS/Klipper
 
 ### Machine Start G-code
-Stock Firmware/Opencentauri:
+Stock Firmware/OpenCentauri:
 ```
 SET_LED_led1 RED=1 GREEN=1 BLUE=1 WHITE=1 TRANSMIT=1
 ```
@@ -96,7 +96,7 @@ SET_LED LED=hotend WHITE=1.00 SYNC=0 TRANSMIT=1
  
 
 ### Machine End G-code  
-Stock Firmware/Opencentauri:
+Stock Firmware/OpenCentauri:
 ```
 SET_LED_led1 RED=0 GREEN=0 BLUE=0 WHITE=0 TRANSMIT=1
 ```
@@ -108,7 +108,7 @@ SET_LED LED=hotend WHITE=0.00 SYNC=0 TRANSMIT=1
 ```
 
 This will automatically turn the LED **on** when a print starts and **off** when it finishes.  
-We'd recommend putting it at the top of Machine Start G-code and at the bottom of Machine End G-code.  
+We recommend putting the LED-on command at the top of Machine Start G-code and the LED-off command at the bottom of Machine End G-code.  
 
 
 ## Before & After  
@@ -130,5 +130,5 @@ The pictures below were taken with a 30 Ω resistor installed. Expect noticeably
 ## Credits
 Guide and images by _sjoerd on the OpenCentauri Discord.  
 
-[Synthetic Electron 3D](https://www.youtube.com/@SyntheticElectron3D) on YouTube for finding the unused footprint on the PCB, [his video on this topic](https://www.youtube.com/watch?v=1B1BzOQMkCI&lc=UgzqtT4OAFaG_nfkXIB4AaABAg) can be found on his channel.  
+Thanks to [Synthetic Electron 3D](https://www.youtube.com/@SyntheticElectron3D) for finding the unused footprint on the PCB. Watch [his video on this topic](https://www.youtube.com/watch?v=1B1BzOQMkCI&lc=UgzqtT4OAFaG_nfkXIB4AaABAg) on YouTube.  
 

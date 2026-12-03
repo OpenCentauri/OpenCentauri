@@ -18,13 +18,13 @@ Credit to Morgyn on the OpenCentauri Discord.|Credit to Thijskunst on the OpenCe
 
 ### EF-M2-V1.2.084 Mainboard
 
-A revised mainboard with an alternate QUETEL FCU760K-NL wifi chip went into production at some point between August and October 2026.
+A revised mainboard with an alternate QUETEL FCU760K-NL Wi-Fi chip went into production at some point between August and October 2026.
 
 Front|Back
 ---|---
 ![Mainboard front image](./assets/Centauri-mobo-m084.jpg){ width="750" }|![Mainboard back image](./assets/m045_wifi.jpg){ width="400" }
 /// caption
-EF-M2-V1.2.084 mainboard with zoomed view of alternate QUETEL FCU760K-NL WiFi chip in the middle. Compare to EF-M2-V1.2.045 Wifi chip on right. Credit to briantdaniel on the OpenCentauri Discord.
+EF-M2-V1.2.084 mainboard with a close-up of the alternate QUETEL FCU760K-NL Wi-Fi chip in the middle. Compare it with the EF-M2-V1.2.045 Wi-Fi chip on the right. Credit to briantdaniel on the OpenCentauri Discord.
 ///
 
 ## Mainboard Pins
@@ -40,7 +40,7 @@ Credit to Morgyn and Baconmilkshake on the OpenCentauri Discord.
     |pin nr|marking|Function|remarks|
     |--|---|----|---|
     |1| - | GND |Closest to the stepper connectors|
-    |1| + | +24V |Do not overtighten as it is very flimsy|
+    |1| + | +24V |Do not overtighten; the terminal is very flimsy|
 
 === "Steppers X,Y,Z"
     Type: JST-**XHB**-4P
@@ -98,7 +98,7 @@ Credit to Morgyn and Baconmilkshake on the OpenCentauri Discord.
 
     |pin nr|marking|pin|remarks|
     |--|---|----|---|
-    |1| GND | GND | regular usb port but with a JST connector|
+    |1| GND | GND | Standard USB port with a JST connector|
     |2| DP | USB-DP ||
     |3| DM | USB-DM ||
     |4| 5v | +5V ||
@@ -176,7 +176,7 @@ Credit to Morgyn and Baconmilkshake on the OpenCentauri Discord.
 
     |pin nr|marking|pin|remarks|
     |--|---|----|---|
-    |1| GND | GND | regular usb-A port|
+    |1| GND | GND | Standard USB-A port|
     |2| DP | DP ||
     |3| DM | DM ||
     |4| 5v | +5V ||
@@ -196,7 +196,7 @@ Credit to Morgyn and Baconmilkshake on the OpenCentauri Discord.
     |pin nr|marking|pin|remarks|
     |--|---|----|---|
     |1|  | +24V ||
-    |2|  | PG16 | GND_PWM, Controlled by MCU|
+    |2|  | PG16 | GND_PWM, controlled by MCU|
     |3|  | PG6 | Tachometer |
 
 === "Bed MCU (RS-232)"
@@ -204,7 +204,7 @@ Credit to Morgyn and Baconmilkshake on the OpenCentauri Discord.
 
     |pin nr|marking|pin|remarks|
     |--|---|----|---|
-    |1| 24V | +24V | Not used on the leveling mcu board|
+    |1| 24V | +24V | Not used on the leveling MCU board|
     |2| GND | GND |
     |3| 5V | +5V | 5v is switched to reset the bed MCU |
     |4| TX | TX||
@@ -215,7 +215,7 @@ Credit to Morgyn and Baconmilkshake on the OpenCentauri Discord.
 
     |pin nr|marking|pin|remarks|
     |--|---|----|---|
-    |1| - | PG13 | GND_PWM, Controlled by MCU|
+    |1| - | PG13 | GND_PWM, controlled by MCU|
     |2| + | +24V||
 
 === "Bed Temp Sensor (BED-T)"

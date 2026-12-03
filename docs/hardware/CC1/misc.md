@@ -32,4 +32,4 @@ Power|1.4W
 
 ## Chamber Thermistor
 
-The Centauri Carbon uses an NTC100k thermistor to monitor chamber temperatures. Because it is mounted with a steel screw into the aluminum frame it may read 4-7C cooler than the chamber air temperature due to thermal coupling with the frame.
+The Centauri Carbon uses an NTC100k thermistor to monitor chamber temperatures. Because it is mounted to the aluminum frame with a steel screw, it may read 4-7C cooler than the chamber air temperature due to thermal coupling with the frame.

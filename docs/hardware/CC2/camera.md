@@ -1,6 +1,6 @@
 # CC2 Camera
 
-The CC2 camera is slightly different, but unremarkable from, the various CC1 camera revisions.
+The CC2 camera has minor differences from the various CC1 camera revisions.
 
 Metric|Value
 ---|---
@@ -21,14 +21,14 @@ Flash|
 ## Camera Revisions
 At least two revisions of the Centauri Carbon 2 camera PCB exist. The most recent
 version (V1.0.30D) was delivered to a customer to replace a faulty V1.0.30B module
-and has a different camera SoC, has a wider field of view, and seems to be outputting
-3:2 video squashed down to 4:3, as well as the relocation of several passives on
-the front of the PCB, other changes have not been documented at this time.
+and uses a different camera SoC. It has a wider field of view and appears to output
+3:2 video compressed to 4:3. Several passive components on the front of the PCB have
+also been relocated. Other changes have not yet been documented.
 
 # V1.0.30B
 Front|Back
 ---|---
-![Camera back front image](./assets/camerafront.jpg){ width="800" }|![Camera back image](./assets/cameraback.jpg){ width="800" }
+![Camera front image](./assets/camerafront.jpg){ width="800" }|![Camera back image](./assets/cameraback.jpg){ width="800" }
 /// caption
 Credit to chiaia on the OpenCentauri Discord.
 ///
@@ -36,7 +36,7 @@ Credit to chiaia on the OpenCentauri Discord.
 # V1.0.30D
 Front|Back
 ---|---
-![Camera back front image](./assets/camera2front.jpg){ width="800" }|![Camera back image](./assets/camera2back.jpg){ width="800" }
+![Camera front image](./assets/camera2front.jpg){ width="800" }|![Camera back image](./assets/camera2back.jpg){ width="800" }
 /// caption
 Credit to AdequateToodles on the OpenCentauri Discord.
 ///

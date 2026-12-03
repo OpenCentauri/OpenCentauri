@@ -1,11 +1,11 @@
 # Install COSMOS
 
 !!! Note "Actively developed"
-    COSMOS is stable enough for everyday printing, but it is still actively developed. Functionality can change between releases, and newer features get less mileage than the rest of the firmware.
+    COSMOS is stable enough for everyday printing, but it is still actively developed. Functionality can change between releases, and newer features have been tested less than the rest of the firmware.
 
 !!! Danger "**Stop: Before you add any plugins**"
 
-    The stock mainboard is extremely resource limited and there is currently very little headroom to run any plugins, packages, or features not in standard klipper/kalico. Do not attempt to install others unless you _really_ know what you are doing!
+    The stock mainboard has extremely limited resources and very little headroom for plugins, packages, or features outside standard Klipper/Kalico. Do not attempt to install others unless you _really_ know what you are doing!
 
 ## Installation
 
@@ -23,34 +23,34 @@
             Your Centauri Carbon must be connected to the internet so the installer can download COSMOS. Choose the `Local/Offline` method if the printer is not connected to the internet.
 
         1. [Download](https://github.com/OpenCentauri/oc-installer/releases/latest/download/oc-installer.zip) the latest OpenCentauri installer release.
-        1. Insert a FAT32-formatted thumbdrive into your PC.
-        1. Extract the `install_opencentauri` folder from `oc-installer.zip` onto the root of the thumbdrive.
-        1. Eject the thumbdrive from your PC and insert it into your Centauri Carbon.
+        1. Insert a FAT32-formatted USB drive into your PC.
+        1. Extract the `install_opencentauri` folder from `oc-installer.zip` to the root of the USB drive.
+        1. Eject the USB drive from your PC and insert it into your Centauri Carbon.
         1. On your Centauri Carbon, navigate to the files tab, tap `Usb Drive`, then open the `install_opencentauri` folder.
         1. Touch and hold the `IMPORT_ME_DO_NOT_PRINT` file, then tap `Import`.
         1. In the installer, select `Install OpenCentauri` > `Install COSMOS (Online)`.
         1. Select `Reboot` when the installation has finished.
-        1. Remove the thumbdrive after COSMOS has booted.
+        1. Remove the USB drive after COSMOS has booted.
 
     === "Local/Offline"
 
         1. [Download](https://github.com/OpenCentauri/oc-installer/releases/latest/download/oc-installer.zip) the latest OpenCentauri installer release.
-        1. Insert a FAT32-formatted thumbdrive into your PC.
-        1. Extract the `install_opencentauri` folder from `oc-installer.zip` onto the root of the thumbdrive.
-        1. [Download the latest COSMOS `update.swu`](https://github.com/OpenCentauri/cosmos/releases/latest/download/update.swu) and place it inside the `install_opencentauri` folder on your thumbdrive.
-        1. Eject the thumbdrive from your PC and insert it into your Centauri Carbon.
+        1. Insert a FAT32-formatted USB drive into your PC.
+        1. Extract the `install_opencentauri` folder from `oc-installer.zip` to the root of the USB drive.
+        1. [Download the latest COSMOS `update.swu`](https://github.com/OpenCentauri/cosmos/releases/latest/download/update.swu) and place it inside the `install_opencentauri` folder on your USB drive.
+        1. Eject the USB drive from your PC and insert it into your Centauri Carbon.
         1. On your Centauri Carbon, navigate to the files tab, tap `Usb Drive`, then open the `install_opencentauri` folder.
         1. Touch and hold the `IMPORT_ME_DO_NOT_PRINT` file, then tap `Import`.
         1. In the installer, select `Install OpenCentauri` > `Install OpenCentauri From USB`.
         1. Select `Reboot` when the installation has finished.
-        1. Remove the thumbdrive after COSMOS has booted.
+        1. Remove the USB drive after COSMOS has booted.
 
 === "Centauri Carbon 2 / Centauri 2"
 
     !!! danger "**<ins>IMPORTANT: Centauri 2 eMMC incompatibility</ins>**"
-        Please note that some Centauri 2 (not Centauri Carbon 2) printers shipped with an eMMC that is not
+        Some Centauri 2 (not Centauri Carbon 2) printers shipped with an eMMC that is not
         compatible with earlier versions of COSMOS. This has been addressed in COSMOS 26.11.0 (Nov 2026),
-        but earlier versions of COSMOS may cause affected printers to not boot, requiring manual intervention.
+        but earlier versions of COSMOS may prevent affected printers from booting, requiring manual intervention.
 
         If you have an affected model, or you aren't sure if yours has the incompatible eMMC, ensure you use the
         latest COSMOS version available. Versions older than 26.11.0 will likely cause problems.
@@ -79,16 +79,16 @@ Import and use the latest COSMOS profile for your printer before printing. These
 
 === "Centauri Carbon 1"
 
-    Use the [OpenCentauri COSMOS OrcaSlicer profile for CC1](https://cloud.orcaslicer.com/b/3fad3c38f25f), required from COSMOS 26.07.0 onwards.
+    Use the [OpenCentauri COSMOS OrcaSlicer profile for CC1](https://cloud.orcaslicer.com/b/3fad3c38f25f), required for COSMOS 26.07.0 and later.
 
 === "Centauri Carbon 2 / Centauri 2"
 
-    Use the [OpenCentauri COSMOS OrcaSlicer profile for CC2](https://cloud.orcaslicer.com/b/331b32d95aab), required from COSMOS 26.10.0 onwards.
+    Use the [OpenCentauri COSMOS OrcaSlicer profile for CC2](https://cloud.orcaslicer.com/b/331b32d95aab), required for COSMOS 26.10.0 and later.
     
     !!! warning "Exclude Objects off by default"
 
-        The default Process profile does not have "Exclude objects" enabled under "Others" settings. This option is required for exclude object,
-        adaptive purge and adaptive bed meshing to work properly. Please enable this option manually and save the profile.
+        The default Process profile does not have "Exclude objects" enabled in the "Others" settings. This option is required for object exclusion,
+        adaptive purging, and adaptive bed meshing to work properly. Enable this option manually and save the profile.
 
         ![Orca Exclude Objects](assets/orca_exclude_objects.png)
 
@@ -118,7 +118,7 @@ By default, COSMOS checks for updates shortly after startup while the printer is
 === "Via SSH (Online)"
 
     1. Log into your printer via SSH.
-    1. Run the command `update-cosmos`
+    1. Run the command `update-cosmos`.
     1. Wait for the process to complete.
 
 === "Via USB (Offline)"
@@ -126,20 +126,20 @@ By default, COSMOS checks for updates shortly after startup while the printer is
     1. Download the latest COSMOS SWU for your printer:
         - **CC1:** [`cosmos-centauri-carbon-1.swu`](https://github.com/OpenCentauri/cosmos/releases/latest/download/cosmos-centauri-carbon-1.swu).
         - **CC2 / C2:** [`cosmos-centauri-carbon-2.swu`](https://github.com/OpenCentauri/cosmos/releases/latest/download/cosmos-centauri-carbon-2.swu).
-    1. Rename it to `emergency.swu`
-    1. Insert a fat32-formatted thumbdrive into your pc.
-    1. Put `emergency.swu` on the root of the thumbdrive.
-    1. Eject your thumbdrive from your pc and insert it into your Centauri Carbon.
-    1. Wait for the update process to complete. This should be indicated by an on-screen UI prompt (only appears if Klipper is loaded)
+    1. Rename it to `emergency.swu`.
+    1. Insert a FAT32-formatted USB drive into your PC.
+    1. Put `emergency.swu` in the root of the USB drive.
+    1. Eject your USB drive from your PC and insert it into your Centauri Carbon.
+    1. Wait for the update process to complete. An on-screen prompt indicates progress if Klipper is loaded.
 
 === "Via SSH (Manual, Offline)"
 
-    Download the `.swu` for your printer model using the links in the USB tab above. You can also flash it via SSH. Just place the .swu somewhere accessible to the machine (like in /user-resource via SCP/SSH), SSH into your machine, then run `flash /path/to/.swu`.
+    Download the `.swu` for your printer model using the links in the USB tab above. You can also flash it via SSH. Place the .swu somewhere accessible to the printer (such as /user-resource via SCP/SSH), connect to the printer over SSH, then run `flash /path/to/.swu`.
 
 ## Uninstall
 
 !!! Warning
-    Please do not try to flash an official .swu or OpenCentauri patched .swu directly. This will skip downgrading the toolhead/bed and will cause a brick!
+    Do not flash an official .swu or OpenCentauri patched .swu directly. This skips the required toolhead and bed firmware downgrades and will brick the printer!
 
 === "Via Screen (Online)"
 
@@ -150,5 +150,5 @@ By default, COSMOS checks for updates shortly after startup while the printer is
 === "Via SSH (Online)"
 
     1. Log into your printer via SSH.
-    1. Run the command `switch-to-oc-patched`
+    1. Run the command `switch-to-oc-patched`.
     1. Wait for the process to complete.

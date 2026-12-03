@@ -5,7 +5,7 @@ Front|Back
 ![Toolhead board image](./assets/centauri-hotend.jpg){ width="800" }|![Toolhead board back image](./assets/centauri-hotend-back.jpg){ width="800" }
 Credit to thijskunst on the OpenCentauri Discord.|Credit to thijskunst on the OpenCentauri Discord.
 
-The toolhead board is connected over a USB-C cable. This USB-C interface carries 24v. Communication is done via a serial-over-usb interface. The MCU provides a virtual com port when booted. The toolhead board runs Klipper MCU firmware, specifically [v0.9.1-616-g28f60f7e-dirty-20220408_035823-fluiddpi](https://github.com/Klipper3d/klipper/commit/28f60f7ef69847f1514371d1c6788c3c0df98533)
+The toolhead board is connected over a USB-C cable. This USB-C interface carries 24v. Communication uses a serial-over-USB interface. The MCU provides a virtual COM port when booted. The toolhead board runs Klipper MCU firmware, specifically [v0.9.1-616-g28f60f7e-dirty-20220408_035823-fluiddpi](https://github.com/Klipper3d/klipper/commit/28f60f7ef69847f1514371d1c6788c3c0df98533).
 
 
 !!! example
@@ -21,7 +21,7 @@ The toolhead board is connected over a USB-C cable. This USB-C interface carries
 Credit to rabirx on the OpenCentauri Discord.
 ///
 
-The Toolhead board has an 2x4 pin port at the bottom of the board. This connector connects to a separate pcb, that breaks out the necessary connectors for the hotend (Temperature sensor, heater, hotend fan).
+The toolhead board has a 2x4 pin port at the bottom. This port connects to a separate PCB that breaks out the connectors for the hotend temperature sensor, heater, and fan.
 
 ## Toolhead Board Pins
 
@@ -134,10 +134,10 @@ Hotend fan P/N|BFC-03A24L
 Hotend fan power|0.10A @ 24V
 Hotend fan speed|12,000 RPM
 
-The Part cooling and hotend fans use variable frequency tachometer outputs with a set 50% duty cycle. Fan speed is 60/2*[Tach Hz].
+The part cooling and hotend fans use variable frequency tachometer outputs with a set 50% duty cycle. Fan speed is 60/2*[Tach Hz].
 
 ![Part cooling fan speed vs duty cycle](./assets/partcooling_fanspeed.jpg){ width="400" }
 /// caption
-Plot of part cooling fan speed as measured by oscilloscope vs input PWM duty cycle.
+Part cooling fan speed measured with an oscilloscope versus input PWM duty cycle.
 Credit to baconmilkshake on the OpenCentauri Discord.
 ///

@@ -2,9 +2,9 @@
 
 ??? question "**How do I enable adaptive meshing?**"
 
-    Adaptive meshing is not enabled by default. If you always print with the same material and you don't swap build plates often then any benefit it provides may be negligible and it will slow down printing times.
+    Adaptive meshing is not enabled by default. If you always print with the same material and you don't swap build plates often, then any benefit it provides may be negligible and it will increase print times.
     
-    If you want to enable it go to `cosmos.conf`, in the config editor next to `printer.cfg`:
+    To enable it, open `cosmos.conf` next to `printer.cfg` in the configuration editor:
 
     ```
     [klipper]
@@ -18,17 +18,17 @@
     nozzle_z_homing = True
     ```
 
-    Reboot the whole machine afterwards. With adaptive meshing off, COSMOS loads the saved `default` mesh instead of probing the area each print uses.
+    Reboot the whole machine afterward. With adaptive meshing off, COSMOS loads the saved `default` mesh instead of probing the area each print uses.
 
 ??? question "**I changed something in `cosmos.conf` and nothing happened**"
 
-    Some changes in cosmos.conf only take effect on a full boot. Power cycle the printer or run `REBOOT_MACHINE`, then check again.
+    Some changes in `cosmos.conf` only take effect on a full boot. Power cycle the printer or run `REBOOT_MACHINE`, then check again.
 
 ??? question "**Klipper won't start after enabling CANVAS**"
 
-    If CANVAS hardware is detected while its configuration is not loaded klippy will not start. Confirm `elegoo_canvas = True` under `[extras]` in `cosmos.conf`, and that you are on a build that includes CANVAS support. See the [AMS support](../ams.md#elegoo-canvas) page.
+    If CANVAS hardware is detected while its configuration is not loaded, klippy will not start. Confirm `elegoo_canvas = True` under `[extras]` in `cosmos.conf`, and that you are on a build that includes CANVAS support. See the [AMS support](../ams.md#elegoo-canvas) page.
 
-??? question "**Why doesn't ___ update people are talking about show up?**"
+??? question "**Why doesn't the update people are talking about show up?**"
 
     Check the `[update]` section of `cosmos.conf`. `release` selects the channel; `stable` follows tagged releases, `nightly` follows the latest build. Some features reach nightly well before they appear in a stable release. `check_for_updates` controls whether COSMOS looks for updates on startup at all.
 
@@ -38,7 +38,7 @@
 
 ??? question "**Can I install a Klipper plugin to fix this?**"
 
-    Probably not. The stock mainboard is extremely resource limited and there is very little headroom for anything outside standard Klipper/Kalico. Adding plugins is a common cause of problems rather than a fix for them.
+    Probably not. The stock mainboard is extremely limited in resources and there is very little headroom for anything outside standard Klipper/Kalico. Adding plugins is a common cause of problems rather than a fix for them.
 
 ??? question "**How do I stop the screen turning off after 10 minutes?**"
 
@@ -53,14 +53,14 @@
 
 ??? question "**PID calibration keeps getting interrupted**"
 
-    `calibration did not finish in time` during extruder PID tuning was caused by the extruder `smooth_time` being set too high. Current builds sets `smooth_time: 1.5`, so update first. If you are still affected, override it in `printer.cfg`:
+    `calibration did not finish in time` during extruder PID tuning was caused by the extruder `smooth_time` being set too high. Current builds set `smooth_time: 1.5`, so update first. If you are still affected, override it in `printer.cfg`:
 
     ```
     [extruder]
     smooth_time: 1.5
     ```
 
-    While we have found 1.5 is a good consensus option for stock and available aftermarket alternative hotends every printer is different. If you are having issues getting issues with 1.5 second smoothing time you may want to increase or decrease it slightly. Report results to the [OpenCentauri Discord](https://discord.gg/t6Cft3wNJ3).
+    We have found that a smoothing time of 1.5 seconds works well for stock and available aftermarket hotends, but every printer is different. If you are having issues with this value, try increasing or decreasing it slightly. Report results to the [OpenCentauri Discord](https://discord.gg/t6Cft3wNJ3).
 
 ??? question "**Something else is broken**"
 

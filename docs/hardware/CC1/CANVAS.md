@@ -44,7 +44,7 @@ The CC2 spool holders are reused. Two adapter brackets are supplied to compensat
 
 ## Filament Multiplexer
 
-An identical filament multiplexer to the CC2 is supplied. See [CANVAS General — Filament Multiplexer](../CANVAS/CANVAS_components.md#filament-multiplexer) for full details.
+The kit includes the same filament multiplexer as the CC2. See [CANVAS General — Filament Multiplexer](../CANVAS/CANVAS_components.md#filament-multiplexer) for full details.
 
 ## Revised Toolhead Board
 
@@ -117,8 +117,8 @@ Credit to Baconmilkshake on the OpenCentauri Discord.
     |--|---|----|---|
     |1| S5 | PB2 | Top row, tangle detection|
     |2| S4 | PC5 | Top row, [cutter actuation sensor](../CC2/toolhead.md#filament-cutter-actuation-sensor)|
-    |3| S3 | ~ | Top row, Model detection- not in cfg|
-    |4| S2 | PB0 | Top row, optical filament detect|
+    |3| S3 | ~ | Top row, model detection — not in the configuration|
+    |4| S2 | PB0 | Top row, optical filament detection|
     |5| NC || Bottom row|
     |6| S1 | PC4 | Bottom row, toolhead cover detection|
     |7| Gnd | GND | Bottom row|
@@ -159,7 +159,7 @@ Stepper driver|TMC2209
 
 ## Extruder Upgrade with Filament Detector
 
-A CC2 extruder with filament detector board is included in the upgrade kit. The same board revision is used [as on the CC2](../CC2/toolhead.md#filament-detector-board).
+A CC2 extruder with a filament detector board is included in the upgrade kit. The same board revision is used [as on the CC2](../CC2/toolhead.md#filament-detector-board).
 
 ## Revised Front Cover and Hotend Fan Assembly
 

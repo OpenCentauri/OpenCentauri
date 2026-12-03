@@ -2,7 +2,7 @@
 
 <div class="grid cards" markdown>
 
--   Centauri Carbon Printer specifications:
+-   Centauri Carbon printer specifications:
     
     Metric|Value
     ---|---
