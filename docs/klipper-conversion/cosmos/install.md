@@ -77,10 +77,11 @@ Connect to the printer's IP address in a web browser to open its web interface. 
  
 After calibration, open the `Heightmap` page in Mainsaill or `Tune` in Fluidd and look at the mesh `Range`, the difference between the highest and lowest points on the bed.
  
-- **0.2 mm or less:** Ideal. No changes are needed.
-- **Between 0.2 mm and 0.6 mm:** Usable. The bed mesh corrects for this, but tramming the bed can still improve first layers.
-- **0.6 mm or more:** Tram the bed before printing. Follow the `Bed tramming` tab in the [manual calibration steps](./features.md#manual-calibration). Tramming finishes by creating a new bed mesh, which replaces the one from calibration.
- 
+ - **0.3 mm or less:** Great. No changes are needed, and there is no benefit to chasing a range below 0.2 mm.
+- **0.3 mm to 0.6 mm:** Usable. The bed mesh corrects for this.
+- **0.6 mm to 1.0 mm:** At the limit of what the bed mesh can correct. Tramming the bed is recommended for better first layers.
+- **Over 1.0 mm:** Tram the bed before printing. Follow the `Bed tramming` tab in the [manual calibration steps](./features.md#manual-calibration). Tramming finishes by creating a new bed mesh, which replaces the one from calibration.
+
 ### Required OrcaSlicer profile
 
 Import and use the latest COSMOS profile for your printer before printing. These profiles provide the required machine start and end G-code.
