@@ -39,6 +39,35 @@ The Centauri Carbon 2 employs an A/B partition scheme managed by `swupdate`. Upd
     !!! note "Centauri Carbon 2 (CC2) firmware only"
         The updates below are specifically for the **Centauri Carbon 2 (CC2)**. Only install them on that machine type.
 
+    ??? warning "SSH disabled from v02.00.02.00 onwards"
+        CC2 firmware v02.00.02.00 and later omits the SSH service, making it harder to inspect a running printer.
+
+    ??? warning "Downgrades disabled from v02.00.02.00 onwards"
+        CC2 firmware v02.00.02.00 and later blocks downgrades to any version older than the one currently installed. To downgrade to v01.03.02.51, use the repacked firmware linked below at your own risk.
+
+        [Download repacked v01.03.02.51](https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2_eeb001_99.99.99.99_from51.zip.sig){  referrerpolicy="no-referrer" .md-button .md-button--primary }
+
+    ### v02.01.01.13 (Released 06/11/2026)
+    [Download](https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2-02.01.01.13-01281254ec29edffa20766ec3ba279d4-release-abroad.zip.sig){  referrerpolicy="no-referrer" .md-button .md-button--primary }
+
+    Changelog:
+    
+    1. Fixed known issues.
+    1. Fixed UI issues
+
+    ### v02.01.01.07 (Released 10/10/2026)
+    [Download](https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2-02.01.01.07-1cbee81a985601d1944cea50773793ba-release-abroad.zip.sig){  referrerpolicy="no-referrer" .md-button .md-button--primary }
+
+    Changelog:
+
+    1. Added print progress and remaining time to the printing screen.
+    1. Added total layer count and file creation time to print information.
+    1. Fixed account avatar display issues in certain scenarios.
+    1. Fixed an intermittent issue where the app showed no thumbnail when starting a print from a USB drive.
+    1. Fixed intermittent Wi-Fi connection issues.
+    1. Fixed UI and text display issues in certain scenarios.
+    1. Fixed several other known issues.
+
     ### v02.01.00.00 (Released 08/07/2026)
     [Download](https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2-02.01.00.00-0ba7e15363653ade503eff80d9d3493a-release-abroad.zip.sig){  referrerpolicy="no-referrer" .md-button .md-button--primary }
 
@@ -53,14 +82,6 @@ The Centauri Carbon 2 employs an A/B partition scheme managed by `swupdate`. Upd
 
     ### v02.00.02.00 (Released 28/05/2026)
     [Download](https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2-02.00.02.00-a3a76f4eb7036027e0927d7f9184a092-release-abroad.zip.sig){  referrerpolicy="no-referrer" .md-button .md-button--primary }
-
-    ??? warning "SSH disabled"
-        This release removes the SSH process entirely, making it more difficult to perform research on a live device.
-
-    ??? warning "Downgrades disabled"
-        This release prevents downgrades to any version before this release. If you'd like to downgrade anyway, use the repacked version of v01.03.02.51 below. Use at your own risk.
-
-        [Download repacked v01.03.02.51](https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2_eeb001_02.00.00.00_from51.zip.sig){  referrerpolicy="no-referrer" .md-button .md-button--primary }
 
     Changelog:
 
