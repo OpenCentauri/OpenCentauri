@@ -66,7 +66,7 @@ The Centauri Carbon 2 employs an A/B partition scheme managed by `swupdate`. Upd
     1. Fixed an intermittent issue where the app showed no thumbnail when starting a print from a USB drive.
     1. Fixed intermittent Wi-Fi connection issues.
     1. Fixed UI and text display issues in certain scenarios.
-    1. Fixed several other known issues."
+    1. Fixed several other known issues.
 
     ### v02.01.00.00 (Released 08/07/2026)
     [Download](https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2-02.01.00.00-0ba7e15363653ade503eff80d9d3493a-release-abroad.zip.sig){  referrerpolicy="no-referrer" .md-button .md-button--primary }
