@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.1.5">
+      <meta name="generator" content="zensical-0.1.6">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/classic/main.0006804e.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/classic/main.616b03a6.min.css">
       
         
           
@@ -67,7 +67,7 @@
     
       <link rel="stylesheet" href="../../christmas.css">
     
-    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -1687,6 +1687,39 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#v02020003-released-10122026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v02.02.00.03 (Released 10/12/2026)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v02010113-released-06112026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v02.01.01.13 (Released 06/11/2026)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v02010107-released-10102026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v02.01.01.07 (Released 10/10/2026)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#v02010000-released-08072026" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2950,6 +2983,39 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#v02020003-released-10122026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v02.02.00.03 (Released 10/12/2026)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v02010113-released-06112026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v02.01.01.13 (Released 06/11/2026)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v02010107-released-10102026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v02.01.01.07 (Released 10/10/2026)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#v02010000-released-08072026" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3116,6 +3182,41 @@
 <p class="admonition-title">Centauri Carbon 2 (CC2) firmware only</p>
 <p>The updates below are specifically for the <strong>Centauri Carbon 2 (CC2)</strong>. Only install them on that machine type.</p>
 </div>
+<details class="warning">
+<summary>SSH disabled from v02.00.02.00 onwards</summary>
+<p>CC2 firmware v02.00.02.00 and later omits the SSH service, making it harder to inspect a running printer.</p>
+</details>
+<details class="warning">
+<summary>Downgrades disabled from v02.00.02.00 onwards</summary>
+<p>CC2 firmware v02.00.02.00 and later blocks downgrades to any version older than the one currently installed. To downgrade to v01.03.02.51, use the repacked firmware linked below at your own risk.</p>
+<p><a class="md-button md-button--primary" href="https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2_eeb001_99.99.99.99_from51.zip.sig" referrerpolicy="no-referrer">Download repacked v01.03.02.51</a></p>
+</details>
+<h3 id="v02020003-released-10122026">v02.02.00.03 (Released 10/12/2026)</h3>
+<p><a class="md-button md-button--primary" href="https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2-02.02.00.03-11c1afebb4c37a482202e16eec405b48-release-abroad.zip.sig" referrerpolicy="no-referrer">Download</a></p>
+<p>Changelog:</p>
+<ol>
+<li>Added print progress and remaining time to the printing screen.</li>
+<li>Added total layer count and file creation time to print information.</li>
+</ol>
+<h3 id="v02010113-released-06112026">v02.01.01.13 (Released 06/11/2026)</h3>
+<p><a class="md-button md-button--primary" href="https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2-02.01.01.13-01281254ec29edffa20766ec3ba279d4-release-abroad.zip.sig" referrerpolicy="no-referrer">Download</a></p>
+<p>Changelog:</p>
+<ol>
+<li>Fixed known issues.</li>
+<li>Fixed UI issues</li>
+</ol>
+<h3 id="v02010107-released-10102026">v02.01.01.07 (Released 10/10/2026)</h3>
+<p><a class="md-button md-button--primary" href="https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2-02.01.01.07-1cbee81a985601d1944cea50773793ba-release-abroad.zip.sig" referrerpolicy="no-referrer">Download</a></p>
+<p>Changelog:</p>
+<ol>
+<li>Added print progress and remaining time to the printing screen.</li>
+<li>Added total layer count and file creation time to print information.</li>
+<li>Fixed account avatar display issues in certain scenarios.</li>
+<li>Fixed an intermittent issue where the app showed no thumbnail when starting a print from a USB drive.</li>
+<li>Fixed intermittent Wi-Fi connection issues.</li>
+<li>Fixed UI and text display issues in certain scenarios.</li>
+<li>Fixed several other known issues.</li>
+</ol>
 <h3 id="v02010000-released-08072026">v02.01.00.00 (Released 08/07/2026)</h3>
 <p><a class="md-button md-button--primary" href="https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2-02.01.00.00-0ba7e15363653ade503eff80d9d3493a-release-abroad.zip.sig" referrerpolicy="no-referrer">Download</a></p>
 <p>Changelog:</p>
@@ -3129,15 +3230,6 @@
 </ol>
 <h3 id="v02000200-released-28052026">v02.00.02.00 (Released 28/05/2026)</h3>
 <p><a class="md-button md-button--primary" href="https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2-02.00.02.00-a3a76f4eb7036027e0927d7f9184a092-release-abroad.zip.sig" referrerpolicy="no-referrer">Download</a></p>
-<details class="warning">
-<summary>SSH disabled</summary>
-<p>This release removes the SSH process entirely, making it more difficult to perform research on a live device.</p>
-</details>
-<details class="warning">
-<summary>Downgrades disabled</summary>
-<p>This release prevents downgrades to any version before this release. If you'd like to downgrade anyway, use the repacked version of v01.03.02.51 below. Use at your own risk.</p>
-<p><a class="md-button md-button--primary" href="https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2_eeb001_02.00.00.00_from51.zip.sig" referrerpolicy="no-referrer">Download repacked v01.03.02.51</a></p>
-</details>
 <p>Changelog:</p>
 <ol>
 <li>Implemented several UI adjustments.</li>
@@ -3354,7 +3446,7 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tabs","navigation.indexes","navigation.expand","navigation.top","navigation.footer","content.code.copy","search.suggest","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
       
       
     
