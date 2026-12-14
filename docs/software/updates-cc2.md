@@ -47,6 +47,14 @@ The Centauri Carbon 2 employs an A/B partition scheme managed by `swupdate`. Upd
 
         [Download repacked v01.03.02.51](https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2_eeb001_99.99.99.99_from51.zip.sig){  referrerpolicy="no-referrer" .md-button .md-button--primary }
 
+    ### v02.02.00.03 (Released 10/12/2026)
+    [Download](https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2-02.02.00.03-11c1afebb4c37a482202e16eec405b48-release-abroad.zip.sig){  referrerpolicy="no-referrer" .md-button .md-button--primary }
+
+    Changelog:
+
+    1. Added print progress and remaining time to the printing screen.
+    2. Added total layer count and file creation time to print information.
+
     ### v02.01.01.13 (Released 06/11/2026)
     [Download](https://github.com/suchmememanyskill/cc2-firmwares/raw/refs/heads/main/cc2-02.01.01.13-01281254ec29edffa20766ec3ba279d4-release-abroad.zip.sig){  referrerpolicy="no-referrer" .md-button .md-button--primary }
 
