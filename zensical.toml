@@ -58,6 +58,7 @@ nav = [
   { "Features" = "klipper-conversion/cosmos/features.md" },
   { "AMS Support" = "klipper-conversion/cosmos/ams.md" },
   { "OrcaSlicer Plugins" = "klipper-conversion/cosmos/orca-plugins.md" },
+  { "COSMOS Addons" = "klipper-conversion/cosmos/cosmos-addons.md" },
   { "OctoEverywhere" = "klipper-conversion/cosmos/octoeverywhere.md" },
   { "Troubleshooting" = [
     "klipper-conversion/cosmos/troubleshooting/index.md",
