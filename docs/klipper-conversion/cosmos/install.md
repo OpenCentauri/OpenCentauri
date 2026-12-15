@@ -103,6 +103,10 @@ Set the printer connection in OrcaSlicer to:
 - Printer Agent: Moonraker
 - Hostname, IP or URL: your printer's IP address
 
+!!! tip "Multi-color with AFC"
+
+    If you use a CANVAS or another AFC unit, see [OrcaSlicer Plugins](./orca-plugins.md) for the plugins that let you pick lanes when you send a print.
+
 ## Update
 
 These methods apply to printers already running COSMOS. For a first installation on stock firmware, use the model-specific instructions above.
