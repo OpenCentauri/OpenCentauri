@@ -1,14 +1,14 @@
 # OrcaSlicer Plugins
 
-By default, OrcaSlicer's filament slots map straight to tools: `T0` always prints from whichever lane is assigned to `T0` on the printer. Two community OrcaSlicer plugins by [suchmememanyskill](https://github.com/suchmememanyskill) let you pick lanes as part of sending the print, so you don't have to rearrange filaments in your project or remap them in the web interface first.
+By default, OrcaSlicer's filament slots map straight to tools: `T0` always prints from whichever lane is assigned to `T0` on the printer. Two community OrcaSlicer plugins by Sims let you pick lanes as part of sending the print, so you don't have to rearrange filaments in your project or remap them in the web interface first.
 
 These plugins work with any AFC unit, including CANVAS, Box Turtle and QuattroBox. They do not apply to the ACE Pro, because CosmoACE does not use AFC.
-
-| Plugin | What it does |
-|---|---|
-| [Compact G-code Tools](https://cloud.orcaslicer.com/p/388f2db0355c) ([source](https://github.com/suchmememanyskill/orcaslicer-compact-tools)) | Renumbers the tools in the G-code so they start at `T0` with no gaps. For example, a file using `T2`, `T4` and `T6` becomes `T0`, `T1` and `T2`. |
-| [AFC Tool Remap](https://cloud.orcaslicer.com/p/3d55f73d674e) ([source](https://github.com/suchmememanyskill/orcaslicer-afc-tool-remap)) | Opens a mapping window before OrcaSlicer uploads the print, where you choose which AFC lane supplies each filament. |
-
+<div class="nowrap-first" markdown>
+| Plugin Name | Description | Author | Orca Cloud | Repository | 
+|---|---|---|---|---|
+| Compact G-code Tools | Renumbers the tools in the G-code so they start at `T0` with no gaps. For example, a file using `T2`, `T4` and `T6` becomes `T0`, `T1` and `T2`. | Sims | [Compact G-code Tools](https://cloud.orcaslicer.com/p/388f2db0355c) | [Github](https://github.com/suchmememanyskill/orcaslicer-compact-tools) |
+| AFC Tool Remap | Opens a mapping window before OrcaSlicer uploads the print, where you choose which AFC lane supplies each filament. | Sims | [AFC Tool Remap](https://cloud.orcaslicer.com/p/3d55f73d674e) | [Github](https://github.com/suchmememanyskill/orcaslicer-afc-tool-remap) |
+</div>
 Both plugins require OrcaSlicer 2.5.0 or later.
 
 !!! tip "When you need Compact G-code Tools"

@@ -75,3 +75,10 @@ body::after {
     pointer-events: none;
     z-index: 0;
 }
+
+/* Keep the first column of opted-in tables on one line */
+.md-typeset .nowrap-first td:first-child,
+.md-typeset .nowrap-first td:first-child code {
+  white-space: nowrap;
+  word-break: normal;
+}
