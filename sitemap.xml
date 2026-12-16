@@ -79,6 +79,9 @@
         <loc>https://docs.opencentauri.cc/klipper-conversion/cosmos/ams/</loc>
       </url>
       <url>
+        <loc>https://docs.opencentauri.cc/klipper-conversion/cosmos/cosmos-addons/</loc>
+      </url>
+      <url>
         <loc>https://docs.opencentauri.cc/klipper-conversion/cosmos/cosmos/</loc>
       </url>
       <url>
@@ -89,6 +92,9 @@
       </url>
       <url>
         <loc>https://docs.opencentauri.cc/klipper-conversion/cosmos/octoeverywhere/</loc>
+      </url>
+      <url>
+        <loc>https://docs.opencentauri.cc/klipper-conversion/cosmos/orca-plugins/</loc>
       </url>
       <url>
         <loc>https://docs.opencentauri.cc/klipper-conversion/cosmos/troubleshooting/</loc>
