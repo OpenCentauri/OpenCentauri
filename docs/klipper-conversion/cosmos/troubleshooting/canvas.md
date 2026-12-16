@@ -13,7 +13,11 @@ Migrating to COSMOS does not carry CANVAS state across, so filament that is phys
 
 ## The print comes out in the wrong colors { #the-print-comes-out-in-the-wrong-colours }
 
-Tool-to-color mapping cannot be remapped in OrcaSlicer — `T0` is always `T0`. Either upload from Orca and then **start** the print from the web interface, where the mapping menu lives, or use Orca's sync filaments button. Syncing only works once the spools are added in AFC; otherwise, there is nothing to map to.
+OrcaSlicer sends tool numbers, not colors. `T0` prints from whichever lane is mapped to `T0` on the printer, which may not be the spool you picked in Orca. You can fix the mapping in three ways:
+
+- Install the [AFC Tool Remap plugin](../orca-plugins.md) and choose lanes in OrcaSlicer when you send the print.
+- Upload from OrcaSlicer, then **start** the print from the web interface. The mapping menu is there.
+- Use OrcaSlicer's sync filaments button so the project matches what's loaded. Syncing only works once the spools are added in AFC; otherwise, there is nothing to map to.
 
 ## "Front cover has fallen off" on a printer without a CANVAS
 

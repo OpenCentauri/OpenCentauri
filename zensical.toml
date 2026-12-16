@@ -57,7 +57,11 @@ nav = [
   { "Install" = "klipper-conversion/cosmos/install.md" },
   { "Features" = "klipper-conversion/cosmos/features.md" },
   { "AMS Support" = "klipper-conversion/cosmos/ams.md" },
-  { "OctoEverywhere" = "klipper-conversion/cosmos/octoeverywhere.md" },
+  { "Extras" = [
+    { "OrcaSlicer Plugins" = "klipper-conversion/cosmos/orca-plugins.md" },
+    { "COSMOS Addons" = "klipper-conversion/cosmos/cosmos-addons.md" },
+    { "OctoEverywhere" = "klipper-conversion/cosmos/octoeverywhere.md" },
+  ] },
   { "Troubleshooting" = [
     "klipper-conversion/cosmos/troubleshooting/index.md",
     { "Bed issues" = "klipper-conversion/cosmos/troubleshooting/bed.md" },
