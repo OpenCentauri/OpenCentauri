@@ -3130,8 +3130,9 @@
 <p>Save the file, then reboot the entire printer for changes to take effect. A Klipper firmware restart alone does not reload these settings; power cycle the printer or run <code>REBOOT_MACHINE</code>.</p>
 <h2 id="manual-calibration">Manual calibration</h2>
 <p><code>CHECK_CALIBRATION</code> normally completes every initial calibration in one routine. Sometimes errors can prevent some printers from reaching the end of the calibration routine. If that happens, use the tabs below to run only the missing parts from the web interface's console.</p>
+<p>Bed tramming is not part of <code>CHECK_CALIBRATION</code>. Use the <code>Bed tramming</code> tab when the bed mesh range is 0.6 mm or more, or after the bed assembly has been removed or disturbed.</p>
 <p>The examples use the default 250 °C hotend and 60 °C bed calibration temperatures. If you changed <code>full_calibrate_hotend_temperature</code> or <code>full_calibrate_bed_temperature</code> in <code>cosmos.conf</code>, use those values instead.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Input shaper</label><label for="__tabbed_1_2">Extruder PID</label><label for="__tabbed_1_3">Load cells</label><label for="__tabbed_1_4">Z offset and bed mesh</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:5"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Input shaper</label><label for="__tabbed_1_2">Extruder PID</label><label for="__tabbed_1_3">Load cells</label><label for="__tabbed_1_4">Z offset and bed mesh</label><label for="__tabbed_1_5">Bed tramming</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Remove loose objects from the bed and chamber before starting. These commands calibrate and save each axis independently:</p>
@@ -3164,6 +3165,29 @@ SAVE_CONFIG
 <div class="highlight"><pre><span></span><code>BED_MESH_CALIBRATE BED_TEMP=60
 SAVE_CONFIG
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>Tramming adjusts the four bed screws so the bed sits flat under the nozzle, leaving the bed mesh to correct only small variations. It ends by creating a new bed mesh, so run it after the other calibrations.</p>
+<div class="admonition warning">
+<p class="admonition-title">The bed is hot</p>
+<p>Tramming heats the bed, which stays hot while you adjust the screws. Take care when you remove the PEI plate and work on the bed.</p>
+</div>
+<ol>
+<li>Run <code>MANUAL_LEVELING</code> from the Macros section of the web interface, or tap <code>Tram Bed</code> in the Console tab on the printer's screen. The bed heats to 60°C by default; to tram at the temperature you usually print at, set <code>BED_TEMP</code>:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>MANUAL_LEVELING BED_TEMP=60
+</code></pre></div>
+<p>The printer homes, cleans the nozzle, heat soaks the bed for the <code>heatsoak</code> time set in <code>cosmos.conf</code>, tares the load cells, then probes next to each bed screw.</p>
+<ol>
+<li>A <code>Manual Leveling</code> prompt lists an adjustment for each screw, in this order: front right, rear right, rear left, front left. Read each adjustment like a clock face: <code>CW 01:20</code> means turn clockwise one full turn plus 20 minutes (one third of a turn). <code>CCW</code> means counter-clockwise.</li>
+<li>Remove the PEI plate to reach the screws.</li>
+<li>Turn each screw by the amount shown, working from the top while holding the bottom with a 2.5 mm hex key, as the prompt describes.</li>
+<li>Put the PEI plate back on the bed, making sure it is seated flat and aligned.</li>
+<li>Select <code>Retry</code>. The printer tares the load cells again and re-probes each screw.</li>
+<li>Repeat steps 3 to 6 until every screw shows <code>00:00</code>, or only a few minutes.</li>
+<li>Select <code>Done</code>. In the <code>Done Leveling</code> prompt, select <code>Bed Mesh</code> to probe a new mesh, then select <code>Save</code> when the <code>Save Configuration</code> prompt appears.</li>
+</ol>
+<p>Check the new mesh on the <code>Heightmap</code> page. A range of 0.2 mm or less is ideal.</p>
 </div>
 </div>
 </div>

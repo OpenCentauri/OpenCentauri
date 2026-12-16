@@ -1907,7 +1907,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="After installation">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-the-bed-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check the bed mesh
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Check the bed mesh">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2858,7 +2869,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="After installation">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-the-bed-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check the bed mesh
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Check the bed mesh">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3004,6 +3026,14 @@ latest COSMOS version available. Versions older than 26.11.0 will likely cause p
 </div>
 <h2 id="after-installation">After installation</h2>
 <p>Connect to the printer's IP address in a web browser to open its web interface. Run <code>CHECK_CALIBRATION</code> from the Macros section, then select <code>Calibrate All</code>. This calibrates resonance compensation, the extruder PID, the load cells, the Z offset, and the bed mesh. If the automatic routine cannot finish, see the <a href=".././features/#manual-calibration">manual calibration steps</a>.</p>
+<h2 id="check-the-bed-mesh">Check the bed mesh</h2>
+<p>After calibration, open the <code>Heightmap</code> page in Mainsaill or <code>Tune</code> in Fluidd and look at the mesh <code>Range</code>, the difference between the highest and lowest points on the bed.</p>
+<ul>
+<li><strong>0.3 mm or less:</strong> Great. No changes are needed, and there is no benefit to chasing a range below 0.2 mm.</li>
+<li><strong>0.3 mm to 0.6 mm:</strong> Usable. The bed mesh corrects for this.</li>
+<li><strong>0.6 mm to 1.0 mm:</strong> At the limit of what the bed mesh can correct. Tramming the bed is recommended for better first layers.</li>
+<li><strong>Over 1.0 mm:</strong> Tram the bed before printing. Follow the <code>Bed tramming</code> tab in the <a href=".././features/#manual-calibration">manual calibration steps</a>. Tramming finishes by creating a new bed mesh, which replaces the one from calibration.</li>
+</ul>
 <h3 id="required-orcaslicer-profile">Required OrcaSlicer profile</h3>
 <p>Import and use the latest COSMOS profile for your printer before printing. These profiles provide the required machine start and end G-code.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Centauri Carbon 1</label><label for="__tabbed_3_2">Centauri Carbon 2 / Centauri 2</label></div>
