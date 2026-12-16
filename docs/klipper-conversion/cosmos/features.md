@@ -64,6 +64,8 @@ Save the file, then reboot the entire printer for changes to take effect. A Klip
 
 `CHECK_CALIBRATION` normally completes every initial calibration in one routine. Sometimes errors can prevent some printers from reaching the end of the calibration routine. If that happens, use the tabs below to run only the missing parts from the web interface's console.
 
+Bed tramming is not part of `CHECK_CALIBRATION`. Use the `Bed tramming` tab when the bed mesh range is 0.6 mm or more, or after the bed assembly has been removed or disturbed.
+
 The examples use the default 250 °C hotend and 60 °C bed calibration temperatures. If you changed `full_calibrate_hotend_temperature` or `full_calibrate_bed_temperature` in `cosmos.conf`, use those values instead.
 
 === "Input shaper"
@@ -111,6 +113,32 @@ The examples use the default 250 °C hotend and 60 °C bed calibration temperatu
     SAVE_CONFIG
     ```
 
+=== "Bed tramming"
+ 
+    Tramming adjusts the four bed screws so the bed sits flat under the nozzle, leaving the bed mesh to correct only small variations. It ends by creating a new bed mesh, so run it after the other calibrations.
+ 
+    !!! warning "The bed is hot"
+ 
+        Tramming heats the bed, which stays hot while you adjust the screws. Take care when you remove the PEI plate and work on the bed.
+ 
+    1. Run `MANUAL_LEVELING` from the Macros section of the web interface, or tap `Tram Bed` in the Console tab on the printer's screen. The bed heats to 60°C by default; to tram at the temperature you usually print at, set `BED_TEMP`:
+ 
+	``` gcode
+	MANUAL_LEVELING BED_TEMP=60
+	```
+ 
+    The printer homes, cleans the nozzle, heat soaks the bed for the `heatsoak` time set in `cosmos.conf`, tares the load cells, then probes next to each bed screw.
+ 
+    1. A `Manual Leveling` prompt lists an adjustment for each screw, in this order: front right, rear right, rear left, front left. Read each adjustment like a clock face: `CW 01:20` means turn clockwise one full turn plus 20 minutes (one third of a turn). `CCW` means counter-clockwise.
+    1. Remove the PEI plate to reach the screws.
+    1. Turn each screw by the amount shown, working from the top while holding the bottom with a 2.5 mm hex key, as the prompt describes.
+    1. Put the PEI plate back on the bed, making sure it is seated flat and aligned.
+    1. Select `Retry`. The printer tares the load cells again and re-probes each screw.
+    1. Repeat steps 3 to 6 until every screw shows `00:00`, or only a few minutes.
+    1. Select `Done`. In the `Done Leveling` prompt, select `Bed Mesh` to probe a new mesh, then select `Save` when the `Save Configuration` prompt appears.
+ 
+    Check the new mesh on the `Heightmap` page. A range of 0.2 mm or less is ideal.
+ 
 After the printer restarts, run `CHECK_CALIBRATION` again. Each item should be marked `OK` before you start a print.
 
 ## Import G-code from USB
