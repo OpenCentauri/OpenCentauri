@@ -13,6 +13,8 @@ Work through these in order — the mechanical causes are the most common, and n
     ``` gcode
     MANUAL_LEVELING
     ```
+
+    After probing, you can tap **Rear L**, **Rear R**, **Front L** or **Front R** to use that corner as the reference, then adjust the other three screws to match it. Tap **Retry** to probe again. If you don't pick a corner, the tool levels all four to its default height.
     
 2. **Reseat the load cell connectors.** Sometimes unplugging and plugging back in helps.
 3. **Re-tare the load cells.** This is safe to run as often as you like:
