@@ -1,9 +1,9 @@
-# CC2 Documentation
+# CC2(C) Documentation
 
 ## English
 [CC2 official English user manual](https://raw.githubusercontent.com/OpenCentauri/tools/refs/heads/main/pdf/CC2_manual_EN.pdf)
 
-[Updated V3 English user manual (shorter nozzle wiper screws and new spool holder brackets)](https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/Centauri%20Carbon%202%20Combo/Centauri%20Carbon%202%20Combo%20User%20Manual-English-V3.0.pdf)
+[Updated CC2 English user manual (shorter nozzle wiper screws and new spool holder brackets)](https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/Centauri%20Carbon%202%20Combo/Centauri%20Carbon%202%20Combo%20User%20Manual-English-V3.0.pdf)
 
 [Elegoo's English CC2 wiki page](https://wiki.elegoo.com/en/centauri-carbon-2-combo)
 
