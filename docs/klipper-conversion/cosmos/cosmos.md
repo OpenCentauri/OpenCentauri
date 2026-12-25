@@ -43,6 +43,7 @@ Read about [AMS support](./ams.md) for multi-color printing.
     - Full control over I/O pins, which should make it possible to repurpose the part cooling fan tachometer pin for a toolhead filament detector
     - Control and dim an added toolhead LED from the web interface and printer screen
     - Dimming control on the main light
+    - SSH access (user: `root`, no password by default)
     - All the major benefits of OC V3.0 (eliminating excessive outgoing traffic, homing changes to increase cable durability, fixed mid-print fan control)
 
 ??? question "**Do I need any additional hardware to run COSMOS?**"

@@ -45,6 +45,9 @@ CANVAS spool holders are secured to the printer frame via two tapped holes in th
 !!! note "CC1"
     The CC1 CANVAS upgrade includes two adapter brackets to compensate for the absence of tapped holes on the CC1 frame. See [CC1 CANVAS](../CC1/CANVAS.md#spool-holders) for details.
 
+!!! note "CC2"
+    Newer Revisions of the CC2 come with a new mounting bracket for the spool holder, which has a rounded look.
+
 ![CANVAS spool holder exploded diagram](../CC2/assets/canvasspool.jpg){ width="600" }
 /// caption
 CANVAS spool holder exploded diagram showing internal construction and one half of the ratcheting mechanism (highlighted in pink).
