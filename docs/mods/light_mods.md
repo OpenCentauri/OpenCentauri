@@ -8,6 +8,9 @@ The installed current-limiting resistor (100 Ω) results in a dim output, drawin
 
 This modification is compatible with all firmware versions and does not require the OpenCentauri firmware.
 
+!!! note "CC2 incompatibility"
+    The LED pins are not exposed on the CC2 Toolhead PCB and as such, a much more complex Mod would be needed.
+
 If you need support, feel free to [join the Discord](https://discord.gg/t6Cft3wNJ3).  
 
 
